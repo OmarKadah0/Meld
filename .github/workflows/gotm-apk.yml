@@ -1,7 +1,7 @@
 name: GOTM APK
 
-# Builds the signed release APK of this fork (applicationId com.gotm.meld).
-# Run it from the Actions tab: "GOTM APK" > Run workflow. The APK is attached to the run as an artifact.
+# Builds the signed release APK of this fork (applicationId com.gotm.meld) and publishes it as a GitHub
+# Release, which the app's updater checks. Runs on every push to main, or by hand from the Actions tab.
 #
 # Repository secrets needed (Settings > Secrets and variables > Actions):
 #   KEYSTORE_BASE64    base64 of keystore.jks
@@ -9,12 +9,25 @@ name: GOTM APK
 #   KEY_ALIAS          key alias
 #   KEY_PASSWORD       key password
 # Always sign with the same keystore, or the next APK will not install over the previous one.
+#
+# Versioning: versionName is upstream's appVersion with the patch number raised to patch*1000 + run number
+# (1.0.0 on run 7 -> 1.0.7), and versionCode is 100000 + run number. Both grow with every run, so the
+# updater always sees a newer release and Android always accepts the APK as an update.
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: gotm-apk
+  cancel-in-progress: false
 
 jobs:
   apk:
@@ -30,6 +43,19 @@ jobs:
       # notes is private and nothing in the build reads it.
       - name: Check out the public submodules
         run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
+
+      - name: Compute version
+        id: version
+        run: |
+          set -euo pipefail
+          base="$(sed -n 's/^appVersion=//p' gradle.properties | head -1)"
+          [[ "$base" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+) ]] || { echo "Unreadable appVersion: $base" >&2; exit 1; }
+          patch=$(( BASH_REMATCH[3] * 1000 + GITHUB_RUN_NUMBER ))
+          version="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${patch}"
+          code=$(( 100000 + GITHUB_RUN_NUMBER ))
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Building $version ($code) on top of upstream $base"
 
       - name: Prepare Gradle
         uses: ./.github/actions/prepare-ci-gradle
@@ -68,26 +94,52 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          ORG_GRADLE_PROJECT_appVersion: ${{ steps.version.outputs.version }}
+          ORG_GRADLE_PROJECT_gotmVersionCode: ${{ steps.version.outputs.code }}
         run: |
-          ./gradlew :androidApp:assembleRelease --no-daemon --no-configuration-cache \
-            -x :androidApp:lintVitalRelease --max-workers="$(nproc)" \
-            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          # The plugin portal sometimes drops a request; one retry clears it.
+          build() {
+            ./gradlew :androidApp:assembleRelease --no-daemon --no-configuration-cache \
+              -x :androidApp:lintVitalRelease --max-workers="$(nproc)" \
+              "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          }
+          build || { echo "Build failed, retrying once"; sleep 20; build; }
 
       - name: Verify package and signature
+        id: apk
         run: |
           set -euo pipefail
-          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
-          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
-          for apk in androidApp/build/outputs/apk/release/*.apk; do
-            echo "== $apk"
-            "$aapt2" dump badging "$apk" | head -1
-            "$apksigner" verify --print-certs "$apk" | head -3
-          done
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          apks=(androidApp/build/outputs/apk/release/*.apk)
+          [[ ${#apks[@]} -eq 1 ]] || { echo "Expected one release APK, found ${#apks[@]}" >&2; ls -la androidApp/build/outputs/apk/release; exit 1; }
+          apk="${apks[0]}"
+          badging="$("$tools/aapt2" dump badging "$apk" | head -1)"
+          echo "$badging"
+          grep -q "name='com.gotm.meld'" <<< "$badging" || { echo "Wrong package" >&2; exit 1; }
+          grep -q "versionCode='${{ steps.version.outputs.code }}'" <<< "$badging" || { echo "Wrong versionCode" >&2; exit 1; }
+          "$tools/apksigner" verify --print-certs "$apk" | head -3
+          mkdir -p dist && cp "$apk" dist/Meld.apk
+          echo "path=dist/Meld.apk" >> "$GITHUB_OUTPUT"
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: meld-gotm-release
-          path: androidApp/build/outputs/apk/release/*.apk
+          name: meld-gotm-${{ steps.version.outputs.version }}
+          path: dist/Meld.apk
           if-no-files-found: error
           retention-days: 30
+
+      # The app's updater reads this repository's releases and installs the asset named Meld.apk.
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes="$(git log -1 --format='%s%n%n%b' "$GITHUB_SHA")"
+          gh release create "v$VERSION" dist/Meld.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Meld GOTM $VERSION" \
+            --notes "$notes" \
+            --latest

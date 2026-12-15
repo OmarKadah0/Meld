@@ -271,15 +271,15 @@ android {
         applicationId = "com.gotm.meld"
         minSdk = 24
         targetSdk = 37
-        versionCode = 38
+        // GOTM builds pass a versionCode that grows with every CI run, so each APK installs over the last one.
+        versionCode = providers.gradleProperty("gotmVersionCode").orNull?.toInt() ?: 38
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
         buildConfigField("Long", "DISCORD_APP_ID", "1577777194028114022L")
-        // This fork is signed with its own key: the in-app updater would offer official Meld builds that cannot install over it.
-        buildConfigField("Boolean", "UPDATER_ENABLED", "false")
+        buildConfigField("Boolean", "UPDATER_ENABLED", "true")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
     }
 
