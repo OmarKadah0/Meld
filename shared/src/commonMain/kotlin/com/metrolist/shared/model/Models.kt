@@ -389,6 +389,9 @@ enum class SearchFilter(
 ) {
     SONG("EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D", "Songs"),
     VIDEO("EgWKAQIQAWoKEAkQChAFEAMQBA%3D%3D", "Videos"),
+
+    // Omar Music: regular youtube.com search, answered by com.meld.youtube rather than YouTube Music.
+    YOUTUBE("EgIQAQ%3D%3D", "YouTube"),
     ALBUM("EgWKAQIYAWoKEAkQChAFEAMQBA%3D%3D", "Albums"),
     ARTIST("EgWKAQIgAWoKEAkQChAFEAMQBA%3D%3D", "Artists"),
     FEATURED_PLAYLIST("EgeKAQQoADgBagwQDhAKEAMQBRAJEAQ%3D", "Playlists"),
@@ -403,7 +406,7 @@ fun List<SearchFilter>.filterAvailableSearchFilters(
     hidePodcasts: Boolean,
 ): List<SearchFilter> =
     filterNot {
-        (hideVideoSongs && it == SearchFilter.VIDEO) ||
+        (hideVideoSongs && (it == SearchFilter.VIDEO || it == SearchFilter.YOUTUBE)) ||
             (hidePodcasts && (it == SearchFilter.PODCAST || it == SearchFilter.EPISODE))
     }
 

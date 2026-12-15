@@ -1066,6 +1066,8 @@ private fun SearchResultsList(
                                 SearchFilter.PODCAST -> text.filterPodcasts
                                 SearchFilter.EPISODE -> text.filterEpisodes
                                 SearchFilter.PROFILE -> text.filterProfiles
+                                // A product name, the same in every language.
+                                SearchFilter.YOUTUBE -> filter.label
                             }
                         },
                         allLabel = text.filterAll,

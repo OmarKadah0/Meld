@@ -1,5 +1,6 @@
 package com.metrolist.shared.api
 
+import com.meld.youtube.searchYouTubeWeb
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.InnerTubeHttpException
 import com.metrolist.innertubex.bodyAsTextLimited
@@ -1892,6 +1893,10 @@ class YouTubeRepository(
         allowOfflineFallback: Boolean = true,
     ): SearchResultPage {
         check(allowOfflineFallback || PlaybackNetworkStateStore.current.connected) { "Network unavailable for track resolution" }
+        // Omar Music: youtube.com has one page of results here and nothing to fall back to offline.
+        if (filter == SearchFilter.YOUTUBE) {
+            return if (continuation == null) searchYouTubeWeb(innerTube, query) else SearchResultPage(emptyList())
+        }
         val wasConnected = PlaybackNetworkStateStore.current.connected
         val remote =
             if (wasConnected) {
@@ -1918,7 +1923,7 @@ class YouTubeRepository(
                     SearchFilter.ALBUM -> it is AlbumItem
                     SearchFilter.ARTIST -> it is ArtistItem
                     SearchFilter.FEATURED_PLAYLIST, SearchFilter.COMMUNITY_PLAYLIST -> it is PlaylistItem
-                    SearchFilter.PODCAST, SearchFilter.PROFILE -> false
+                    SearchFilter.PODCAST, SearchFilter.PROFILE, SearchFilter.YOUTUBE -> false
                 }
             }
         return SearchResultPage(local, onlineSearchFailed = wasConnected, onlineSearchError = remote?.onlineSearchError)
