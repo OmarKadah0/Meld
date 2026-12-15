@@ -169,4 +169,12 @@
     <string name="meld_reverb">रिवर्ब</string>
     <string name="meld_reverb_description">आवाज़ में कमरे जैसी गूंज जोड़ता है। 0 का मतलब बंद।</string>
     <string name="meld_reverb_room">कमरे का आकार</string>
+    <string name="meld_glass">ग्लास</string>
+    <string name="meld_glass_description">तैरते बार अपने पीछे की स्क्रीन को धुंधले, रोशनी मोड़ने वाले ग्लास से दिखाते हैं। इसे चालू करने से नेविगेशन बार भी तैरने लगता है।</string>
+    <string name="meld_glass_lite">हल्का ग्लास</string>
+    <string name="meld_glass_lite_description">सिर्फ़ धुंधलापन, बिना रोशनी मोड़े और किनारे की चमक के। धीमे फ़ोन के लिए।</string>
+    <string name="meld_glass_blur">धुंधलापन</string>
+    <string name="meld_glass_refraction">रोशनी का मुड़ना</string>
+    <string name="meld_glass_refraction_description">ग्लास का किनारा पीछे की चीज़ों को कितना मोड़ता है। Android 13 या नया चाहिए।</string>
+    <string name="meld_glass_tint">रंगत</string>
 </resources>

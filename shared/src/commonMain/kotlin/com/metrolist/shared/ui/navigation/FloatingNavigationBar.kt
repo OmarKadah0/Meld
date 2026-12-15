@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -47,6 +48,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.kyant.shapes.Capsule
+import com.meld.glass.LocalGlassBackdrop
+import com.meld.glass.glassSurface
 import com.metrolist.shared.ui.components.focusOutline
 
 val LocalFloatingNavBar = compositionLocalOf { false }
@@ -106,6 +110,8 @@ private fun <T> FloatingNavigationBar(
 ) {
     val pillItems = items.filter { it.key != separateKey }
     val separateItem = items.firstOrNull { it.key == separateKey }
+    // Omar Music: with glass on, the bar shows the content behind it instead of its plain colour.
+    val glass = LocalGlassBackdrop.current
 
     Row(
         modifier =
@@ -117,11 +123,21 @@ private fun <T> FloatingNavigationBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
-            modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
+            modifier =
+                Modifier
+                    .wrapContentWidth()
+                    .height(FloatingBarHeight)
+                    .then(
+                        if (glass != null) {
+                            Modifier.glassSurface(glass, { Capsule() }, MaterialTheme.colorScheme.surfaceContainer)
+                        } else {
+                            Modifier
+                        },
+                    ),
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainer,
+            color = if (glass != null) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            shadowElevation = FloatingBarShadow,
+            shadowElevation = if (glass != null) 0.dp else FloatingBarShadow,
         ) {
             Row(
                 modifier = Modifier.wrapContentWidth().padding(horizontal = 8.dp),
@@ -151,11 +167,15 @@ private fun <T> FloatingNavigationBar(
             )
             Surface(
                 onClick = { onSelect(separateItem.key) },
-                modifier = Modifier.size(FloatingBarHeight).then(itemModifier(separateItem.key)),
+                modifier =
+                    Modifier
+                        .size(FloatingBarHeight)
+                        .then(if (glass != null) Modifier.glassSurface(glass, { Capsule() }, container) else Modifier)
+                        .then(itemModifier(separateItem.key)),
                 shape = CircleShape,
-                color = container,
+                color = if (glass != null) Color.Transparent else container,
                 contentColor = content,
-                shadowElevation = FloatingBarShadow,
+                shadowElevation = if (glass != null) 0.dp else FloatingBarShadow,
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                     Icon(

@@ -164,4 +164,12 @@
     <string name="meld_reverb">混响</string>
     <string name="meld_reverb_description">为声音添加房间回响。0 表示关闭。</string>
     <string name="meld_reverb_room">房间大小</string>
+    <string name="meld_glass">玻璃</string>
+    <string name="meld_glass_description">悬浮栏通过可折射光线的模糊玻璃显示其后的屏幕。开启后导航栏也会悬浮。</string>
+    <string name="meld_glass_lite">轻量玻璃</string>
+    <string name="meld_glass_lite_description">仅模糊，不折射光线，也没有边缘高光。适合较慢的手机。</string>
+    <string name="meld_glass_blur">模糊</string>
+    <string name="meld_glass_refraction">折射</string>
+    <string name="meld_glass_refraction_description">玻璃边缘折射其后内容的强度。需要 Android 13 或更高版本。</string>
+    <string name="meld_glass_tint">着色</string>
 </resources>

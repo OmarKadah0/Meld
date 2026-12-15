@@ -192,4 +192,13 @@
     <string name="meld_reverb">Reverb</string>
     <string name="meld_reverb_description">Adds room echo to the sound. 0 is off.</string>
     <string name="meld_reverb_room">Room size</string>
+    <!-- Omar Music: glass material settings. -->
+    <string name="meld_glass">Glass</string>
+    <string name="meld_glass_description">Floating bars show the screen behind them through a blurred, light-bending glass. Turning it on also makes the navigation bar float.</string>
+    <string name="meld_glass_lite">Light glass</string>
+    <string name="meld_glass_lite_description">Blur only, without light bending and the shine on the edge. For slower phones.</string>
+    <string name="meld_glass_blur">Blur</string>
+    <string name="meld_glass_refraction">Light bending</string>
+    <string name="meld_glass_refraction_description">How strongly the glass edge bends what is behind it. Needs Android 13 or later.</string>
+    <string name="meld_glass_tint">Tint</string>
 </resources>

@@ -174,4 +174,12 @@
     <string name="meld_reverb">Réverbération</string>
     <string name="meld_reverb_description">Ajoute l’écho d’une pièce au son. 0 la désactive.</string>
     <string name="meld_reverb_room">Taille de la pièce</string>
+    <string name="meld_glass">Verre</string>
+    <string name="meld_glass_description">Les barres flottantes montrent l’écran derrière elles à travers un verre flou qui courbe la lumière. L’activer rend aussi la barre de navigation flottante.</string>
+    <string name="meld_glass_lite">Verre léger</string>
+    <string name="meld_glass_lite_description">Flou seul, sans réfraction ni reflet sur le bord. Pour les téléphones plus lents.</string>
+    <string name="meld_glass_blur">Flou</string>
+    <string name="meld_glass_refraction">Réfraction</string>
+    <string name="meld_glass_refraction_description">À quel point le bord du verre courbe ce qui se trouve derrière. Nécessite Android 13 ou plus récent.</string>
+    <string name="meld_glass_tint">Teinte</string>
 </resources>

@@ -174,4 +174,12 @@
     <string name="meld_reverb">Riverbero</string>
     <string name="meld_reverb_description">Aggiunge l'eco di una stanza al suono. 0 lo disattiva.</string>
     <string name="meld_reverb_room">Dimensione stanza</string>
+    <string name="meld_glass">Vetro</string>
+    <string name="meld_glass_description">Le barre fluttuanti mostrano lo schermo dietro di loro attraverso un vetro sfocato che piega la luce. Attivarlo rende fluttuante anche la barra di navigazione.</string>
+    <string name="meld_glass_lite">Vetro leggero</string>
+    <string name="meld_glass_lite_description">Solo sfocatura, senza rifrazione né riflesso sul bordo. Per telefoni più lenti.</string>
+    <string name="meld_glass_blur">Sfocatura</string>
+    <string name="meld_glass_refraction">Rifrazione</string>
+    <string name="meld_glass_refraction_description">Quanto il bordo del vetro piega ciò che c'è dietro. Richiede Android 13 o successivo.</string>
+    <string name="meld_glass_tint">Tinta</string>
 </resources>

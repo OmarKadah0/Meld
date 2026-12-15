@@ -377,6 +377,8 @@ kotlin {
                 api(libs.components.resources)
                 implementation(libs.ui.tooling.preview)
                 implementation(libs.compose.reorderable)
+                implementation(libs.kyant.backdrop)
+                implementation(libs.kyant.shapes)
                 implementation(libs.swipe)
                 api(libs.markdown.renderer)
                 implementation(libs.markdown.renderer.m3)

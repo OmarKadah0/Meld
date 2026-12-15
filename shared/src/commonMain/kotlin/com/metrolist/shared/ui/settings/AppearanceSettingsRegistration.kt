@@ -18,6 +18,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.meld.branding.meldAppIcon
+import com.meld.glass.MAX_BLUR_DP
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AnimatedCoverResolution
 import com.metrolist.shared.settings.AppLayout
@@ -485,7 +486,9 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     id = "floatingNavigation",
                     title = stringResource(Res.string.appearance_floating_bottom_nav),
                     description = stringResource(Res.string.appearance_floating_bottom_nav_description),
-                    checked = settings.floatingNavBar,
+                    // Omar Music: glass needs the bar to float over the content, so it keeps it floating.
+                    checked = settings.floatingNavBar || (host.platform == SettingsPlatform.ANDROID && settings.meldGlassEnabled),
+                    enabled = !(host.platform == SettingsPlatform.ANDROID && settings.meldGlassEnabled),
                 ) { settings.floatingNavBar = it }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
@@ -509,6 +512,56 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.voiceSearchEnabled,
                     ) { settings.voiceSearchEnabled = it }
                 }
+            }
+        }
+        // Omar Music: one glass material for the floating surfaces, with its blur, refraction and tint.
+        if (host.platform == SettingsPlatform.ANDROID) {
+            group("glass", stringResource(Res.string.meld_glass)) {
+                val percent = stringResource(Res.string.percent_symbol)
+                switch(
+                    id = "meldGlass",
+                    title = stringResource(Res.string.meld_glass),
+                    description = stringResource(Res.string.meld_glass_description),
+                    checked = settings.meldGlassEnabled,
+                ) { settings.meldGlassEnabled = it }
+                switch(
+                    id = "meldGlassLite",
+                    title = stringResource(Res.string.meld_glass_lite),
+                    description = stringResource(Res.string.meld_glass_lite_description),
+                    checked = settings.meldGlassLite,
+                    enabled = settings.meldGlassEnabled,
+                ) { settings.meldGlassLite = it }
+                inlineSlider(
+                    id = "meldGlassBlur",
+                    title = stringResource(Res.string.meld_glass_blur),
+                    valueLabel = "${settings.meldGlassBlur.roundToInt()} dp",
+                    value = settings.meldGlassBlur,
+                    defaultValue = settings.defaultValue(settings::meldGlassBlur),
+                    range = 0f..MAX_BLUR_DP,
+                    steps = 19,
+                    enabled = settings.meldGlassEnabled,
+                ) { settings.meldGlassBlur = it.roundToInt().toFloat() }
+                inlineSlider(
+                    id = "meldGlassRefraction",
+                    title = stringResource(Res.string.meld_glass_refraction),
+                    description = stringResource(Res.string.meld_glass_refraction_description),
+                    valueLabel = "${(settings.meldGlassRefraction * 100).roundToInt()}$percent",
+                    value = settings.meldGlassRefraction,
+                    defaultValue = settings.defaultValue(settings::meldGlassRefraction),
+                    range = 0f..1f,
+                    steps = 9,
+                    enabled = settings.meldGlassEnabled && !settings.meldGlassLite,
+                ) { settings.meldGlassRefraction = it }
+                inlineSlider(
+                    id = "meldGlassTint",
+                    title = stringResource(Res.string.meld_glass_tint),
+                    valueLabel = "${(settings.meldGlassTint * 100).roundToInt()}$percent",
+                    value = settings.meldGlassTint,
+                    defaultValue = settings.defaultValue(settings::meldGlassTint),
+                    range = 0f..1f,
+                    steps = 9,
+                    enabled = settings.meldGlassEnabled,
+                ) { settings.meldGlassTint = it }
             }
         }
         if (host.platform == SettingsPlatform.DESKTOP) {

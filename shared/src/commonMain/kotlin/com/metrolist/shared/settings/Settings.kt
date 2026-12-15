@@ -161,6 +161,11 @@ import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MeldAutoDownloadOnPlayKey
+import com.metrolist.shared.constants.MeldGlassBlurKey
+import com.metrolist.shared.constants.MeldGlassEnabledKey
+import com.metrolist.shared.constants.MeldGlassLiteKey
+import com.metrolist.shared.constants.MeldGlassRefractionKey
+import com.metrolist.shared.constants.MeldGlassTintKey
 import com.metrolist.shared.constants.MeldKaraokeEnabledKey
 import com.metrolist.shared.constants.MeldKaraokeStrengthKey
 import com.metrolist.shared.constants.MeldReverbAmountKey
@@ -424,6 +429,13 @@ class Settings(
     var meldKaraokeStrength by preference(MeldKaraokeStrengthKey, 1f)
     var meldReverbAmount by preference(MeldReverbAmountKey, 0f)
     var meldReverbRoom by preference(MeldReverbRoomKey, 0.6f)
+
+    // Omar Music: the glass material of floating surfaces.
+    var meldGlassEnabled by preference(MeldGlassEnabledKey, true)
+    var meldGlassBlur by preference(MeldGlassBlurKey, 12f)
+    var meldGlassRefraction by preference(MeldGlassRefractionKey, 0.6f)
+    var meldGlassTint by preference(MeldGlassTintKey, 0.35f)
+    var meldGlassLite by preference(MeldGlassLiteKey, false)
 
     // The user's own choices of a YouTube version, kept here as well so that a backup carries them (meld.db is not in one).
     var meldManualMatches by preference("")

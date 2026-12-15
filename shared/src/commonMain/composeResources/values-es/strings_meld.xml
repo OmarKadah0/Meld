@@ -174,4 +174,12 @@
     <string name="meld_reverb">Reverberación</string>
     <string name="meld_reverb_description">Añade eco de sala al sonido. 0 lo desactiva.</string>
     <string name="meld_reverb_room">Tamaño de la sala</string>
+    <string name="meld_glass">Cristal</string>
+    <string name="meld_glass_description">Las barras flotantes muestran la pantalla de detrás a través de un cristal difuminado que curva la luz. Activarlo también hace flotar la barra de navegación.</string>
+    <string name="meld_glass_lite">Cristal ligero</string>
+    <string name="meld_glass_lite_description">Solo difuminado, sin refracción ni brillo en el borde. Para teléfonos más lentos.</string>
+    <string name="meld_glass_blur">Difuminado</string>
+    <string name="meld_glass_refraction">Refracción</string>
+    <string name="meld_glass_refraction_description">Cuánto curva el borde del cristal lo que hay detrás. Requiere Android 13 o posterior.</string>
+    <string name="meld_glass_tint">Tinte</string>
 </resources>

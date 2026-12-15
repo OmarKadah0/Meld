@@ -90,6 +90,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.meld.glass.LocalGlassBackdrop
+import com.meld.glass.glassEnabled
 import com.metrolist.shared.constants.WideNavigationRailCollapsedWidth
 import com.metrolist.shared.constants.WideNavigationRailExpandedWidth
 import com.metrolist.shared.generated.resources.Res
@@ -396,13 +400,20 @@ fun <T> AdaptiveNavigationScaffold(
                 )
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
+                // Omar Music: the content the floating bar shows through its glass.
+                val glassBackdrop = if (floatingBar && glassEnabled) rememberLayerBackdrop() else null
                 Box(
                     Modifier
                         .weight(1f)
                         .fillMaxWidth()
                         .then(if (desktopRail) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier),
                 ) {
-                    Box(Modifier.fillMaxSize().then(if (floatingBar || slimBar) Modifier.clipToBounds() else Modifier)) {
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .then(if (floatingBar || slimBar) Modifier.clipToBounds() else Modifier)
+                            .then(if (glassBackdrop != null) Modifier.layerBackdrop(glassBackdrop) else Modifier),
+                    ) {
                         // Custom navigation layouts use the same content color as a Material surface.
                         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, content = content)
                     }
@@ -414,15 +425,17 @@ fun <T> AdaptiveNavigationScaffold(
                                     onFloatingNavigationOccupiedHeightChanged(with(density) { size.height.toDp() })
                                 },
                         ) {
-                            FloatingNavigation(
-                                items = visibleItems,
-                                selectedKey = selectedKey,
-                                onSelect = onSelect,
-                                navigationVisible = navigationVisible,
-                                separateKey = floatingSeparateKey,
-                                itemModifier = itemModifier,
-                                onBarHeightChanged = onFloatingNavigationHeightChanged,
-                            )
+                            CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {
+                                FloatingNavigation(
+                                    items = visibleItems,
+                                    selectedKey = selectedKey,
+                                    onSelect = onSelect,
+                                    navigationVisible = navigationVisible,
+                                    separateKey = floatingSeparateKey,
+                                    itemModifier = itemModifier,
+                                    onBarHeightChanged = onFloatingNavigationHeightChanged,
+                                )
+                            }
                         }
                     }
                 }
