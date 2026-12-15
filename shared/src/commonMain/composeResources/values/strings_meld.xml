@@ -182,4 +182,5 @@
     <string name="meld_relink_folder_downloads_description">Finds the song files in this folder, such as those saved by the official Meld app, and lists them under Downloads again.</string>
     <string name="meld_relink_folder_downloads_result">%1$d of %2$d song files are back in Downloads.</string>
     <string name="meld_relink_folder_downloads_unavailable">Can't read the download folder. Choose it again with Change folder.</string>
+    <string name="meld_relink_folder_downloads_working">Looking for the songs in the folder…</string>
 </resources>

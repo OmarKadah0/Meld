@@ -180,4 +180,5 @@
     <string name="meld_relink_folder_downloads_description">يبحث عن ملفات الأغاني في هذا المجلد، مثل التي حفظها تطبيق Meld الرسمي، ويعيدها إلى قائمة التنزيلات.</string>
     <string name="meld_relink_folder_downloads_result">أُعيد %1$d من أصل %2$d ملف أغانٍ إلى التنزيلات.</string>
     <string name="meld_relink_folder_downloads_unavailable">تعذّرت قراءة مجلد التنزيل. اختره مرة أخرى من «تغيير المجلد».</string>
+    <string name="meld_relink_folder_downloads_working">جارٍ البحث عن أغاني المجلد…</string>
 </resources>

@@ -160,4 +160,5 @@
     <string name="meld_relink_folder_downloads_description">इस फ़ोल्डर में गानों की फ़ाइलें ढूंढता है, जैसे आधिकारिक Meld ऐप से सेव की गई, और उन्हें फिर से डाउनलोड में दिखाता है।</string>
     <string name="meld_relink_folder_downloads_result">%2$d में से %1$d गानों की फ़ाइलें डाउनलोड में वापस आ गईं।</string>
     <string name="meld_relink_folder_downloads_unavailable">डाउनलोड फ़ोल्डर पढ़ा नहीं जा सका। फ़ोल्डर बदलें से उसे फिर चुनें।</string>
+    <string name="meld_relink_folder_downloads_working">फ़ोल्डर के गाने ढूंढे जा रहे हैं…</string>
 </resources>

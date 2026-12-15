@@ -4,19 +4,26 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.core.net.toUri
+import com.meld.spotify.match.MatchQuery
+import com.meld.spotify.match.TrackMatcher
+import com.meld.spotify.match.toMatchCandidate
 import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.downloadFileBaseName
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.CachedAudioEntity
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.db.entities.toSongItem
+import com.metrolist.shared.db.upsertHistorySong
 import com.metrolist.shared.db.withDatabaseTransaction
+import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.state.GlobalYouTubeRepository
+import kotlin.time.Clock
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Clock
 
 /** What a relink found: audio files in the folder, and how many of them became downloads again. */
 data class FolderRelinkResult(
@@ -57,8 +64,10 @@ internal suspend fun relinkFolderDownloads(
     val now = System.currentTimeMillis()
     var relinked = 0
     for (file in files) {
-        val baseName = file.name.substringBeforeLast('.').replace(DUPLICATE_SUFFIX, "").lowercase()
-        val song = songsByName[baseName] ?: continue
+        val baseName = file.name.substringBeforeLast('.').replace(DUPLICATE_SUFFIX, "")
+        // A song the library does not have (no backup restored, or restored after its records were dropped) is
+        // looked up on YouTube Music by the artist and title in the file name, and added to the library.
+        val song = songsByName[baseName.lowercase()] ?: findOnYouTubeMusic(baseName)?.also { database.dao().upsertHistorySong(it) } ?: continue
         if (database.dao().cachedAudio(song.id)?.kind == KIND_DOWNLOAD) continue
         database.withDatabaseTransaction {
             database.dao().upsert(
@@ -82,6 +91,30 @@ internal suspend fun relinkFolderDownloads(
         relinked++
     }
     return FolderRelinkResult(files.size, relinked)
+}
+
+/** The YouTube Music song a download named "Artist - Title" was made from, when the matcher accepts one. */
+private suspend fun findOnYouTubeMusic(baseName: String): SongItem? {
+    val separator = baseName.indexOf(" - ")
+    val (artist, title) =
+        if (separator > 0) baseName.substring(0, separator) to baseName.substring(separator + 3) else "" to baseName
+    if (title.isBlank()) return null
+    val songs =
+        try {
+            GlobalYouTubeRepository.instance
+                .searchFiltered(baseName.replace(" - ", " "), SearchFilter.SONG)
+                .items
+                .filterIsInstance<SongItem>()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            return null
+        }
+    // The file name is the exact download name of one of the results when the song is the same one.
+    songs.firstOrNull { downloadFileBaseName(it).equals(baseName, ignoreCase = true) }?.let { return it }
+    val query = MatchQuery(title = title, artists = listOfNotNull(artist.takeIf(String::isNotBlank)))
+    val best = TrackMatcher.best(query, songs.map { it.toMatchCandidate() }) ?: return null
+    return songs.firstOrNull { it.id == best.candidate.id }
 }
 
 private class AudioDocument(

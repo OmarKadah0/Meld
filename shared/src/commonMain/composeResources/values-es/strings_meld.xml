@@ -165,4 +165,5 @@
     <string name="meld_relink_folder_downloads_description">Busca los archivos de canciones de esta carpeta, como los que guardó la app oficial de Meld, y los vuelve a mostrar en Descargas.</string>
     <string name="meld_relink_folder_downloads_result">%1$d de %2$d archivos vuelven a estar en Descargas.</string>
     <string name="meld_relink_folder_downloads_unavailable">No se puede leer la carpeta de descargas. Vuelve a elegirla con Cambiar carpeta.</string>
+    <string name="meld_relink_folder_downloads_working">Buscando las canciones de la carpeta…</string>
 </resources>

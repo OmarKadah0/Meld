@@ -165,4 +165,5 @@
     <string name="meld_relink_folder_downloads_description">Trova i file dei brani in questa cartella, come quelli salvati dall'app ufficiale Meld, e li rimette nei download.</string>
     <string name="meld_relink_folder_downloads_result">%1$d file su %2$d sono di nuovo nei download.</string>
     <string name="meld_relink_folder_downloads_unavailable">Impossibile leggere la cartella dei download. Sceglila di nuovo con Cambia cartella.</string>
+    <string name="meld_relink_folder_downloads_working">Ricerca dei brani nella cartella…</string>
 </resources>

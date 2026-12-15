@@ -165,4 +165,5 @@
     <string name="meld_relink_folder_downloads_description">Trouve les fichiers de titres de ce dossier, comme ceux enregistrés par l'app officielle Meld, et les remet dans les téléchargements.</string>
     <string name="meld_relink_folder_downloads_result">%1$d fichiers sur %2$d sont de retour dans les téléchargements.</string>
     <string name="meld_relink_folder_downloads_unavailable">Impossible de lire le dossier de téléchargement. Choisissez-le à nouveau avec Changer de dossier.</string>
+    <string name="meld_relink_folder_downloads_working">Recherche des titres du dossier…</string>
 </resources>

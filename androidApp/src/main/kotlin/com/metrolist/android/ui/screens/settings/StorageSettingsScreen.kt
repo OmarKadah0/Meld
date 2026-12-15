@@ -99,6 +99,7 @@ import com.metrolist.shared.generated.resources.meld_relink_folder_downloads
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_description
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_result
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_unavailable
+import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_working
 import com.metrolist.shared.generated.resources.music_video_quality
 import com.metrolist.shared.generated.resources.music_video_quality_auto
 import com.metrolist.shared.generated.resources.music_video_quality_desc
@@ -805,6 +806,8 @@ fun StorageSettingsScreen(
                                     description = stringResource(Res.string.meld_relink_folder_downloads_description),
                                     onClick = {
                                         coroutineScope.launch {
+                                            // Songs missing from the library are looked up online, which can take a minute.
+                                            Toast.makeText(context, getString(Res.string.meld_relink_folder_downloads_working), Toast.LENGTH_SHORT).show()
                                             val result =
                                                 try {
                                                     withContext(Dispatchers.IO) { relinkFolderDownloads(context, database) }
