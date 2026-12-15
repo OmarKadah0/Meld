@@ -1,9 +1,11 @@
 package com.meld.android.download
 
 import android.content.Context
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.core.net.toUri
+import com.meld.spotify.match.MatchConfidence
 import com.meld.spotify.match.MatchQuery
 import com.meld.spotify.match.TrackMatcher
 import com.meld.spotify.match.toMatchCandidate
@@ -92,6 +94,8 @@ private sealed interface Lookup {
 internal suspend fun relinkFolderDownloads(
     context: Context,
     database: MusicDatabase,
+    // The button also looks up again the files that became songs of their own, which the start-up pass leaves.
+    retryFileSongs: Boolean = false,
 ): FolderRelinkResult? =
     relinkLock.withLock {
         val settings = Settings.shared
@@ -104,7 +108,7 @@ internal suspend fun relinkFolderDownloads(
         val files = audioDocuments(context, tree) ?: return@withLock null
 
         val dao = database.dao()
-        val linkedFiles = dao.cachedAudioByLastAccessed(KIND_DOWNLOAD).mapTo(HashSet()) { it.filePath }
+        val linkedFiles = dao.cachedAudioByLastAccessed(KIND_DOWNLOAD).associate { it.filePath to it.songId }
         val songsByName = HashMap<String, SongItem>()
         dao.allSongs().first().forEach { song ->
             val item = song.toSongItem()
@@ -155,11 +159,44 @@ internal suspend fun relinkFolderDownloads(
         }
 
         for (file in files) {
-            if (file.uri.toString() in linkedFiles) {
+            val linkedSongId = linkedFiles[file.uri.toString()]
+            if (linkedSongId != null && !(retryFileSongs && linkedSongId.startsWith(FILE_SONG_PREFIX))) {
                 alreadyLinked++
                 continue
             }
             val baseName = file.name.substringBeforeLast('.').replace(DUPLICATE_SUFFIX, "").trim()
+            if (linkedSongId != null) {
+                // A song of its own from an earlier relink: worth moving to the real song when one is found now.
+                val lookup =
+                    if (failedInARow >= MAX_FAILED_LOOKUPS_IN_A_ROW || !PlaybackNetworkStateStore.current.connected) {
+                        Lookup.Failed
+                    } else {
+                        delay(LOOKUP_SPACING_MS)
+                        findOnYouTubeMusic(baseName, fileDurationMs(context, file.uri))
+                    }
+                when {
+                    lookup is Lookup.Found && freeFor(lookup.song, file) -> {
+                        failedInARow = 0
+                        database.withDatabaseTransaction {
+                            dao.deleteCachedAudio(linkedSongId)
+                            dao.updateDownloadedInfo(linkedSongId, false, null)
+                        }
+                        link(file, lookup.song)
+                        foundOnline++
+                    }
+
+                    lookup is Lookup.Failed -> {
+                        failedInARow++
+                        alreadyLinked++
+                    }
+
+                    else -> {
+                        failedInARow = 0
+                        alreadyLinked++
+                    }
+                }
+                continue
+            }
 
             val known = songsByName[baseName.lowercase()]
             if (known != null && freeFor(known, file)) {
@@ -173,7 +210,7 @@ internal suspend fun relinkFolderDownloads(
                     Lookup.Failed
                 } else {
                     delay(LOOKUP_SPACING_MS)
-                    findOnYouTubeMusic(baseName)
+                    findOnYouTubeMusic(baseName, fileDurationMs(context, file.uri))
                 }
             when (lookup) {
                 is Lookup.Found -> {
@@ -219,27 +256,61 @@ private suspend fun giveDownloadsTheirArtists(database: MusicDatabase) {
     }
 }
 
-/** The YouTube Music song a download named "Artist - Title" was made from, when the matcher accepts one. */
-private suspend fun findOnYouTubeMusic(baseName: String): Lookup {
+/**
+ * The song a download named "Artist - Title" was made from. A name with no artist (Meld names a song without
+ * artists by its title alone, as for many YouTube uploads) says too little on its own, so such a song is
+ * also looked for among regular YouTube videos and is only taken when its length agrees with the file's.
+ */
+private suspend fun findOnYouTubeMusic(
+    baseName: String,
+    durationMs: Long?,
+): Lookup {
     val (artist, title) = splitBaseName(baseName)
     if (title.isBlank()) return Lookup.NotFound
-    val songs =
-        try {
-            GlobalYouTubeRepository.instance
-                .searchFiltered(listOf(artist, title).filter(String::isNotBlank).joinToString(" "), SearchFilter.SONG)
-                .items
-                .filterIsInstance<SongItem>()
-        } catch (error: CancellationException) {
-            throw error
-        } catch (_: Exception) {
-            return Lookup.Failed
+    val query = MatchQuery(title = title, artists = listOfNotNull(artist.takeIf(String::isNotBlank)), durationMs = durationMs)
+    val filters = if (artist.isBlank()) listOf(SearchFilter.SONG, SearchFilter.YOUTUBE) else listOf(SearchFilter.SONG)
+    var searched = false
+    for (filter in filters) {
+        val songs =
+            try {
+                GlobalYouTubeRepository.instance
+                    .searchFiltered(listOf(artist, title).filter(String::isNotBlank).joinToString(" "), filter)
+                    .items
+                    .filterIsInstance<SongItem>()
+                    .also { searched = true }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                continue
+            }
+        // The file name is the exact download name of one of the results when the song is the same one.
+        if (artist.isNotBlank()) {
+            songs.firstOrNull { downloadFileBaseName(it).equals(baseName, ignoreCase = true) }?.let { return Lookup.Found(it) }
         }
-    // The file name is the exact download name of one of the results when the song is the same one.
-    songs.firstOrNull { downloadFileBaseName(it).equals(baseName, ignoreCase = true) }?.let { return Lookup.Found(it) }
-    val query = MatchQuery(title = title, artists = listOfNotNull(artist.takeIf(String::isNotBlank)))
-    val best = TrackMatcher.best(query, songs.map { it.toMatchCandidate() }) ?: return Lookup.NotFound
-    return songs.firstOrNull { it.id == best.candidate.id }?.let { Lookup.Found(it) } ?: Lookup.NotFound
+        val best = TrackMatcher.best(query, songs.map { it.toMatchCandidate() }) ?: continue
+        if (artist.isBlank() && best.score.confidence != MatchConfidence.HIGH) continue
+        songs.firstOrNull { it.id == best.candidate.id }?.let { return Lookup.Found(it) }
+    }
+    return if (searched) Lookup.NotFound else Lookup.Failed
 }
+
+/** The length of the audio file, when the platform can read it. */
+private fun fileDurationMs(
+    context: Context,
+    uri: Uri,
+): Long? =
+    try {
+        // Not `use`: the retriever is closeable only from Android 10.
+        val retriever = MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(context, uri)
+            retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.takeIf { it > 0 }
+        } finally {
+            retriever.release()
+        }
+    } catch (_: Exception) {
+        null
+    }
 
 /** "Artist - Title" into its artist and title; a name without the separator is all title. */
 private fun splitBaseName(baseName: String): Pair<String, String> {

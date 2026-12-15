@@ -815,7 +815,7 @@ fun StorageSettingsScreen(
                                             Toast.makeText(appContext, getString(Res.string.meld_relink_folder_downloads_working), Toast.LENGTH_LONG).show()
                                             val result =
                                                 try {
-                                                    withContext(Dispatchers.IO) { relinkFolderDownloads(appContext, database) }
+                                                    withContext(Dispatchers.IO) { relinkFolderDownloads(appContext, database, retryFileSongs = true) }
                                                 } catch (error: CancellationException) {
                                                     throw error
                                                 } catch (error: Exception) {
