@@ -24,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import java.io.File
 
 /** What a relink found: audio files in the folder, and how many of them became downloads again. */
 data class FolderRelinkResult(
@@ -36,6 +37,9 @@ private val AUDIO_EXTENSIONS = setOf("opus", "ogg", "webm", "m4a", "mp3", "aac",
 // The documents provider names a second file of the same name "Name (1).opus".
 private val DUPLICATE_SUFFIX = Regex("""\s\(\d+\)$""")
 
+/** File names already looked up online; the automatic pass does not ask about them again. */
+private const val LOOKED_UP_FILE = "omar-relink-looked-up.txt"
+
 /**
  * Omar Music: gives back the downloads whose files are in the custom download folder but whose records were
  * lost, as after restoring a backup made by another install (the official Meld app included). Files there are
@@ -46,6 +50,8 @@ private val DUPLICATE_SUFFIX = Regex("""\s\(\d+\)$""")
 internal suspend fun relinkFolderDownloads(
     context: Context,
     database: MusicDatabase,
+    // The automatic pass at startup looks up online only files it has not asked about before.
+    automatic: Boolean = false,
 ): FolderRelinkResult? {
     val settings = Settings.shared
     if (settings.downloadLocation != AudioCacheManager.LOCATION_CUSTOM || settings.customDownloadPath.isBlank()) return null
@@ -62,12 +68,27 @@ internal suspend fun relinkFolderDownloads(
     }
 
     val now = System.currentTimeMillis()
+    val linkedFiles = database.dao().cachedAudioByLastAccessed(KIND_DOWNLOAD).mapTo(HashSet()) { it.filePath }
+    val lookedUpFile = File(context.filesDir, LOOKED_UP_FILE)
+    val lookedUp = runCatching { lookedUpFile.readLines().toMutableSet() }.getOrDefault(mutableSetOf())
+    val lookedUpBefore = lookedUp.size
     var relinked = 0
     for (file in files) {
+        // Files this app wrote, or relinked before, already have their record.
+        if (file.uri.toString() in linkedFiles) continue
         val baseName = file.name.substringBeforeLast('.').replace(DUPLICATE_SUFFIX, "")
         // A song the library does not have (no backup restored, or restored after its records were dropped) is
         // looked up on YouTube Music by the artist and title in the file name, and added to the library.
-        val song = songsByName[baseName.lowercase()] ?: findOnYouTubeMusic(baseName)?.also { database.dao().upsertHistorySong(it) } ?: continue
+        val known = songsByName[baseName.lowercase()]
+        val song =
+            when {
+                known != null -> known
+                automatic && baseName in lookedUp -> null
+                else -> {
+                    lookedUp += baseName
+                    findOnYouTubeMusic(baseName)?.also { database.dao().upsertHistorySong(it) }
+                }
+            } ?: continue
         if (database.dao().cachedAudio(song.id)?.kind == KIND_DOWNLOAD) continue
         database.withDatabaseTransaction {
             database.dao().upsert(
@@ -90,6 +111,7 @@ internal suspend fun relinkFolderDownloads(
         }
         relinked++
     }
+    if (lookedUp.size != lookedUpBefore) runCatching { lookedUpFile.writeText(lookedUp.joinToString("\n")) }
     return FolderRelinkResult(files.size, relinked)
 }
 

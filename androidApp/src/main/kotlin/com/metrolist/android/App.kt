@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import com.meld.android.download.relinkFolderDownloads
 import com.meld.android.meldModule
 import com.metrolist.android.backup.BackupRestoreManager
 import com.metrolist.android.carlights.CarLights
@@ -497,6 +498,16 @@ class App :
                 startupMaintenanceDue(Settings.shared.androidLastTrackedPlaylistSync, now, TRACKED_PLAYLIST_SYNC_INTERVAL_MS)
             ) {
                 if (get<SongDownloadManager>().syncTrackedPlaylists()) Settings.shared.androidLastTrackedPlaylistSync = now
+            }
+        }
+        // Omar Music: song files that reached the custom download folder without a record become downloads.
+        get<CoroutineScope>().launch(Dispatchers.IO) {
+            try {
+                relinkFolderDownloads(this@App, get<MusicDatabase>(), automatic = true)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Timber.w(error, "Automatic folder download relink failed")
             }
         }
         get<CoroutineScope>().launch {
