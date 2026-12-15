@@ -13,8 +13,11 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.CachedAudioEntity
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.db.entities.toSongItem
+import com.metrolist.shared.db.updateHistorySong
 import com.metrolist.shared.db.upsertHistorySong
 import com.metrolist.shared.db.withDatabaseTransaction
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.unknown_artist
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
@@ -30,6 +33,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import java.security.MessageDigest
+import org.jetbrains.compose.resources.getString
 
 /**
  * What a relink did with the audio files of the folder. Every file ends up in Downloads except those
@@ -196,8 +200,24 @@ internal suspend fun relinkFolderDownloads(
                 }
             }
         }
+        giveDownloadsTheirArtists(database)
         FolderRelinkResult(files.size, alreadyLinked, fromLibrary, foundOnline, asFiles, waiting)
     }
+
+/**
+ * A downloaded song whose library entry lost its artists shows as "Unknown artist". Its download record still
+ * names the artist (the same name its file carries), so the song gets it back from there.
+ */
+private suspend fun giveDownloadsTheirArtists(database: MusicDatabase) {
+    // A record made for a song without artists says "Unknown artist" instead, which is no name to give back.
+    val unknown = getString(Res.string.unknown_artist)
+    for (record in database.dao().cachedAudioByLastAccessed(KIND_DOWNLOAD)) {
+        val artist = record.artist.trim().takeIf { it.isNotEmpty() && it != unknown } ?: continue
+        val song = database.dao().getSongById(record.songId) ?: continue
+        if (song.orderedArtists.any { it.name.isNotBlank() }) continue
+        database.updateHistorySong(song.id, song.song.title, artist, song.song.albumName)
+    }
+}
 
 /** The YouTube Music song a download named "Artist - Title" was made from, when the matcher accepts one. */
 private suspend fun findOnYouTubeMusic(baseName: String): Lookup {
