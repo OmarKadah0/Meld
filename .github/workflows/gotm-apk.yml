@@ -1,0 +1,93 @@
+name: GOTM APK
+
+# Builds the signed release APK of this fork (applicationId com.gotm.meld).
+# Run it from the Actions tab: "GOTM APK" > Run workflow. The APK is attached to the run as an artifact.
+#
+# Repository secrets needed (Settings > Secrets and variables > Actions):
+#   KEYSTORE_BASE64    base64 of keystore.jks
+#   KEYSTORE_PASSWORD  keystore password
+#   KEY_ALIAS          key alias
+#   KEY_PASSWORD       key password
+# Always sign with the same keystore, or the next APK will not install over the previous one.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Release APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # notes is private and nothing in the build reads it.
+      - name: Check out the public submodules
+        run: git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus
+
+      - name: Prepare Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: gotm-android-release
+          cache-read-only: false
+          persist-configuration-cache: 'false'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          accept-android-sdk-licenses: false
+          packages: ''
+
+      - name: Install Android SDK packages
+        run: android --sdk="$ANDROID_HOME" --no-metrics sdk install platform-tools < <(yes)
+
+      - name: Prepare Android signing
+        id: signing
+        uses: ./.github/actions/prepare-android-signing
+        env:
+          KEYSTORE_PATH: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Require signing
+        if: steps.signing.outputs.signing_available != 'true'
+        run: |
+          echo "::error::Add KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD as repository secrets."
+          exit 1
+
+      - name: Build release APK
+        env:
+          KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew :androidApp:assembleRelease --no-daemon --no-configuration-cache \
+            -x :androidApp:lintVitalRelease --max-workers="$(nproc)" \
+            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+
+      - name: Verify package and signature
+        run: |
+          set -euo pipefail
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
+          for apk in androidApp/build/outputs/apk/release/*.apk; do
+            echo "== $apk"
+            "$aapt2" dump badging "$apk" | head -1
+            "$apksigner" verify --print-certs "$apk" | head -3
+          done
+
+      - name: Upload APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: meld-gotm-release
+          path: androidApp/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30

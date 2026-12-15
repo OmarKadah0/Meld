@@ -27,7 +27,7 @@ private const val EXPLICIT_PENALTY = 0.05
 /** Scores YouTube candidates against a Spotify track. Stateless, so safe to call from any thread. */
 object TrackMatcher {
     /** Bump when scoring changes enough that stored automatic matches should be recomputed. */
-    const val VERSION = 1
+    const val VERSION = 2
 
     /**
      * 0.80 is the acceptance mark of spotDL's matcher (80/100). With the weights above it takes a matching
@@ -81,9 +81,10 @@ private class PreparedQuery(
         val candidateArtists = (candidate.artists.flatMap(::splitArtists) + parsed.featured + named).distinct()
 
         val titleScore =
-            max(
+            maxOf(
                 similarity(join(title.primary, title.extras), join(primary, parsed.extras)),
                 similarity(title.primary, primary) - if (title.extras == parsed.extras) 0.0 else EXTRAS_MISMATCH,
+                crossScriptSimilarity(title.primary, primary) ?: 0.0,
             )
         val artistScore = if (artists.isEmpty()) null else artistSimilarity(artists, candidateArtists)
         val deltaMs =
@@ -162,7 +163,14 @@ private fun artistSimilarity(
     candidate: List<String>,
 ): Double {
     if (candidate.isEmpty()) return 0.0
-    val matched = query.count { name -> candidate.any { it == name || similarity(it, name) >= ARTIST_NAME_MATCH } }
+    val matched =
+        query.count { name ->
+            candidate.any {
+                it == name ||
+                    similarity(it, name) >= ARTIST_NAME_MATCH ||
+                    (crossScriptSimilarity(it, name) ?: 0.0) >= ARTIST_NAME_MATCH
+            }
+        }
     val score = 0.7 * matched / min(query.size, candidate.size) + 0.3 * matched / max(query.size, candidate.size)
     return score.coerceAtMost(1.0)
 }

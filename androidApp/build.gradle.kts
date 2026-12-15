@@ -268,7 +268,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.meld.app"
+        applicationId = "com.gotm.meld"
         minSdk = 24
         targetSdk = 37
         versionCode = 38
@@ -278,7 +278,8 @@ android {
         vectorDrawables.useSupportLibrary = true
 
         buildConfigField("Long", "DISCORD_APP_ID", "1577777194028114022L")
-        buildConfigField("Boolean", "UPDATER_ENABLED", "true")
+        // This fork is signed with its own key: the in-app updater would offer official Meld builds that cannot install over it.
+        buildConfigField("Boolean", "UPDATER_ENABLED", "false")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
     }
 
