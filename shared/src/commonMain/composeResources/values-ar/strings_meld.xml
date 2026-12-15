@@ -176,4 +176,8 @@
     <string name="meld_artist_download_all">تنزيل كل الأغاني</string>
     <string name="meld_auto_download_on_play">تنزيل الأغاني التي تشغّلها</string>
     <string name="meld_auto_download_on_play_description">تُنزَّل كل أغنية تستمع إليها لمدة 15 ثانية على هذا الجهاز لتعمل لاحقًا دون اتصال. يستهلك مساحة تخزين وبيانات.</string>
+    <string name="meld_relink_folder_downloads">استرجاع التنزيلات من المجلد</string>
+    <string name="meld_relink_folder_downloads_description">يبحث عن ملفات الأغاني في هذا المجلد، مثل التي حفظها تطبيق Meld الرسمي، ويعيدها إلى قائمة التنزيلات.</string>
+    <string name="meld_relink_folder_downloads_result">أُعيد %1$d من أصل %2$d ملف أغانٍ إلى التنزيلات.</string>
+    <string name="meld_relink_folder_downloads_unavailable">تعذّرت قراءة مجلد التنزيل. اختره مرة أخرى من «تغيير المجلد».</string>
 </resources>

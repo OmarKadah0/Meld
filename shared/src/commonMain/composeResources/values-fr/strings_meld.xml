@@ -161,4 +161,8 @@
     <string name="meld_artist_download_all">Télécharger tous les titres</string>
     <string name="meld_auto_download_on_play">Télécharger les titres écoutés</string>
     <string name="meld_auto_download_on_play_description">Chaque titre écouté pendant 15 secondes est téléchargé sur cet appareil pour être lu hors connexion. Utilise de l’espace et des données.</string>
+    <string name="meld_relink_folder_downloads">Récupérer les téléchargements du dossier</string>
+    <string name="meld_relink_folder_downloads_description">Trouve les fichiers de titres de ce dossier, comme ceux enregistrés par l'app officielle Meld, et les remet dans les téléchargements.</string>
+    <string name="meld_relink_folder_downloads_result">%1$d fichiers sur %2$d sont de retour dans les téléchargements.</string>
+    <string name="meld_relink_folder_downloads_unavailable">Impossible de lire le dossier de téléchargement. Choisissez-le à nouveau avec Changer de dossier.</string>
 </resources>

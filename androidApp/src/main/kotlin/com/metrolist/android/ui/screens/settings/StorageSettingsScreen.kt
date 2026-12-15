@@ -11,6 +11,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
@@ -51,6 +52,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil3.annotation.DelicateCoilApi
 import coil3.annotation.ExperimentalCoilApi
 import coil3.imageLoader
+import com.meld.android.download.relinkFolderDownloads
 import com.metrolist.android.R
 import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.SongDownloadManager
@@ -58,6 +60,7 @@ import com.metrolist.android.ui.player.CanvasCache
 import com.metrolist.android.utils.launchSafely
 import com.metrolist.shared.api.artwork.AnimatedArtworkService
 import com.metrolist.shared.api.musicvideo.MusicVideoResolver
+import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.animated_artwork_cache
 import com.metrolist.shared.generated.resources.cache_size_warning_message
@@ -92,6 +95,10 @@ import com.metrolist.shared.generated.resources.library_offline_songs
 import com.metrolist.shared.generated.resources.max_animated_artwork_cache_size
 import com.metrolist.shared.generated.resources.max_image_cache_size
 import com.metrolist.shared.generated.resources.max_song_cache_size
+import com.metrolist.shared.generated.resources.meld_relink_folder_downloads
+import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_description
+import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_result
+import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_unavailable
 import com.metrolist.shared.generated.resources.music_video_quality
 import com.metrolist.shared.generated.resources.music_video_quality_auto
 import com.metrolist.shared.generated.resources.music_video_quality_desc
@@ -131,6 +138,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import timber.log.Timber
@@ -155,6 +163,7 @@ fun StorageSettingsScreen(
     val coroutineScope = rememberCoroutineScope()
     val audioCacheManager: AudioCacheManager = koinInject()
     val songDownloadManager: SongDownloadManager = koinInject()
+    val database: MusicDatabase = koinInject()
     val musicVideoResolver: MusicVideoResolver = koinInject()
     val animatedArtworkService: AnimatedArtworkService = koinInject()
 
@@ -784,6 +793,37 @@ fun StorageSettingsScreen(
                                     title = stringResource(Res.string.change_folder),
                                     description = stringResource(Res.string.settings_download_folder_summary),
                                     onClick = { customFolderPickerLauncher.launchSafely(context, null) },
+                                ),
+                            isFirst = false,
+                            isLast = false,
+                        )
+                        // Omar Music: give back downloads whose files are in the folder but whose records were lost.
+                        SettingsSubScreenItemRow(
+                            item =
+                                SettingsSubScreenItem(
+                                    title = stringResource(Res.string.meld_relink_folder_downloads),
+                                    description = stringResource(Res.string.meld_relink_folder_downloads_description),
+                                    onClick = {
+                                        coroutineScope.launch {
+                                            val result =
+                                                try {
+                                                    withContext(Dispatchers.IO) { relinkFolderDownloads(context, database) }
+                                                } catch (error: CancellationException) {
+                                                    throw error
+                                                } catch (error: Exception) {
+                                                    Timber.w(error, "Could not relink folder downloads")
+                                                    null
+                                                }
+                                            val message =
+                                                if (result == null) {
+                                                    getString(Res.string.meld_relink_folder_downloads_unavailable)
+                                                } else {
+                                                    getString(Res.string.meld_relink_folder_downloads_result, result.relinked, result.files)
+                                                }
+                                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                                            downloadSize = withContext(Dispatchers.IO) { audioCacheManager.getDownloadSizeBytes() }
+                                        }
+                                    },
                                 ),
                             isFirst = false,
                             isLast = true,

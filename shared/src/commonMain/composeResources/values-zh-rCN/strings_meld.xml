@@ -151,4 +151,8 @@
     <string name="meld_artist_download_all">下载全部歌曲</string>
     <string name="meld_auto_download_on_play">下载播放过的歌曲</string>
     <string name="meld_auto_download_on_play_description">收听超过 15 秒的每首歌曲都会下载到此设备，以便之后离线播放。会占用存储空间和流量。</string>
+    <string name="meld_relink_folder_downloads">从文件夹恢复下载</string>
+    <string name="meld_relink_folder_downloads_description">查找此文件夹中的歌曲文件（例如官方 Meld 应用保存的文件），并重新列入下载。</string>
+    <string name="meld_relink_folder_downloads_result">已有 %1$d 个（共 %2$d 个）歌曲文件恢复到下载中。</string>
+    <string name="meld_relink_folder_downloads_unavailable">无法读取下载文件夹。请通过“更改文件夹”重新选择。</string>
 </resources>

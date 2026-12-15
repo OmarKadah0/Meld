@@ -177,4 +177,9 @@
     <!-- Omar Music: setting that downloads every song after 15 seconds of playback. -->
     <string name="meld_auto_download_on_play">Download songs you play</string>
     <string name="meld_auto_download_on_play_description">Every song you listen to for 15 seconds is downloaded to this device, so it plays offline later. Uses storage and data.</string>
+    <!-- Omar Music: storage setting that relinks song files found in the custom download folder. -->
+    <string name="meld_relink_folder_downloads">Restore downloads from folder</string>
+    <string name="meld_relink_folder_downloads_description">Finds the song files in this folder, such as those saved by the official Meld app, and lists them under Downloads again.</string>
+    <string name="meld_relink_folder_downloads_result">%1$d of %2$d song files are back in Downloads.</string>
+    <string name="meld_relink_folder_downloads_unavailable">Can't read the download folder. Choose it again with Change folder.</string>
 </resources>
