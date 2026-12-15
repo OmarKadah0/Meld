@@ -5,7 +5,6 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.core.net.toUri
-import com.meld.spotify.match.MatchConfidence
 import com.meld.spotify.match.MatchQuery
 import com.meld.spotify.match.TrackMatcher
 import com.meld.spotify.match.toMatchCandidate
@@ -35,6 +34,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import java.security.MessageDigest
+import kotlin.math.abs
 import org.jetbrains.compose.resources.getString
 
 /**
@@ -70,6 +70,10 @@ private const val MAX_FAILED_LOOKUPS_IN_A_ROW = 3
 
 /** Song ids for files with no YouTube Music song. The start keeps the player from asking YouTube for them. */
 private const val FILE_SONG_PREFIX = "local_file_"
+
+/** A file named by its title alone matches a song this close in title and in length. */
+private const val TITLE_ONLY_MIN_SIMILARITY = 0.65
+private const val TITLE_ONLY_MAX_DELTA_MS = 10_000L
 
 private val relinkLock = Mutex()
 
@@ -287,9 +291,21 @@ private suspend fun findOnYouTubeMusic(
         if (artist.isNotBlank()) {
             songs.firstOrNull { downloadFileBaseName(it).equals(baseName, ignoreCase = true) }?.let { return Lookup.Found(it) }
         }
-        val best = TrackMatcher.best(query, songs.map { it.toMatchCandidate() }) ?: continue
-        if (artist.isBlank() && best.score.confidence != MatchConfidence.HIGH) continue
-        songs.firstOrNull { it.id == best.candidate.id }?.let { return Lookup.Found(it) }
+        if (artist.isNotBlank()) {
+            val best = TrackMatcher.best(query, songs.map { it.toMatchCandidate() }) ?: continue
+            songs.firstOrNull { it.id == best.candidate.id }?.let { return Lookup.Found(it) }
+            continue
+        }
+        // With no artist the matcher never rates a match as verified, and an upload's video penalty can sink
+        // it, so the title alone decides here, held to the file's length: the same song lasts the same time.
+        if (durationMs == null) continue
+        val byId = songs.associateBy { it.id }
+        TrackMatcher
+            .rank(query, songs.map { it.toMatchCandidate() })
+            .firstOrNull { scored ->
+                val seconds = byId[scored.candidate.id]?.duration ?: return@firstOrNull false
+                scored.score.title >= TITLE_ONLY_MIN_SIMILARITY && abs(seconds * 1000 - durationMs) <= TITLE_ONLY_MAX_DELTA_MS
+            }?.let { scored -> byId[scored.candidate.id]?.let { return Lookup.Found(it) } }
     }
     return if (searched) Lookup.NotFound else Lookup.Failed
 }
