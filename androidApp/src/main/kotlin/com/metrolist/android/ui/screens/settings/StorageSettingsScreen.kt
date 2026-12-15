@@ -99,6 +99,7 @@ import com.metrolist.shared.generated.resources.meld_relink_folder_downloads
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_description
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_result
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_unavailable
+import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_waiting
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_working
 import com.metrolist.shared.generated.resources.music_video_quality
 import com.metrolist.shared.generated.resources.music_video_quality_auto
@@ -136,6 +137,7 @@ import com.metrolist.shared.ui.settings.StorageUsageRow
 import com.metrolist.shared.ui.settings.settingsPageSubtitle
 import com.metrolist.shared.ui.utils.rememberFileSizeFormatter
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -165,6 +167,7 @@ fun StorageSettingsScreen(
     val audioCacheManager: AudioCacheManager = koinInject()
     val songDownloadManager: SongDownloadManager = koinInject()
     val database: MusicDatabase = koinInject()
+    val appScope: CoroutineScope = koinInject()
     val musicVideoResolver: MusicVideoResolver = koinInject()
     val animatedArtworkService: AnimatedArtworkService = koinInject()
 
@@ -805,12 +808,14 @@ fun StorageSettingsScreen(
                                     title = stringResource(Res.string.meld_relink_folder_downloads),
                                     description = stringResource(Res.string.meld_relink_folder_downloads_description),
                                     onClick = {
-                                        coroutineScope.launch {
-                                            // Songs missing from the library are looked up online, which can take a minute.
-                                            Toast.makeText(context, getString(Res.string.meld_relink_folder_downloads_working), Toast.LENGTH_SHORT).show()
+                                        // The app's scope, not the screen's: a large folder takes minutes and must
+                                        // not stop when the settings screen is left.
+                                        val appContext = context.applicationContext
+                                        appScope.launch(Dispatchers.Main) {
+                                            Toast.makeText(appContext, getString(Res.string.meld_relink_folder_downloads_working), Toast.LENGTH_LONG).show()
                                             val result =
                                                 try {
-                                                    withContext(Dispatchers.IO) { relinkFolderDownloads(context, database) }
+                                                    withContext(Dispatchers.IO) { relinkFolderDownloads(appContext, database) }
                                                 } catch (error: CancellationException) {
                                                     throw error
                                                 } catch (error: Exception) {
@@ -821,9 +826,24 @@ fun StorageSettingsScreen(
                                                 if (result == null) {
                                                     getString(Res.string.meld_relink_folder_downloads_unavailable)
                                                 } else {
-                                                    getString(Res.string.meld_relink_folder_downloads_result, result.relinked, result.files)
+                                                    buildString {
+                                                        append(
+                                                            getString(
+                                                                Res.string.meld_relink_folder_downloads_result,
+                                                                result.relinked,
+                                                                result.fromLibrary,
+                                                                result.foundOnline,
+                                                                result.asFiles,
+                                                                result.alreadyLinked,
+                                                            ),
+                                                        )
+                                                        if (result.waiting > 0) {
+                                                            append('\n')
+                                                            append(getString(Res.string.meld_relink_folder_downloads_waiting, result.waiting))
+                                                        }
+                                                    }
                                                 }
-                                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                                            Toast.makeText(appContext, message, Toast.LENGTH_LONG).show()
                                             downloadSize = withContext(Dispatchers.IO) { audioCacheManager.getDownloadSizeBytes() }
                                         }
                                     },

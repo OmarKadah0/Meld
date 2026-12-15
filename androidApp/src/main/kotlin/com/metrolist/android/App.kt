@@ -503,7 +503,7 @@ class App :
         // Omar Music: song files that reached the custom download folder without a record become downloads.
         get<CoroutineScope>().launch(Dispatchers.IO) {
             try {
-                relinkFolderDownloads(this@App, get<MusicDatabase>(), automatic = true)
+                relinkFolderDownloads(this@App, get<MusicDatabase>())
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {

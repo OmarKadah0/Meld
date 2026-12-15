@@ -180,7 +180,8 @@
     <!-- Omar Music: storage setting that relinks song files found in the custom download folder. -->
     <string name="meld_relink_folder_downloads">Restore downloads from folder</string>
     <string name="meld_relink_folder_downloads_description">Finds the song files in this folder, such as those saved by the official Meld app, and lists them under Downloads again.</string>
-    <string name="meld_relink_folder_downloads_result">%1$d of %2$d song files are back in Downloads.</string>
+    <string name="meld_relink_folder_downloads_result">%1$d songs added to Downloads: %2$d from the library, %3$d found on YouTube Music, %4$d as song files. %5$d were already there.</string>
     <string name="meld_relink_folder_downloads_unavailable">Can't read the download folder. Choose it again with Change folder.</string>
     <string name="meld_relink_folder_downloads_working">Looking for the songs in the folder…</string>
+    <string name="meld_relink_folder_downloads_waiting">%1$d files are waiting for YouTube Music and will be tried again on the next app start.</string>
 </resources>

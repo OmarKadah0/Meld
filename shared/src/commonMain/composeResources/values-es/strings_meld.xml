@@ -163,7 +163,8 @@
     <string name="meld_auto_download_on_play_description">Cada canción que escuchas durante 15 segundos se descarga en este dispositivo para reproducirla sin conexión. Usa almacenamiento y datos.</string>
     <string name="meld_relink_folder_downloads">Recuperar descargas de la carpeta</string>
     <string name="meld_relink_folder_downloads_description">Busca los archivos de canciones de esta carpeta, como los que guardó la app oficial de Meld, y los vuelve a mostrar en Descargas.</string>
-    <string name="meld_relink_folder_downloads_result">%1$d de %2$d archivos vuelven a estar en Descargas.</string>
+    <string name="meld_relink_folder_downloads_result">%1$d canciones añadidas a Descargas: %2$d de la biblioteca, %3$d encontradas en YouTube Music, %4$d como archivos. %5$d ya estaban.</string>
     <string name="meld_relink_folder_downloads_unavailable">No se puede leer la carpeta de descargas. Vuelve a elegirla con Cambiar carpeta.</string>
     <string name="meld_relink_folder_downloads_working">Buscando las canciones de la carpeta…</string>
+    <string name="meld_relink_folder_downloads_waiting">%1$d archivos esperan a YouTube Music y se volverán a intentar al abrir la app.</string>
 </resources>
