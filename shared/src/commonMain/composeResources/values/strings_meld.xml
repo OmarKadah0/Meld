@@ -7,17 +7,17 @@
     <!-- Translators: Role of the Meld maintainer in the About screen. -->
     <string name="credits_meld_developer">Developer of Meld</string>
     <!-- Translators: Credit shown above the upstream Metrolist team in the About screen. -->
-    <string name="credits_based_on_metrolist">Meld is based on Metrolist, an open-source YouTube Music client.</string>
-    <string name="meld_spotify_overview">Your Spotify library in Meld</string>
+    <string name="credits_based_on_metrolist">Omar Music is based on Meld by Francesco Grazioso, which is based on Metrolist, an open-source YouTube Music client.</string>
+    <string name="meld_spotify_overview">Your Spotify library in Omar Music</string>
     <string name="meld_spotify_status_not_connected">Not connected</string>
     <string name="meld_spotify_status_expired">Session expired</string>
     <string name="meld_spotify_connect">Connect Spotify</string>
-    <string name="meld_spotify_connect_description">Sign in to use your Spotify library in Meld</string>
+    <string name="meld_spotify_connect_description">Sign in to use your Spotify library in Omar Music</string>
     <string name="meld_spotify_connecting">Connecting to Spotify…</string>
     <string name="meld_spotify_connected">Connected</string>
     <string name="meld_spotify_connected_as">Connected as %1$s</string>
     <string name="meld_spotify_disconnect">Disconnect</string>
-    <string name="meld_spotify_disconnect_description">Removes the Spotify account from Meld on this device</string>
+    <string name="meld_spotify_disconnect_description">Removes the Spotify account from Omar Music on this device</string>
     <string name="meld_spotify_disconnect_confirm">Disconnect Spotify?</string>
     <string name="meld_spotify_expired">Your Spotify session expired. Sign in again to keep using your library.</string>
     <string name="meld_spotify_expired_named">The Spotify session of %1$s expired. Sign in again to keep using your library.</string>
@@ -25,7 +25,7 @@
     <string name="meld_spotify_error_rate_limited">Spotify is limiting requests right now. Wait a moment and try again.</string>
     <string name="meld_spotify_error_unavailable">Spotify is having problems right now. Try again later.</string>
     <string name="meld_spotify_error_rejected">Spotify did not accept the sign-in. Try again.</string>
-    <string name="meld_spotify_error_changed">Spotify changed something Meld relies on. Update Meld and try again.</string>
+    <string name="meld_spotify_error_changed">Spotify changed something Omar Music relies on. Update Omar Music and try again.</string>
     <string name="meld_spotify_error_forbidden">Spotify does not allow this account to open that.</string>
     <string name="meld_spotify_library_expired">Session expired. Open to sign in again.</string>
     <string name="meld_spotify_not_connected">Connect your Spotify account to see your library here.</string>
@@ -58,11 +58,11 @@
     <string name="meld_spotify_preparing_shuffle">Loading every song to shuffle…</string>
     <string name="meld_spotify_likes">Liked songs</string>
     <string name="meld_spotify_likes_push">Like on Spotify too</string>
-    <string name="meld_spotify_likes_push_description">A song you like or un-like in Meld is saved to or removed from your Spotify Liked Songs.</string>
+    <string name="meld_spotify_likes_push_description">A song you like or un-like in Omar Music is saved to or removed from your Spotify Liked Songs.</string>
     <string name="meld_likes_to_youtube">Send likes to YouTube Music</string>
-    <string name="meld_likes_to_youtube_description">When off, a song you like in Meld, or bring in from Spotify, stays in Meld and is not liked on your YouTube Music account. Un-liking a song that YouTube Music has still removes it there. Likes kept in Meld this way are not sent later.</string>
+    <string name="meld_likes_to_youtube_description">When off, a song you like in Omar Music, or bring in from Spotify, stays in Omar Music and is not liked on your YouTube Music account. Un-liking a song that YouTube Music has still removes it there. Likes kept in Omar Music this way are not sent later.</string>
     <string name="meld_spotify_likes_pull">Bring in Spotify likes</string>
-    <string name="meld_spotify_likes_pull_description">Songs in your Spotify Liked Songs are liked in Meld, and on YouTube Music when you are signed in there and "Send likes to YouTube Music" is on. A song is un-liked only after you remove it on Spotify.</string>
+    <string name="meld_spotify_likes_pull_description">Songs in your Spotify Liked Songs are liked in Omar Music, and on YouTube Music when you are signed in there and "Send likes to YouTube Music" is on. A song is un-liked only after you remove it on Spotify.</string>
     <string name="meld_spotify_likes_sync_now">Sync now</string>
     <string name="meld_spotify_likes_never_synced">Not synced yet</string>
     <string name="meld_spotify_likes_last_sync">Last sync %1$s</string>
@@ -101,7 +101,7 @@
     <string name="meld_mix_unplayed_likes">Liked on Spotify, not played here</string>
     <string name="meld_mix_of_artist">%1$s mix</string>
     <string name="meld_home_from_listening">Rows from what you play</string>
-    <string name="meld_home_from_listening_description">Home also shows mixes made for you, artists like the ones you play most in Meld, what those artists released lately and albums you have only heard part of. Your listening history stays on this device: Spotify is only asked about the artists.</string>
+    <string name="meld_home_from_listening_description">Home also shows mixes made for you, artists like the ones you play most in Omar Music, what those artists released lately and albums you have only heard part of. Your listening history stays on this device: Spotify is only asked about the artists.</string>
     <string name="meld_spotify_home_only">Only Spotify on Home</string>
     <string name="meld_spotify_home_only_description">Home shows your Spotify feed in place of the YouTube Music recommendations and chips. Speed dial and your recent listening stay. If Spotify cannot be reached, the usual Home is shown.</string>
     <string name="meld_spotify_on_home_description">Your Spotify home feed is shown above the other sections of the Home screen.</string>
@@ -131,7 +131,7 @@
     <string name="meld_spotify_version_none">Nothing found on YouTube Music for this track.</string>
     <string name="meld_spotify_version_link">Or paste a YouTube link</string>
     <string name="meld_spotify_version_link_use">Use</string>
-    <string name="meld_spotify_version_link_rejected">That is not a YouTube video Meld can play.</string>
+    <string name="meld_spotify_version_link_rejected">That is not a YouTube video Omar Music can play.</string>
     <string name="meld_spotify_version_unreachable">YouTube Music could not be searched.</string>
     <string name="meld_spotify_download_preparing">Finding the songs to download… %1$d of %2$d</string>
     <string name="meld_spotify_download_nothing_new">Already downloaded or waiting to download</string>
@@ -148,7 +148,7 @@
     <!-- Translators: Subtitle of the library entry that opens the song files stored on the device. -->
     <string name="meld_local_files_description">Songs stored on this device</string>
     <!-- Translators: Explains why the app asks for access to the audio files on the device. -->
-    <string name="meld_local_files_access">Meld needs access to the music on this device to list and play your song files.</string>
+    <string name="meld_local_files_access">Omar Music needs access to the music on this device to list and play your song files.</string>
     <!-- Translators: Button that asks the system for access to the audio files on the device. -->
     <string name="meld_local_files_allow">Allow access</string>
     <!-- Translators: Shown when no song file was found on the device. -->
@@ -161,11 +161,11 @@
         <item quantity="other">%1$d songs</item>
     </plurals>
     <!-- Translators: Shown in the Add to Spotify playlist dialog when the song is a file stored on the device. -->
-    <string name="meld_local_playlist_note">This song is a file on this device. Meld keeps it in the playlist here; nothing is sent to Spotify.</string>
+    <string name="meld_local_playlist_note">This song is a file on this device. Omar Music keeps it in the playlist here; nothing is sent to Spotify.</string>
     <!-- Translators: Heading above the song files of the device that the user added to a Spotify playlist. -->
     <string name="meld_local_in_playlist">On this device</string>
     <!-- Translators: Explains the songs listed under the On this device heading of a Spotify playlist. -->
-    <string name="meld_local_in_playlist_description">Files you added in Meld. They are not on Spotify.</string>
+    <string name="meld_local_in_playlist_description">Files you added in Omar Music. They are not on Spotify.</string>
     <!-- Translators: Menu action that lets the user pick a picture as the cover of a song file. -->
     <string name="meld_local_cover_change">Change cover</string>
     <!-- Translators: Description of the menu action that lets the user pick a picture as the cover of a song file. -->

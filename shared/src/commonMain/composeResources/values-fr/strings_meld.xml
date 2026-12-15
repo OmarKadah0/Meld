@@ -4,17 +4,17 @@
 
 <resources>
     <string name="credits_meld_developer">Développeur de Meld</string>
-    <string name="credits_based_on_metrolist">Meld est basé sur Metrolist, un client open source pour YouTube Music.</string>
-    <string name="meld_spotify_overview">Votre bibliothèque Spotify dans Meld</string>
+    <string name="credits_based_on_metrolist">Omar Music est basé sur Meld de Francesco Grazioso, lui-même basé sur Metrolist, un client open source pour YouTube Music.</string>
+    <string name="meld_spotify_overview">Votre bibliothèque Spotify dans Omar Music</string>
     <string name="meld_spotify_status_not_connected">Non connecté</string>
     <string name="meld_spotify_status_expired">Session expirée</string>
     <string name="meld_spotify_connect">Connecter Spotify</string>
-    <string name="meld_spotify_connect_description">Connectez-vous pour utiliser votre bibliothèque Spotify dans Meld</string>
+    <string name="meld_spotify_connect_description">Connectez-vous pour utiliser votre bibliothèque Spotify dans Omar Music</string>
     <string name="meld_spotify_connecting">Connexion à Spotify…</string>
     <string name="meld_spotify_connected">Connecté</string>
     <string name="meld_spotify_connected_as">Connecté en tant que %1$s</string>
     <string name="meld_spotify_disconnect">Déconnecter</string>
-    <string name="meld_spotify_disconnect_description">Retire le compte Spotify de Meld sur cet appareil</string>
+    <string name="meld_spotify_disconnect_description">Retire le compte Spotify de Omar Music sur cet appareil</string>
     <string name="meld_spotify_disconnect_confirm">Déconnecter Spotify ?</string>
     <string name="meld_spotify_expired">Votre session Spotify a expiré. Reconnectez-vous pour continuer à utiliser votre bibliothèque.</string>
     <string name="meld_spotify_expired_named">La session Spotify de %1$s a expiré. Reconnectez-vous pour continuer à utiliser votre bibliothèque.</string>
@@ -22,7 +22,7 @@
     <string name="meld_spotify_error_rate_limited">Spotify limite les requêtes pour le moment. Patientez un instant et réessayez.</string>
     <string name="meld_spotify_error_unavailable">Spotify rencontre des problèmes pour le moment. Réessayez plus tard.</string>
     <string name="meld_spotify_error_rejected">Spotify n'a pas accepté la connexion. Réessayez.</string>
-    <string name="meld_spotify_error_changed">Spotify a modifié quelque chose dont Meld dépend. Mettez Meld à jour et réessayez.</string>
+    <string name="meld_spotify_error_changed">Spotify a modifié quelque chose dont Omar Music dépend. Mettez Omar Music à jour et réessayez.</string>
     <string name="meld_spotify_error_forbidden">Spotify n'autorise pas ce compte à ouvrir ce contenu.</string>
     <string name="meld_spotify_library_expired">Session expirée. Ouvrez pour vous reconnecter.</string>
     <string name="meld_spotify_not_connected">Connectez votre compte Spotify pour voir votre bibliothèque ici.</string>
@@ -58,11 +58,11 @@
     <string name="meld_spotify_preparing_shuffle">Chargement de tous les titres pour la lecture aléatoire…</string>
     <string name="meld_spotify_likes">Titres favoris</string>
     <string name="meld_spotify_likes_push">Liker aussi sur Spotify</string>
-    <string name="meld_spotify_likes_push_description">Un titre que vous likez ou dont vous retirez le like dans Meld est enregistré dans vos Titres likés sur Spotify, ou en est retiré.</string>
+    <string name="meld_spotify_likes_push_description">Un titre que vous likez ou dont vous retirez le like dans Omar Music est enregistré dans vos Titres likés sur Spotify, ou en est retiré.</string>
     <string name="meld_likes_to_youtube">Envoyer les likes à YouTube Music</string>
-    <string name="meld_likes_to_youtube_description">Si cette option est désactivée, un titre que vous likez dans Meld, ou que vous importez depuis Spotify, reste dans Meld et n'est pas liké sur votre compte YouTube Music. Retirer le like d'un titre qui l'a sur YouTube Music le retire quand même là-bas. Les likes gardés ainsi dans Meld ne sont pas envoyés plus tard.</string>
+    <string name="meld_likes_to_youtube_description">Si cette option est désactivée, un titre que vous likez dans Omar Music, ou que vous importez depuis Spotify, reste dans Omar Music et n'est pas liké sur votre compte YouTube Music. Retirer le like d'un titre qui l'a sur YouTube Music le retire quand même là-bas. Les likes gardés ainsi dans Omar Music ne sont pas envoyés plus tard.</string>
     <string name="meld_spotify_likes_pull">Importer les likes de Spotify</string>
-    <string name="meld_spotify_likes_pull_description">Les titres de vos Titres likés sur Spotify sont likés dans Meld, et sur YouTube Music si vous y êtes connecté et que "Envoyer les likes à YouTube Music" est activé. Le like d'un titre n'est retiré qu'après que vous l'avez retiré sur Spotify.</string>
+    <string name="meld_spotify_likes_pull_description">Les titres de vos Titres likés sur Spotify sont likés dans Omar Music, et sur YouTube Music si vous y êtes connecté et que "Envoyer les likes à YouTube Music" est activé. Le like d'un titre n'est retiré qu'après que vous l'avez retiré sur Spotify.</string>
     <string name="meld_spotify_likes_sync_now">Synchroniser maintenant</string>
     <string name="meld_spotify_likes_never_synced">Pas encore synchronisé</string>
     <string name="meld_spotify_likes_last_sync">Dernière synchronisation : %1$s</string>
@@ -99,7 +99,7 @@
     <string name="meld_mix_unplayed_likes">Likés sur Spotify, jamais écoutés ici</string>
     <string name="meld_mix_of_artist">Mix %1$s</string>
     <string name="meld_home_from_listening">Sections d'après vos écoutes</string>
-    <string name="meld_home_from_listening_description">L'Accueil affiche aussi des mix créés pour vous, des artistes proches de ceux que vous écoutez le plus dans Meld, les dernières sorties de ces artistes et les albums que vous n'avez écoutés qu'en partie. Votre historique d'écoute reste sur cet appareil : Spotify n'est interrogé que sur les artistes.</string>
+    <string name="meld_home_from_listening_description">L'Accueil affiche aussi des mix créés pour vous, des artistes proches de ceux que vous écoutez le plus dans Omar Music, les dernières sorties de ces artistes et les albums que vous n'avez écoutés qu'en partie. Votre historique d'écoute reste sur cet appareil : Spotify n'est interrogé que sur les artistes.</string>
     <string name="meld_spotify_home_only">Seulement Spotify dans l'Accueil</string>
     <string name="meld_spotify_home_only_description">L'Accueil affiche votre fil Spotify à la place des recommandations et des filtres de YouTube Music. L'accès rapide et vos écoutes récentes restent. Si Spotify est injoignable, l'Accueil habituel est affiché.</string>
     <string name="meld_spotify_on_home_description">Le fil d'accueil de votre Spotify est affiché au-dessus des autres sections de l'écran Accueil.</string>
@@ -130,7 +130,7 @@
     <string name="meld_spotify_version_none">Rien trouvé sur YouTube Music pour ce titre.</string>
     <string name="meld_spotify_version_link">Ou collez un lien YouTube</string>
     <string name="meld_spotify_version_link_use">Utiliser</string>
-    <string name="meld_spotify_version_link_rejected">Ce n'est pas une vidéo YouTube que Meld peut lire.</string>
+    <string name="meld_spotify_version_link_rejected">Ce n'est pas une vidéo YouTube que Omar Music peut lire.</string>
     <string name="meld_spotify_version_unreachable">La recherche sur YouTube Music a échoué.</string>
     <string name="meld_spotify_download_preparing">Recherche des titres à télécharger… %1$d sur %2$d</string>
     <string name="meld_spotify_download_nothing_new">Déjà téléchargés ou en attente de téléchargement</string>
@@ -143,7 +143,7 @@
     <string name="meld_spotify_likes_sent">%1$d envoyés à Spotify</string>
     <string name="meld_local_files">Fichiers locaux</string>
     <string name="meld_local_files_description">Titres stockés sur cet appareil</string>
-    <string name="meld_local_files_access">Meld a besoin d'accéder à la musique de cet appareil pour lister et lire vos fichiers audio.</string>
+    <string name="meld_local_files_access">Omar Music a besoin d'accéder à la musique de cet appareil pour lister et lire vos fichiers audio.</string>
     <string name="meld_local_files_allow">Autoriser l'accès</string>
     <string name="meld_local_files_empty">Aucun fichier audio trouvé sur cet appareil</string>
     <string name="meld_local_files_failed">Impossible de lire les titres de cet appareil</string>
@@ -152,9 +152,9 @@
         <item quantity="many">%1$d titres</item>
         <item quantity="other">%1$d titres</item>
     </plurals>
-    <string name="meld_local_playlist_note">Ce titre est un fichier de cet appareil. Meld le garde dans la playlist ici ; rien n'est envoyé à Spotify.</string>
+    <string name="meld_local_playlist_note">Ce titre est un fichier de cet appareil. Omar Music le garde dans la playlist ici ; rien n'est envoyé à Spotify.</string>
     <string name="meld_local_in_playlist">Sur cet appareil</string>
-    <string name="meld_local_in_playlist_description">Fichiers que vous avez ajoutés dans Meld. Ils ne sont pas sur Spotify.</string>
+    <string name="meld_local_in_playlist_description">Fichiers que vous avez ajoutés dans Omar Music. Ils ne sont pas sur Spotify.</string>
     <string name="meld_local_cover_change">Changer la pochette</string>
     <string name="meld_local_cover_change_description">Choisissez une image pour ce titre</string>
     <string name="meld_local_cover_remove">Retirer la pochette personnalisée</string>

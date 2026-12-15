@@ -310,7 +310,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appLabel"] = "Meld"
+            manifestPlaceholders["appLabel"] = "Omar Music"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -333,7 +333,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "Meld Debug"
+            manifestPlaceholders["appLabel"] = "Omar Music Debug"
         }
     }
 

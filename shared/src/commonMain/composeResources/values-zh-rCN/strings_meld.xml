@@ -4,17 +4,17 @@
 
 <resources>
     <string name="credits_meld_developer">Meld 开发者</string>
-    <string name="credits_based_on_metrolist">Meld 基于开源的 YouTube Music 客户端 Metrolist。</string>
-    <string name="meld_spotify_overview">在 Meld 中使用您的 Spotify 媒体库</string>
+    <string name="credits_based_on_metrolist">Omar Music 基于 Francesco Grazioso 开发的 Meld，而 Meld 基于开源的 YouTube Music 客户端 Metrolist。</string>
+    <string name="meld_spotify_overview">在 Omar Music 中使用您的 Spotify 媒体库</string>
     <string name="meld_spotify_status_not_connected">未连接</string>
     <string name="meld_spotify_status_expired">会话已过期</string>
     <string name="meld_spotify_connect">连接 Spotify</string>
-    <string name="meld_spotify_connect_description">登录后即可在 Meld 中使用您的 Spotify 媒体库</string>
+    <string name="meld_spotify_connect_description">登录后即可在 Omar Music 中使用您的 Spotify 媒体库</string>
     <string name="meld_spotify_connecting">正在连接 Spotify…</string>
     <string name="meld_spotify_connected">已连接</string>
     <string name="meld_spotify_connected_as">已连接：%1$s</string>
     <string name="meld_spotify_disconnect">断开连接</string>
-    <string name="meld_spotify_disconnect_description">从此设备上的 Meld 中移除 Spotify 账号</string>
+    <string name="meld_spotify_disconnect_description">从此设备上的 Omar Music 中移除 Spotify 账号</string>
     <string name="meld_spotify_disconnect_confirm">要断开 Spotify 吗？</string>
     <string name="meld_spotify_expired">您的 Spotify 会话已过期。请重新登录以继续使用您的媒体库。</string>
     <string name="meld_spotify_expired_named">%1$s 的 Spotify 会话已过期。请重新登录以继续使用您的媒体库。</string>
@@ -22,7 +22,7 @@
     <string name="meld_spotify_error_rate_limited">Spotify 目前正在限制请求。请稍等片刻后重试。</string>
     <string name="meld_spotify_error_unavailable">Spotify 目前出现问题。请稍后重试。</string>
     <string name="meld_spotify_error_rejected">Spotify 未接受此次登录。请重试。</string>
-    <string name="meld_spotify_error_changed">Spotify 更改了 Meld 所依赖的内容。请更新 Meld 后重试。</string>
+    <string name="meld_spotify_error_changed">Spotify 更改了 Omar Music 所依赖的内容。请更新 Omar Music 后重试。</string>
     <string name="meld_spotify_error_forbidden">Spotify 不允许此账号打开该内容。</string>
     <string name="meld_spotify_library_expired">会话已过期。打开以重新登录。</string>
     <string name="meld_spotify_not_connected">连接您的 Spotify 账号，即可在此查看您的媒体库。</string>
@@ -52,11 +52,11 @@
     <string name="meld_spotify_preparing_shuffle">正在加载全部歌曲以随机播放…</string>
     <string name="meld_spotify_likes">喜欢的歌曲</string>
     <string name="meld_spotify_likes_push">同时在 Spotify 上点赞</string>
-    <string name="meld_spotify_likes_push_description">您在 Meld 中点赞或取消点赞的歌曲，会保存到 Spotify 的“已点赞的歌曲”或从中移除。</string>
+    <string name="meld_spotify_likes_push_description">您在 Omar Music 中点赞或取消点赞的歌曲，会保存到 Spotify 的“已点赞的歌曲”或从中移除。</string>
     <string name="meld_likes_to_youtube">将点赞发送到 YouTube Music</string>
-    <string name="meld_likes_to_youtube_description">关闭后，您在 Meld 中点赞的歌曲或从 Spotify 导入的歌曲只保留在 Meld 中，不会在您的 YouTube Music 账号上点赞。对 YouTube Music 上已点赞的歌曲取消点赞，仍会在那里取消。以这种方式保留在 Meld 中的点赞，之后也不会再发送。</string>
+    <string name="meld_likes_to_youtube_description">关闭后，您在 Omar Music 中点赞的歌曲或从 Spotify 导入的歌曲只保留在 Omar Music 中，不会在您的 YouTube Music 账号上点赞。对 YouTube Music 上已点赞的歌曲取消点赞，仍会在那里取消。以这种方式保留在 Omar Music 中的点赞，之后也不会再发送。</string>
     <string name="meld_spotify_likes_pull">导入 Spotify 的点赞</string>
-    <string name="meld_spotify_likes_pull_description">Spotify“已点赞的歌曲”中的歌曲会在 Meld 中点赞；如果您已登录 YouTube Music 且开启了“将点赞发送到 YouTube Music”，也会在那里点赞。只有在您从 Spotify 移除某首歌曲后，才会取消它的点赞。</string>
+    <string name="meld_spotify_likes_pull_description">Spotify“已点赞的歌曲”中的歌曲会在 Omar Music 中点赞；如果您已登录 YouTube Music 且开启了“将点赞发送到 YouTube Music”，也会在那里点赞。只有在您从 Spotify 移除某首歌曲后，才会取消它的点赞。</string>
     <string name="meld_spotify_likes_sync_now">立即同步</string>
     <string name="meld_spotify_likes_never_synced">尚未同步</string>
     <string name="meld_spotify_likes_last_sync">上次同步：%1$s</string>
@@ -93,7 +93,7 @@
     <string name="meld_mix_unplayed_likes">在 Spotify 上点赞、但未在这里播放过</string>
     <string name="meld_mix_of_artist">%1$s 合辑</string>
     <string name="meld_home_from_listening">根据您的收听生成的栏目</string>
-    <string name="meld_home_from_listening_description">首页还会显示为您生成的合辑、与您在 Meld 中最常听的艺人相似的艺人、这些艺人最近发行的作品，以及您只听了一部分的专辑。您的收听记录保留在此设备上：只会向 Spotify 查询艺人信息。</string>
+    <string name="meld_home_from_listening_description">首页还会显示为您生成的合辑、与您在 Omar Music 中最常听的艺人相似的艺人、这些艺人最近发行的作品，以及您只听了一部分的专辑。您的收听记录保留在此设备上：只会向 Spotify 查询艺人信息。</string>
     <string name="meld_spotify_home_only">首页只显示 Spotify</string>
     <string name="meld_spotify_home_only_description">首页显示您的 Spotify 推荐内容，取代 YouTube Music 的推荐和筛选标签。快速访问和您最近的收听仍会保留。如果无法连接到 Spotify，则显示平常的首页。</string>
     <string name="meld_spotify_on_home_description">您的 Spotify 首页内容显示在首页其他栏目的上方。</string>
@@ -122,7 +122,7 @@
     <string name="meld_spotify_version_none">未在 YouTube Music 上找到这首歌曲的任何结果。</string>
     <string name="meld_spotify_version_link">或粘贴 YouTube 链接</string>
     <string name="meld_spotify_version_link_use">使用</string>
-    <string name="meld_spotify_version_link_rejected">这不是 Meld 可以播放的 YouTube 视频。</string>
+    <string name="meld_spotify_version_link_rejected">这不是 Omar Music 可以播放的 YouTube 视频。</string>
     <string name="meld_spotify_version_unreachable">无法搜索 YouTube Music。</string>
     <string name="meld_spotify_download_preparing">正在查找要下载的歌曲… %1$d / %2$d</string>
     <string name="meld_spotify_download_nothing_new">已下载或正在等待下载</string>
@@ -135,16 +135,16 @@
     <string name="meld_spotify_likes_sent">已向 Spotify 发送 %1$d 首</string>
     <string name="meld_local_files">本地文件</string>
     <string name="meld_local_files_description">存储在此设备上的歌曲</string>
-    <string name="meld_local_files_access">Meld 需要访问此设备上的音乐，才能列出并播放您的歌曲文件。</string>
+    <string name="meld_local_files_access">Omar Music 需要访问此设备上的音乐，才能列出并播放您的歌曲文件。</string>
     <string name="meld_local_files_allow">允许访问</string>
     <string name="meld_local_files_empty">未在此设备上找到歌曲文件</string>
     <string name="meld_local_files_failed">无法读取此设备上的歌曲</string>
     <plurals name="meld_local_files_count">
         <item quantity="other">%1$d 首歌曲</item>
     </plurals>
-    <string name="meld_local_playlist_note">这首歌曲是此设备上的文件。Meld 只在这里把它保留在播放列表中，不会向 Spotify 发送任何内容。</string>
+    <string name="meld_local_playlist_note">这首歌曲是此设备上的文件。Omar Music 只在这里把它保留在播放列表中，不会向 Spotify 发送任何内容。</string>
     <string name="meld_local_in_playlist">在此设备上</string>
-    <string name="meld_local_in_playlist_description">您在 Meld 中添加的文件。它们不在 Spotify 上。</string>
+    <string name="meld_local_in_playlist_description">您在 Omar Music 中添加的文件。它们不在 Spotify 上。</string>
     <string name="meld_local_cover_change">更换封面</string>
     <string name="meld_local_cover_change_description">为这首歌曲选择一张图片</string>
     <string name="meld_local_cover_remove">移除自定义封面</string>

@@ -4,17 +4,17 @@
 
 <resources>
     <string name="credits_meld_developer">مطوّر Meld</string>
-    <string name="credits_based_on_metrolist">Meld مبني على Metrolist، وهو عميل مفتوح المصدر لـ YouTube Music.</string>
-    <string name="meld_spotify_overview">مكتبتك على Spotify داخل Meld</string>
+    <string name="credits_based_on_metrolist">Omar Music مبني على Meld من تطوير Francesco Grazioso، وهو مبني على Metrolist، عميل مفتوح المصدر لـ YouTube Music.</string>
+    <string name="meld_spotify_overview">مكتبتك على Spotify داخل Omar Music</string>
     <string name="meld_spotify_status_not_connected">غير متصل</string>
     <string name="meld_spotify_status_expired">انتهت الجلسة</string>
     <string name="meld_spotify_connect">ربط Spotify</string>
-    <string name="meld_spotify_connect_description">سجّل الدخول لاستخدام مكتبتك على Spotify داخل Meld</string>
+    <string name="meld_spotify_connect_description">سجّل الدخول لاستخدام مكتبتك على Spotify داخل Omar Music</string>
     <string name="meld_spotify_connecting">جارٍ الاتصال بـ Spotify…</string>
     <string name="meld_spotify_connected">متصل</string>
     <string name="meld_spotify_connected_as">متصل باسم %1$s</string>
     <string name="meld_spotify_disconnect">قطع الاتصال</string>
-    <string name="meld_spotify_disconnect_description">يزيل حساب Spotify من Meld على هذا الجهاز</string>
+    <string name="meld_spotify_disconnect_description">يزيل حساب Spotify من Omar Music على هذا الجهاز</string>
     <string name="meld_spotify_disconnect_confirm">هل تريد قطع الاتصال بـ Spotify؟</string>
     <string name="meld_spotify_expired">انتهت جلسة Spotify. سجّل الدخول مجددًا لمواصلة استخدام مكتبتك.</string>
     <string name="meld_spotify_expired_named">انتهت جلسة Spotify الخاصة بـ %1$s. سجّل الدخول مجددًا لمواصلة استخدام مكتبتك.</string>
@@ -22,7 +22,7 @@
     <string name="meld_spotify_error_rate_limited">Spotify يحدّ من الطلبات حاليًا. انتظر لحظة ثم أعد المحاولة.</string>
     <string name="meld_spotify_error_unavailable">Spotify يواجه مشاكل حاليًا. أعد المحاولة لاحقًا.</string>
     <string name="meld_spotify_error_rejected">لم يقبل Spotify تسجيل الدخول. أعد المحاولة.</string>
-    <string name="meld_spotify_error_changed">غيّر Spotify شيئًا يعتمد عليه Meld. حدّث Meld ثم أعد المحاولة.</string>
+    <string name="meld_spotify_error_changed">غيّر Spotify شيئًا يعتمد عليه Omar Music. حدّث Omar Music ثم أعد المحاولة.</string>
     <string name="meld_spotify_error_forbidden">لا يسمح Spotify لهذا الحساب بفتح هذا المحتوى.</string>
     <string name="meld_spotify_library_expired">انتهت الجلسة. افتح لتسجيل الدخول مجددًا.</string>
     <string name="meld_spotify_not_connected">اربط حسابك على Spotify لترى مكتبتك هنا.</string>
@@ -67,11 +67,11 @@
     <string name="meld_spotify_preparing_shuffle">جارٍ تحميل كل الأغاني للتشغيل العشوائي…</string>
     <string name="meld_spotify_likes">الأغاني المفضلة</string>
     <string name="meld_spotify_likes_push">الإعجاب على Spotify أيضًا</string>
-    <string name="meld_spotify_likes_push_description">الأغنية التي تُعجب بها أو تزيل إعجابك بها في Meld تُحفظ في أغانيك المفضلة على Spotify أو تُزال منها.</string>
+    <string name="meld_spotify_likes_push_description">الأغنية التي تُعجب بها أو تزيل إعجابك بها في Omar Music تُحفظ في أغانيك المفضلة على Spotify أو تُزال منها.</string>
     <string name="meld_likes_to_youtube">إرسال الإعجابات إلى YouTube Music</string>
-    <string name="meld_likes_to_youtube_description">عند الإيقاف، تبقى الأغنية التي تُعجب بها في Meld، أو التي تجلبها من Spotify، داخل Meld ولا يُسجَّل الإعجاب بها في حسابك على YouTube Music. إزالة الإعجاب بأغنية مُعجب بها على YouTube Music تزيله من هناك في كل الأحوال. الإعجابات التي تبقى في Meld بهذه الطريقة لا تُرسل لاحقًا.</string>
+    <string name="meld_likes_to_youtube_description">عند الإيقاف، تبقى الأغنية التي تُعجب بها في Omar Music، أو التي تجلبها من Spotify، داخل Omar Music ولا يُسجَّل الإعجاب بها في حسابك على YouTube Music. إزالة الإعجاب بأغنية مُعجب بها على YouTube Music تزيله من هناك في كل الأحوال. الإعجابات التي تبقى في Omar Music بهذه الطريقة لا تُرسل لاحقًا.</string>
     <string name="meld_spotify_likes_pull">جلب إعجابات Spotify</string>
-    <string name="meld_spotify_likes_pull_description">الأغاني الموجودة في أغانيك المفضلة على Spotify يُسجَّل الإعجاب بها في Meld، وعلى YouTube Music أيضًا إذا كنت مسجّل الدخول هناك وكان خيار "إرسال الإعجابات إلى YouTube Music" مفعّلًا. لا يُزال الإعجاب بأغنية إلا بعد أن تزيلها على Spotify.</string>
+    <string name="meld_spotify_likes_pull_description">الأغاني الموجودة في أغانيك المفضلة على Spotify يُسجَّل الإعجاب بها في Omar Music، وعلى YouTube Music أيضًا إذا كنت مسجّل الدخول هناك وكان خيار "إرسال الإعجابات إلى YouTube Music" مفعّلًا. لا يُزال الإعجاب بأغنية إلا بعد أن تزيلها على Spotify.</string>
     <string name="meld_spotify_likes_sync_now">مزامنة الآن</string>
     <string name="meld_spotify_likes_never_synced">لم تتم المزامنة بعد</string>
     <string name="meld_spotify_likes_last_sync">آخر مزامنة: %1$s</string>
@@ -108,7 +108,7 @@
     <string name="meld_mix_unplayed_likes">أعجبتك على Spotify ولم تُشغَّل هنا</string>
     <string name="meld_mix_of_artist">خليط %1$s</string>
     <string name="meld_home_from_listening">أقسام مبنية على ما تستمع إليه</string>
-    <string name="meld_home_from_listening_description">تعرض الرئيسية أيضًا خلطات أُعدّت لك، وفنانين يشبهون الذين تستمع إليهم أكثر في Meld، وأحدث إصدارات هؤلاء الفنانين، وألبومات لم تستمع إلا إلى جزء منها. يبقى سجل استماعك على هذا الجهاز: لا يُسأل Spotify إلا عن الفنانين.</string>
+    <string name="meld_home_from_listening_description">تعرض الرئيسية أيضًا خلطات أُعدّت لك، وفنانين يشبهون الذين تستمع إليهم أكثر في Omar Music، وأحدث إصدارات هؤلاء الفنانين، وألبومات لم تستمع إلا إلى جزء منها. يبقى سجل استماعك على هذا الجهاز: لا يُسأل Spotify إلا عن الفنانين.</string>
     <string name="meld_spotify_home_only">Spotify فقط في الرئيسية</string>
     <string name="meld_spotify_home_only_description">تعرض الرئيسية موجز Spotify الخاص بك بدلًا من توصيات YouTube Music وفلاتره. يبقى الاتصال السريع وما استمعت إليه مؤخرًا. إذا تعذّر الوصول إلى Spotify تُعرض الرئيسية المعتادة.</string>
     <string name="meld_spotify_on_home_description">يُعرض موجز الصفحة الرئيسية في Spotify الخاص بك فوق الأقسام الأخرى في شاشة الرئيسية.</string>
@@ -142,7 +142,7 @@
     <string name="meld_spotify_version_none">لم يُعثر على شيء على YouTube Music لهذه الأغنية.</string>
     <string name="meld_spotify_version_link">أو الصق رابط YouTube</string>
     <string name="meld_spotify_version_link_use">استخدام</string>
-    <string name="meld_spotify_version_link_rejected">هذا ليس فيديو YouTube يستطيع Meld تشغيله.</string>
+    <string name="meld_spotify_version_link_rejected">هذا ليس فيديو YouTube يستطيع Omar Music تشغيله.</string>
     <string name="meld_spotify_version_unreachable">تعذّر البحث في YouTube Music.</string>
     <string name="meld_spotify_download_preparing">جارٍ البحث عن الأغاني المراد تنزيلها… %1$d من %2$d</string>
     <string name="meld_spotify_download_nothing_new">تم تنزيلها مسبقًا أو بانتظار التنزيل</string>
@@ -155,7 +155,7 @@
     <string name="meld_spotify_likes_sent">تم إرسال %1$d إلى Spotify</string>
     <string name="meld_local_files">الملفات المحلية</string>
     <string name="meld_local_files_description">الأغاني المخزنة على هذا الجهاز</string>
-    <string name="meld_local_files_access">يحتاج Meld إلى الوصول إلى الموسيقى على هذا الجهاز لعرض ملفات أغانيك وتشغيلها.</string>
+    <string name="meld_local_files_access">يحتاج Omar Music إلى الوصول إلى الموسيقى على هذا الجهاز لعرض ملفات أغانيك وتشغيلها.</string>
     <string name="meld_local_files_allow">السماح بالوصول</string>
     <string name="meld_local_files_empty">لم يُعثر على ملفات أغانٍ على هذا الجهاز</string>
     <string name="meld_local_files_failed">تعذّرت قراءة الأغاني على هذا الجهاز</string>
@@ -167,9 +167,9 @@
         <item quantity="many">%1$d أغنية</item>
         <item quantity="other">%1$d أغنية</item>
     </plurals>
-    <string name="meld_local_playlist_note">هذه الأغنية ملف على هذا الجهاز. يحتفظ بها Meld في القائمة هنا، ولا يُرسل شيء إلى Spotify.</string>
+    <string name="meld_local_playlist_note">هذه الأغنية ملف على هذا الجهاز. يحتفظ بها Omar Music في القائمة هنا، ولا يُرسل شيء إلى Spotify.</string>
     <string name="meld_local_in_playlist">على هذا الجهاز</string>
-    <string name="meld_local_in_playlist_description">ملفات أضفتها في Meld. ليست موجودة على Spotify.</string>
+    <string name="meld_local_in_playlist_description">ملفات أضفتها في Omar Music. ليست موجودة على Spotify.</string>
     <string name="meld_local_cover_change">تغيير الغلاف</string>
     <string name="meld_local_cover_change_description">اختر صورة لهذه الأغنية</string>
     <string name="meld_local_cover_remove">إزالة الغلاف المخصص</string>
