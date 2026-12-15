@@ -182,4 +182,11 @@
     <string name="meld_relink_folder_downloads_unavailable">تعذّرت قراءة مجلد التنزيل. اختره مرة أخرى من «تغيير المجلد».</string>
     <string name="meld_relink_folder_downloads_working">جارٍ البحث عن أغاني المجلد…</string>
     <string name="meld_relink_folder_downloads_waiting">%1$d ملفًا بانتظار YouTube Music، وستُعاد محاولتها عند فتح التطبيق المرة القادمة.</string>
+    <string name="meld_voice_effects">مؤثرات الصوت</string>
+    <string name="meld_karaoke">كاريوكي</string>
+    <string name="meld_karaoke_description">يزيل صوت المغني الموجود في منتصف التسجيل ويحافظ على الإيقاع. يعمل مع الأغاني الستيريو، وقد يبقى جزء من الصوت في بعض الأغاني.</string>
+    <string name="meld_karaoke_strength">قوة إزالة الصوت</string>
+    <string name="meld_reverb">صدى (Reverb)</string>
+    <string name="meld_reverb_description">يضيف صدى الغرفة إلى الصوت. القيمة 0 تعني الإيقاف.</string>
+    <string name="meld_reverb_room">حجم الغرفة</string>
 </resources>

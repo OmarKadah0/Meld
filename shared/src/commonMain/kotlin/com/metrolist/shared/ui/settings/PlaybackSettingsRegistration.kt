@@ -301,6 +301,48 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 host.onSettingChanged(SettingsChangeEffect.AUDIO, null)
             }
         }
+        // Omar Music: karaoke and reverb, applied by the Android player's audio processing.
+        if (host.platform == SettingsPlatform.ANDROID) {
+            group("voiceEffects", stringResource(Res.string.meld_voice_effects)) {
+                val percent = stringResource(Res.string.percent_symbol)
+                switch(
+                    id = "meldKaraoke",
+                    title = stringResource(Res.string.meld_karaoke),
+                    description = stringResource(Res.string.meld_karaoke_description),
+                    checked = settings.meldKaraokeEnabled,
+                ) { settings.meldKaraokeEnabled = it }
+                inlineSlider(
+                    id = "meldKaraokeStrength",
+                    title = stringResource(Res.string.meld_karaoke_strength),
+                    valueLabel = "${(settings.meldKaraokeStrength * 100).roundToInt()}$percent",
+                    value = settings.meldKaraokeStrength,
+                    defaultValue = settings.defaultValue(settings::meldKaraokeStrength),
+                    range = 0.1f..1f,
+                    steps = 8,
+                    enabled = settings.meldKaraokeEnabled,
+                ) { settings.meldKaraokeStrength = it }
+                inlineSlider(
+                    id = "meldReverbAmount",
+                    title = stringResource(Res.string.meld_reverb),
+                    description = stringResource(Res.string.meld_reverb_description),
+                    valueLabel = "${(settings.meldReverbAmount * 100).roundToInt()}$percent",
+                    value = settings.meldReverbAmount,
+                    defaultValue = settings.defaultValue(settings::meldReverbAmount),
+                    range = 0f..1f,
+                    steps = 9,
+                ) { settings.meldReverbAmount = it }
+                inlineSlider(
+                    id = "meldReverbRoom",
+                    title = stringResource(Res.string.meld_reverb_room),
+                    valueLabel = "${(settings.meldReverbRoom * 100).roundToInt()}$percent",
+                    value = settings.meldReverbRoom,
+                    defaultValue = settings.defaultValue(settings::meldReverbRoom),
+                    range = 0f..1f,
+                    steps = 9,
+                    enabled = settings.meldReverbAmount > 0f,
+                ) { settings.meldReverbRoom = it }
+            }
+        }
         group("queue", stringResource(Res.string.queue)) {
             switch(
                 id = "legacyShuffle",

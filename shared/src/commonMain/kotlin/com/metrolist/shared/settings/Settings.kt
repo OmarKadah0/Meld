@@ -161,6 +161,10 @@ import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MeldAutoDownloadOnPlayKey
+import com.metrolist.shared.constants.MeldKaraokeEnabledKey
+import com.metrolist.shared.constants.MeldKaraokeStrengthKey
+import com.metrolist.shared.constants.MeldReverbAmountKey
+import com.metrolist.shared.constants.MeldReverbRoomKey
 import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
@@ -414,6 +418,12 @@ class Settings(
 
     // Omar Music: keep every song that is listened to on the device.
     var meldAutoDownloadOnPlay by preference(MeldAutoDownloadOnPlayKey, true)
+
+    // Omar Music: voice effects on the played audio (Android).
+    var meldKaraokeEnabled by preference(MeldKaraokeEnabledKey, false)
+    var meldKaraokeStrength by preference(MeldKaraokeStrengthKey, 1f)
+    var meldReverbAmount by preference(MeldReverbAmountKey, 0f)
+    var meldReverbRoom by preference(MeldReverbRoomKey, 0.6f)
 
     // The user's own choices of a YouTube version, kept here as well so that a backup carries them (meld.db is not in one).
     var meldManualMatches by preference("")

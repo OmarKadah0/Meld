@@ -157,4 +157,11 @@
     <string name="meld_relink_folder_downloads_unavailable">无法读取下载文件夹。请通过“更改文件夹”重新选择。</string>
     <string name="meld_relink_folder_downloads_working">正在查找文件夹中的歌曲…</string>
     <string name="meld_relink_folder_downloads_waiting">%1$d 个文件正在等待 YouTube Music，下次启动应用时会重试。</string>
+    <string name="meld_voice_effects">人声效果</string>
+    <string name="meld_karaoke">卡拉 OK</string>
+    <string name="meld_karaoke_description">移除位于混音中央的主唱人声并保留低音。适用于立体声歌曲；部分歌曲会残留一些人声。</string>
+    <string name="meld_karaoke_strength">人声消除强度</string>
+    <string name="meld_reverb">混响</string>
+    <string name="meld_reverb_description">为声音添加房间回响。0 表示关闭。</string>
+    <string name="meld_reverb_room">房间大小</string>
 </resources>

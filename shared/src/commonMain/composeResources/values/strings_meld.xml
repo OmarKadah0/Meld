@@ -184,4 +184,12 @@
     <string name="meld_relink_folder_downloads_unavailable">Can't read the download folder. Choose it again with Change folder.</string>
     <string name="meld_relink_folder_downloads_working">Looking for the songs in the folder…</string>
     <string name="meld_relink_folder_downloads_waiting">%1$d files are waiting for YouTube Music and will be tried again on the next app start.</string>
+    <!-- Omar Music: karaoke and reverb settings. -->
+    <string name="meld_voice_effects">Voice effects</string>
+    <string name="meld_karaoke">Karaoke</string>
+    <string name="meld_karaoke_description">Removes the lead vocal that sits in the middle of the mix and keeps the bass. Works on stereo songs; some songs keep part of the voice.</string>
+    <string name="meld_karaoke_strength">Vocal removal</string>
+    <string name="meld_reverb">Reverb</string>
+    <string name="meld_reverb_description">Adds room echo to the sound. 0 is off.</string>
+    <string name="meld_reverb_room">Room size</string>
 </resources>

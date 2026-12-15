@@ -167,4 +167,11 @@
     <string name="meld_relink_folder_downloads_unavailable">No se puede leer la carpeta de descargas. Vuelve a elegirla con Cambiar carpeta.</string>
     <string name="meld_relink_folder_downloads_working">Buscando las canciones de la carpeta…</string>
     <string name="meld_relink_folder_downloads_waiting">%1$d archivos esperan a YouTube Music y se volverán a intentar al abrir la app.</string>
+    <string name="meld_voice_effects">Efectos de voz</string>
+    <string name="meld_karaoke">Karaoke</string>
+    <string name="meld_karaoke_description">Quita la voz principal que está en el centro de la mezcla y conserva los graves. Funciona con canciones estéreo; en algunas queda parte de la voz.</string>
+    <string name="meld_karaoke_strength">Eliminación de voz</string>
+    <string name="meld_reverb">Reverberación</string>
+    <string name="meld_reverb_description">Añade eco de sala al sonido. 0 lo desactiva.</string>
+    <string name="meld_reverb_room">Tamaño de la sala</string>
 </resources>

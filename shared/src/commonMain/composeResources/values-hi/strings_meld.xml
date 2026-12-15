@@ -162,4 +162,11 @@
     <string name="meld_relink_folder_downloads_unavailable">डाउनलोड फ़ोल्डर पढ़ा नहीं जा सका। फ़ोल्डर बदलें से उसे फिर चुनें।</string>
     <string name="meld_relink_folder_downloads_working">फ़ोल्डर के गाने ढूंढे जा रहे हैं…</string>
     <string name="meld_relink_folder_downloads_waiting">%1$d फ़ाइलें YouTube Music का इंतज़ार कर रही हैं और अगली बार ऐप खुलने पर फिर आज़माई जाएंगी।</string>
+    <string name="meld_voice_effects">आवाज़ इफ़ेक्ट</string>
+    <string name="meld_karaoke">कराओके</string>
+    <string name="meld_karaoke_description">मिक्स के बीच में मौजूद मुख्य आवाज़ हटाता है और बेस रखता है। स्टीरियो गानों पर काम करता है; कुछ गानों में आवाज़ का कुछ हिस्सा रह जाता है।</string>
+    <string name="meld_karaoke_strength">आवाज़ हटाने की ताकत</string>
+    <string name="meld_reverb">रिवर्ब</string>
+    <string name="meld_reverb_description">आवाज़ में कमरे जैसी गूंज जोड़ता है। 0 का मतलब बंद।</string>
+    <string name="meld_reverb_room">कमरे का आकार</string>
 </resources>

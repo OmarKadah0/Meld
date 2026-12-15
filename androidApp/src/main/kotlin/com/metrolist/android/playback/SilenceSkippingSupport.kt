@@ -1,5 +1,6 @@
 package com.metrolist.android.playback
 
+import com.meld.android.audio.VoiceEffectsAudioProcessor
 import android.content.Context
 import android.os.Handler
 import androidx.compose.runtime.snapshotFlow
@@ -83,7 +84,7 @@ internal class SilenceSkippingSupport(
                 return pitchSafeAudioSink(
                     context,
                     enableAudioOutputPlaybackParams,
-                    playoutTracker.wrap(musicAudioProcessorChain(equalizer, *extraProcessors, detector)),
+                    playoutTracker.wrap(musicAudioProcessorChain(equalizer, VoiceEffectsAudioProcessor(), *extraProcessors, detector)),
                     outputProvider = {
                         playoutTracker.wrap(
                             audioPositionDiagnostics.wrap(
