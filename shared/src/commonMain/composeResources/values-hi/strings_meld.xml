@@ -153,4 +153,5 @@
     <string name="meld_local_cover_change">कवर बदलें</string>
     <string name="meld_local_cover_change_description">इस गाने के लिए एक तस्वीर चुनें</string>
     <string name="meld_local_cover_remove">कस्टम कवर हटाएं</string>
+    <string name="meld_artist_download_all">सभी गाने डाउनलोड करें</string>
 </resources>

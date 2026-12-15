@@ -153,6 +153,19 @@ fun ArtistScreenHost(
         }
     }
 
+    // Omar Music: every song of the artist, from the page already loaded when there is one.
+    suspend fun allArtistSongs(): List<SongItem> =
+        GlobalYouTubeRepository.instance.getArtistSongs(
+            menuArtist.id,
+            ArtistPageResult(sections, sectionBrowseIds).takeIf { info != null },
+        ) {
+            Toast.makeText(context, playbackErrorText, Toast.LENGTH_SHORT).show()
+        }
+
+    fun queueArtistSongs(playNext: Boolean) {
+        scope.launch { playerConnection?.addToQueue(allArtistSongs(), playNext = playNext) }
+    }
+
     fun refresh() = viewModel.shared.refresh {}
 
     fun withAlbumSongs(
@@ -334,6 +347,9 @@ fun ArtistScreenHost(
                     artist = displayArtist.copy(description = displayArtist.description?.takeIf(String::isNotBlank) ?: uiState.lastFmBio),
                     onDismiss = { showArtistMenu = false },
                     onShuffle = { playArtistSongs(true) },
+                    onPlayNext = { queueArtistSongs(playNext = true) },
+                    onAddToQueue = { queueArtistSongs(playNext = false) },
+                    allSongs = { allArtistSongs() },
                     onShare = {
                         val chooser =
                             Intent

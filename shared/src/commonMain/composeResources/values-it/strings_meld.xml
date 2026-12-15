@@ -158,4 +158,5 @@
     <string name="meld_local_cover_change">Cambia copertina</string>
     <string name="meld_local_cover_change_description">Scegli un'immagine per questo brano</string>
     <string name="meld_local_cover_remove">Rimuovi la copertina personalizzata</string>
+    <string name="meld_artist_download_all">Scarica tutti i brani</string>
 </resources>

@@ -158,4 +158,5 @@
     <string name="meld_local_cover_change">Cambiar portada</string>
     <string name="meld_local_cover_change_description">Elige una imagen para esta canción</string>
     <string name="meld_local_cover_remove">Quitar la portada personalizada</string>
+    <string name="meld_artist_download_all">Descargar todas las canciones</string>
 </resources>

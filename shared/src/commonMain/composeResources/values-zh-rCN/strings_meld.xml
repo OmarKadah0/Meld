@@ -148,4 +148,5 @@
     <string name="meld_local_cover_change">更换封面</string>
     <string name="meld_local_cover_change_description">为这首歌曲选择一张图片</string>
     <string name="meld_local_cover_remove">移除自定义封面</string>
+    <string name="meld_artist_download_all">下载全部歌曲</string>
 </resources>

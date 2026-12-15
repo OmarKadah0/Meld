@@ -10,10 +10,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.blocked_artists_count
+import com.metrolist.shared.generated.resources.meld_artist_download_all
 import com.metrolist.shared.generated.resources.unblock
 import com.metrolist.shared.model.ArtistItem
+import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.components.PlayerMenuAction
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.MediaMenuSheetContent
 import com.metrolist.shared.ui.menu.artistMediaMenuModel
 import kotlinx.coroutines.CancellationException
@@ -30,8 +34,12 @@ fun ArtistMenu(
     onPlayNext: (() -> Unit)? = null,
     onAddToQueue: (() -> Unit)? = null,
     onHideFromLibrary: (() -> Unit)? = null,
+    // Omar Music: every song of the artist, for downloading them all at once. Left out, there is no such action.
+    allSongs: (suspend () -> List<SongItem>)? = null,
 ) {
     val unblockText = stringResource(Res.string.unblock)
+    val downloadAll = rememberMediaDownloadAction(artist, onDismiss, loadSongs = { allSongs?.invoke().orEmpty() })
+    val downloadAllText = stringResource(Res.string.meld_artist_download_all)
 
     val blockedArtistText = pluralStringResource(Res.plurals.blocked_artists_count, 1, 1)
     val context = LocalContext.current
@@ -90,8 +98,13 @@ fun ArtistMenu(
                 }
             },
             onHideFromLibrary = onHideFromLibrary,
+            additionalActions =
+                listOfNotNull(
+                    allSongs?.let { PlayerMenuAction(MetrolistIcons.Outlined.Download, downloadAllText, onClick = downloadAll.invoke) },
+                ),
         )
-    MediaMenuBottomSheet(model = model, onDismissRequest = onDismiss) {
+    MediaMenuBottomSheet(model = model, onDismissRequest = onDismiss, canDismiss = { !downloadAll.isConfirming() }) {
         MediaMenuSheetContent(model)
     }
+    downloadAll.confirmationDialog(onDismiss)
 }

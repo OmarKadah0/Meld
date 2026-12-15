@@ -158,4 +158,5 @@
     <string name="meld_local_cover_change">Changer la pochette</string>
     <string name="meld_local_cover_change_description">Choisissez une image pour ce titre</string>
     <string name="meld_local_cover_remove">Retirer la pochette personnalisée</string>
+    <string name="meld_artist_download_all">Télécharger tous les titres</string>
 </resources>

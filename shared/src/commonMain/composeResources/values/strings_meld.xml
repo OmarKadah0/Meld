@@ -172,4 +172,6 @@
     <string name="meld_local_cover_change_description">Pick a picture for this song</string>
     <!-- Translators: Menu action that removes the picture the user picked as the cover of a song file. -->
     <string name="meld_local_cover_remove">Remove custom cover</string>
+    <!-- Omar Music: artist menu action that downloads every song of the artist. -->
+    <string name="meld_artist_download_all">Download all songs</string>
 </resources>
