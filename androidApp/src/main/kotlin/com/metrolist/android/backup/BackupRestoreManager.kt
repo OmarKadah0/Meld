@@ -19,6 +19,7 @@ import androidx.room3.exclusiveTransaction
 import androidx.room3.useReaderConnection
 import androidx.room3.useWriterConnection
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.meld.android.backup.keepCurrentDownloads
 import com.meld.migration.prepareLegacyMeldDatabase
 import com.metrolist.shared.backup.BACKUP_DATABASE_ENTRY
 import com.metrolist.shared.backup.BACKUP_MANIFEST_ENTRY
@@ -63,6 +64,7 @@ import java.util.UUID
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import timber.log.Timber
 
 internal fun createFrameworkDatabaseSnapshot(
     database: SQLiteDatabase,
@@ -396,6 +398,7 @@ class BackupRestoreManager(
                         restoreStage = RestoreStage.VALIDATING_DATABASE
                         validateRestoredDatabase(stagedDb)
                         AndroidSQLiteDriver().open(stagedDb.path).use(::invalidateRestoredDataRepairs)
+                        keepDownloadsOf(File(currentDbPath), stagedDb)
                     }
 
                     restoreStage = RestoreStage.INSTALLING_DATABASE
@@ -424,6 +427,25 @@ class BackupRestoreManager(
                 throw RestoreFailedException(restoreStage, error)
             }
         }
+
+    // Omar Music: carries this device's download records into the restored library; see keepCurrentDownloads.
+    private suspend fun keepDownloadsOf(
+        current: File,
+        restored: File,
+    ) {
+        val copy = File(context.cacheDir, "restore-current-downloads-${UUID.randomUUID()}.db")
+        try {
+            createDatabaseSnapshot(current, copy)
+            AndroidSQLiteDriver().open(restored.path).use { keepCurrentDownloads(it, copy) }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            // The restore itself must not fail over this: without the records the downloads are lost, as before.
+            Timber.w(error, "Could not keep downloads across restore")
+        } finally {
+            listOf(copy, File("${copy.path}-wal"), File("${copy.path}-shm"), File("${copy.path}-journal")).forEach(File::delete)
+        }
+    }
 
     private suspend fun createDatabaseSnapshot(
         source: File,
