@@ -37,7 +37,10 @@ enum class MeldAppIcon(
     ;
 
     companion object {
-        fun available(easterEggUnlocked: Boolean): List<MeldAppIcon> = entries.filter { it != EASTER_EGG || easterEggUnlocked }
+        // Omar Music ships one icon. The other entries stay so their launcher aliases can still be switched off
+        // on installs that had one of them selected.
+        @Suppress("UNUSED_PARAMETER")
+        fun available(easterEggUnlocked: Boolean): List<MeldAppIcon> = listOf(DEFAULT)
 
         /** Any other value, such as an icon that left the set or a locked Easter Egg, is Default. */
         fun fromPreference(
@@ -52,7 +55,8 @@ val Settings.meldAppIcon: MeldAppIcon
 
 @Composable
 fun meldAppIconChoices(): List<SettingsChoice> =
-    MeldAppIcon.available(Settings.shared.meldEasterEggUnlocked).map { icon ->
+    // With a single icon there is nothing to choose, so the setting is not shown.
+    MeldAppIcon.available(Settings.shared.meldEasterEggUnlocked).takeIf { it.size > 1 }.orEmpty().map { icon ->
         SettingsChoice(icon.name, stringResource(icon.label)) {
             Image(painterResource(icon.artwork), contentDescription = null, modifier = Modifier.size(44.dp))
         }
