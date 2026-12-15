@@ -367,6 +367,15 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 description = stringResource(Res.string.remember_shuffle_and_repeat_desc),
                 checked = settings.rememberShuffleAndRepeat,
             ) { settings.rememberShuffleAndRepeat = it }
+            // Omar Music: downloading is started by the Android player service, so only Android offers it.
+            if (host.platform == SettingsPlatform.ANDROID) {
+                switch(
+                    id = "autoDownloadOnPlay",
+                    title = stringResource(Res.string.meld_auto_download_on_play),
+                    description = stringResource(Res.string.meld_auto_download_on_play_description),
+                    checked = settings.meldAutoDownloadOnPlay,
+                ) { settings.meldAutoDownloadOnPlay = it }
+            }
             switch(
                 id = "autoDownloadOnLike",
                 title = stringResource(Res.string.auto_download_on_like),

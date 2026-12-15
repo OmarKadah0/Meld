@@ -52,6 +52,7 @@ import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import androidx.media3.session.SizeLimitedBitmapLoader
+import com.meld.android.download.startAutoDownloadOnPlay
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
@@ -739,6 +740,7 @@ class MusicService :
             )
         scrobbleManager = ScrobbleManager(serviceScope)
         listeningHistory = AndroidListeningHistory(player, serviceScope, getKoin().get<PlayHistoryRepository>()::recordLocalPlay)
+        startAutoDownloadOnPlay(player, serviceScope, getKoin().get())
         syncPlayback =
             AndroidDeviceConnectPlayback(
                 player = player,

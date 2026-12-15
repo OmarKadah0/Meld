@@ -159,4 +159,6 @@
     <string name="meld_local_cover_change_description">Scegli un'immagine per questo brano</string>
     <string name="meld_local_cover_remove">Rimuovi la copertina personalizzata</string>
     <string name="meld_artist_download_all">Scarica tutti i brani</string>
+    <string name="meld_auto_download_on_play">Scarica i brani che ascolti</string>
+    <string name="meld_auto_download_on_play_description">Ogni brano ascoltato per 15 secondi viene scaricato su questo dispositivo, così potrai riprodurlo offline. Usa spazio e dati.</string>
 </resources>

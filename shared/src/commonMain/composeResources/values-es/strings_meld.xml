@@ -159,4 +159,6 @@
     <string name="meld_local_cover_change_description">Elige una imagen para esta canción</string>
     <string name="meld_local_cover_remove">Quitar la portada personalizada</string>
     <string name="meld_artist_download_all">Descargar todas las canciones</string>
+    <string name="meld_auto_download_on_play">Descargar las canciones que reproduces</string>
+    <string name="meld_auto_download_on_play_description">Cada canción que escuchas durante 15 segundos se descarga en este dispositivo para reproducirla sin conexión. Usa almacenamiento y datos.</string>
 </resources>

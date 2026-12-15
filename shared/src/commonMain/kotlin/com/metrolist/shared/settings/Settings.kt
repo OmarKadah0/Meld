@@ -160,6 +160,7 @@ import com.metrolist.shared.constants.LyricsShareImageStyleKey
 import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MatugenThemeKey
+import com.metrolist.shared.constants.MeldAutoDownloadOnPlayKey
 import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
@@ -410,6 +411,9 @@ class Settings(
     // The rules the origins of the likes were last told by; an older number has them told again.
     var meldSpotifyLikeOriginsVersion by preference(0)
     var meldEasterEggUnlocked by preference(MeldEasterEggUnlockedKey, false)
+
+    // Omar Music: keep every song that is listened to on the device.
+    var meldAutoDownloadOnPlay by preference(MeldAutoDownloadOnPlayKey, true)
 
     // The user's own choices of a YouTube version, kept here as well so that a backup carries them (meld.db is not in one).
     var meldManualMatches by preference("")

@@ -174,4 +174,6 @@
     <string name="meld_local_cover_change_description">اختر صورة لهذه الأغنية</string>
     <string name="meld_local_cover_remove">إزالة الغلاف المخصص</string>
     <string name="meld_artist_download_all">تنزيل كل الأغاني</string>
+    <string name="meld_auto_download_on_play">تنزيل الأغاني التي تشغّلها</string>
+    <string name="meld_auto_download_on_play_description">تُنزَّل كل أغنية تستمع إليها لمدة 15 ثانية على هذا الجهاز لتعمل لاحقًا دون اتصال. يستهلك مساحة تخزين وبيانات.</string>
 </resources>

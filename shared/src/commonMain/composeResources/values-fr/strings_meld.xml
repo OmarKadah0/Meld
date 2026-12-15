@@ -159,4 +159,6 @@
     <string name="meld_local_cover_change_description">Choisissez une image pour ce titre</string>
     <string name="meld_local_cover_remove">Retirer la pochette personnalisée</string>
     <string name="meld_artist_download_all">Télécharger tous les titres</string>
+    <string name="meld_auto_download_on_play">Télécharger les titres écoutés</string>
+    <string name="meld_auto_download_on_play_description">Chaque titre écouté pendant 15 secondes est téléchargé sur cet appareil pour être lu hors connexion. Utilise de l’espace et des données.</string>
 </resources>

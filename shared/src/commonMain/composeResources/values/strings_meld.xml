@@ -174,4 +174,7 @@
     <string name="meld_local_cover_remove">Remove custom cover</string>
     <!-- Omar Music: artist menu action that downloads every song of the artist. -->
     <string name="meld_artist_download_all">Download all songs</string>
+    <!-- Omar Music: setting that downloads every song after 15 seconds of playback. -->
+    <string name="meld_auto_download_on_play">Download songs you play</string>
+    <string name="meld_auto_download_on_play_description">Every song you listen to for 15 seconds is downloaded to this device, so it plays offline later. Uses storage and data.</string>
 </resources>

@@ -154,4 +154,6 @@
     <string name="meld_local_cover_change_description">इस गाने के लिए एक तस्वीर चुनें</string>
     <string name="meld_local_cover_remove">कस्टम कवर हटाएं</string>
     <string name="meld_artist_download_all">सभी गाने डाउनलोड करें</string>
+    <string name="meld_auto_download_on_play">चलाए गए गाने डाउनलोड करें</string>
+    <string name="meld_auto_download_on_play_description">15 सेकंड तक सुना गया हर गाना इस डिवाइस पर डाउनलोड होता है, ताकि बाद में ऑफ़लाइन चल सके। स्टोरेज और डेटा इस्तेमाल होता है।</string>
 </resources>

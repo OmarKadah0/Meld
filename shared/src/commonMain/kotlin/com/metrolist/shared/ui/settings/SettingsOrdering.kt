@@ -97,6 +97,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                     listOf(
                         "autoLoadMore",
                         "classicRecommendations",
+                        "autoDownloadOnPlay",
                         "autoDownloadOnLike",
                         "autoDownloadSavedCollections",
                         "persistentQueue",
