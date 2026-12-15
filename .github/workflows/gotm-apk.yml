@@ -143,3 +143,15 @@ jobs:
             --title "Meld GOTM $VERSION" \
             --notes "$notes" \
             --latest
+
+      # The app reads this copy of the releases list first: a release download is not held to the API's
+      # 60 requests an hour per address, which phones behind a shared carrier address use up.
+      - name: Publish the releases list for the updater
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" > releases.json
+          python3 -c "import json; d = json.load(open('releases.json')); assert isinstance(d, list) and d, 'empty list'"
+          gh release upload "v$VERSION" releases.json --repo "$GITHUB_REPOSITORY" --clobber

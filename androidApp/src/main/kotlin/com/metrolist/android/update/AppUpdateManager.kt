@@ -131,6 +131,10 @@ enum class UpdateFailure { CHECK, NO_APK, DOWNLOAD, DIGEST, INSTALL }
 object AppUpdateManager {
     const val CHANNEL_ID = "updates"
     private const val RELEASES_URL = "https://api.github.com/repos/OmarKadah0/Meld/releases?per_page=50"
+
+    // Omar Music: the same list, published with each release by the GOTM APK workflow. A plain download is not
+    // held to the API's 60 requests an hour per address, which phones behind a shared carrier address run out of.
+    private const val RELEASES_MANIFEST_URL = "https://github.com/OmarKadah0/Meld/releases/latest/download/releases.json"
     private const val NIGHTLY_RELEASE_URL = "https://api.github.com/repos/OmarKadah0/Meld/releases/tags/$NIGHTLY_TAG"
     private const val NOTIFICATION_ID = 1400
     private const val INSTALL_RESULT_NOTIFICATION_ID = 1401
@@ -294,19 +298,21 @@ object AppUpdateManager {
                 }
                 if (!crashRecovery) Settings.shared.lastUpdateCheckAttemptTimestamp = System.currentTimeMillis()
                 runCatching {
-                    val request =
-                        Request
-                            .Builder()
-                            .url(RELEASES_URL)
-                            .header("Accept", "application/vnd.github+json")
-                            .header("X-GitHub-Api-Version", "2022-11-28")
-                            .header("User-Agent", "Meld/${BuildConfig.VERSION_NAME}")
-                            .build()
-                    val allReleases =
-                        client.newCall(request).execute().use { response ->
+                    fun releasesFrom(url: String): List<GitHubRelease> {
+                        val request =
+                            Request
+                                .Builder()
+                                .url(url)
+                                .header("Accept", "application/vnd.github+json")
+                                .header("X-GitHub-Api-Version", "2022-11-28")
+                                .header("User-Agent", "Meld/${BuildConfig.VERSION_NAME}")
+                                .build()
+                        return client.newCall(request).execute().use { response ->
                             check(response.isSuccessful) { "GitHub returned ${response.code}" }
                             json.decodeFromString<List<GitHubRelease>>(checkNotNull(response.body).string())
                         }
+                    }
+                    val allReleases = runCatching { releasesFrom(RELEASES_MANIFEST_URL) }.getOrElse { releasesFrom(RELEASES_URL) }
                     val publicReleases =
                         allReleases
                             .filter { release -> !release.draft && ReleaseVersion.parse(release.tagName) != null }
