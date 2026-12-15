@@ -24,3 +24,10 @@ KMP-specific translations are project contributions, not part of the upstream im
 `shared/src/commonMain/composeResources/values-*/strings.xml` and are maintained through the
 [Metrolist KMP Weblate project](https://translate.metrolist.cc/projects/metrolist-kmp/metrolist-kmp/).
 See [strings.md](strings.md) for the catalog workflow.
+
+## Omar Music
+
+The Arabic catalog (`values-ar/strings.xml`) also carries strings taken from Metrolist's shared Arabic catalog at
+revision [`61afecc550d8d5480438334c836164906e094c84`](https://github.com/MetrolistGroup/Metrolist/blob/61afecc550d8d5480438334c836164906e094c84/shared/src/commonMain/composeResources/values-ar/strings.xml),
+for keys this fork did not have yet. They are the same Weblate translations, under the same GPL-3.0 license and credits.
+Seven keys Metrolist had not translated were translated for Omar Music and are marked in that file.
