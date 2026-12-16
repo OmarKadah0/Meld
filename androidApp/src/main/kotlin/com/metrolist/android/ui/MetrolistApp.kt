@@ -166,6 +166,10 @@ import com.meld.spotify.ui.SpotifyPlaylistPickerHost
 import com.metrolist.android.App
 import com.metrolist.android.BuildConfig
 import com.metrolist.android.LocalListenTogetherManager
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.meld.glass.LocalGlassBackdrop
+import com.meld.glass.glassEnabled
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.LocalPlayerExpanded
 import com.metrolist.android.LocalPlayerExpandedOrExpanding
@@ -976,6 +980,8 @@ fun MetrolistApp(
             }
         }
         val menuState = remember { MenuState() }
+        // Omar Music: the screen content the glass mini player shows through.
+        val appGlassBackdrop = if (glassEnabled) rememberLayerBackdrop() else null
         val menuAnchor = rememberCursorContextMenuState()
         val navigationMotion = rememberNavigationMotion()
         // Stretch overscroll re-renders the whole list into an offscreen layer every frame at the edges.
@@ -1000,6 +1006,7 @@ fun MetrolistApp(
             LocalListenTogetherManager provides listenTogetherManager,
             LocalIsTv provides isAndroidTv,
             LocalMenuState provides menuState,
+            LocalGlassBackdrop provides appGlassBackdrop,
             LocalUseDesktopUi provides useDesktopUi,
             LocalContextMenuAnchor provides menuAnchor,
             LocalMouseScrollFactors provides rememberMouseScrollFactors(),
@@ -1496,7 +1503,7 @@ fun MetrolistApp(
                                             } else {
                                                 Modifier
                                             },
-                                        ),
+                                        ).then(if (appGlassBackdrop != null) Modifier.layerBackdrop(appGlassBackdrop) else Modifier),
                             ) {
                                 Column(
                                     // Measure the full content slot before the import card and top inset reduce the scaffold.

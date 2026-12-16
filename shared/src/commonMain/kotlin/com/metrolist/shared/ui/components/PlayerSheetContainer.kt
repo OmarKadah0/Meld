@@ -29,6 +29,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.meld.glass.LocalGlassBackdrop
+import com.meld.glass.glassEnabled
+import com.meld.glass.glassSurface
 import com.metrolist.shared.ui.design.expressive.theme.ExpressiveMiniPlayerShape
 import com.metrolist.shared.ui.utils.settled
 
@@ -75,9 +78,15 @@ fun PlayerSheetSurface(
     content: @Composable () -> Unit,
 ) {
     val container = LocalPlayerSheetContainer.current
+    // Omar Music: a glass mini player leaves the container clear and draws the glass itself.
+    val glass = if (container != null && glassEnabled) LocalGlassBackdrop.current else null
     val style =
-        remember(color, cornerRadius, expressive, elevation, border) {
-            PlayerSheetContainerStyle(color, cornerRadius, expressive, elevation, border)
+        remember(color, cornerRadius, expressive, elevation, border, glass) {
+            if (glass == null) {
+                PlayerSheetContainerStyle(color, cornerRadius, expressive, elevation, border)
+            } else {
+                PlayerSheetContainerStyle(Color.Transparent, cornerRadius, expressive, 0.dp, border)
+            }
         }
     SideEffect { container?.style = style }
     val shape = remember(style) { style.shape(0f) }
@@ -96,7 +105,7 @@ fun PlayerSheetSurface(
                     }
                 }
             },
-        )
+        ).then(if (glass != null) Modifier.glassSurface(glass, { shape }, color) else Modifier)
     val surfaceColor = if (container == null) color else Color.Transparent
     val surfaceElevation = if (container == null) elevation else 0.dp
     val surfaceBorder = if (container == null) border else null

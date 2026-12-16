@@ -1,5 +1,7 @@
 package com.metrolist.shared.ui.components
 
+import com.meld.glass.SheetWindowBlur
+import com.meld.glass.glassSheetColor
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -151,6 +153,7 @@ fun ModalBottomSheet(
     remember { containers?.takePopupSource() }
     ModalSheetDialog(onDismissRequest = dismissSheet, properties = properties, contentColor = contentColor) { backProgress ->
         CompositionLocalProvider(LocalDensity provides density) {
+            SheetWindowBlur(scrimAlpha)
             Box(Modifier.fillMaxSize().blockInput(!requestedVisible || !sheetState.acceptsInput)) {
                 Box(
                     Modifier
@@ -218,7 +221,7 @@ fun ModalBottomSheet(
                                         }
                                     },
                             shape = shape,
-                            color = containerColor,
+                            color = glassSheetColor(containerColor),
                             contentColor = contentColor,
                             tonalElevation = tonalElevation,
                         ) {

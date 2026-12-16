@@ -85,6 +85,15 @@ fun Modifier.glassSurface(
     )
 }
 
+/**
+ * The colour the player sheet's container starts from when collapsed. A glass mini player registers a clear
+ * colour, and the container then fades in from clear instead of from the mini player's colour.
+ */
+fun collapsedSheetColor(
+    color: Color,
+    expanded: Color,
+): Color = if (color.alpha == 0f) expanded.copy(alpha = 0f) else color.copy(alpha = 1f)
+
 private const val LITE_BLUR_SCALE = 0.6f
 private const val REFRACTION_HEIGHT_DP = 14f
 private const val REFRACTION_AMOUNT_DP = 30f
