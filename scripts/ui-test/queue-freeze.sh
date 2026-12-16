@@ -48,7 +48,8 @@ threads() {
   adb shell dumpsys gfxinfo "$PKG" > "$OUT/$1-gfxinfo.txt"
   grep -E "Total frames|Janky frames|percentile" "$OUT/$1-gfxinfo.txt" | head -6 | tee -a "$OUT/steps.txt"
 }
-step() { shot "$1"; dump "$1"; threads "$1"; }
+labels() { [[ -f "$OUT/$1.xml" ]] && grep -o 'content-desc="[^"]\+"' "$OUT/$1.xml" | sort -u | tr '\n' ' ' | sed "s/^/[$1 labels] /" | tee -a "$OUT/steps.txt"; echo; }
+step() { shot "$1"; dump "$1"; labels "$1"; threads "$1"; }
 
 adb root > /dev/null; sleep 3; adb wait-for-device
 adb shell settings put system screen_off_timeout 1800000
@@ -72,10 +73,8 @@ sleep 30
 step 01-after-deeplink
 
 if ! python3 "$HERE/ui.py" "$OUT/01-after-deeplink.xml" '^Queue$' > /dev/null; then
-  read -r w h < <(adb shell wm size | tr -d '\r' | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
-  log "expanding the player by dragging the mini player up (${w}x${h})"
-  adb shell input swipe $((w / 2)) $((h * 86 / 100)) $((w / 2)) $((h * 20 / 100)) 300
-  sleep 5
+  log "expanding the player by tapping the mini player's title"
+  tap 01-after-deeplink '(?i)^never gonna give you up$' && sleep 6
 fi
 step 02-player
 
