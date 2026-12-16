@@ -85,11 +85,16 @@ adb shell input keyevent KEYCODE_BACK
 sleep 5
 step 04-after-back
 
-# Reopen and press the queue's own close button.
-dump 05-player-again && tap 05-player-again '^Queue$' && sleep 5
-step 06-queue-open-again
-tap 06-queue-open-again '(?i)collapse|close|hide|dismiss|down' bottom && sleep 5
-step 07-after-close-button
+# Open the queue and close it with its own collapse button, several times, the way the bug was reported.
+for round in 1 2 3 4 5; do
+  dump "1${round}a-player" || true
+  tap "1${round}a-player" '^Queue$' || break
+  sleep 4
+  step "1${round}b-queue-open"
+  tap "1${round}b-queue-open" '^Collapse$' bottom || break
+  sleep 4
+  step "1${round}c-after-collapse"
+done
 
 adb logcat -d > "$OUT/logcat.txt"
 adb logcat -b crash -d > "$OUT/crash.txt"
