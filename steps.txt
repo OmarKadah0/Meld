@@ -1,0 +1,59 @@
+[10:30:03] installing
+[10:30:37] ui dump 00-first-launch took 2s
+[10:30:38] onboarding marked complete
+[10:31:26] ui dump 01-after-deeplink took 13s
+[01-after-deeplink labels] content-desc="Energize, chip" content-desc="Feel good, chip" content-desc="History" content-desc="Listen Together" content-desc="Next" content-desc="Open a random item" content-desc="Play" content-desc="Podcasts, chip" content-desc="Previous" content-desc="Profile" content-desc="Recognize music" content-desc="Relax, chip" content-desc="Search" content-desc="Workout, chip" [10:31:30] thread dump 01-after-deeplink saved
+Total frames rendered: 391
+Janky frames: 391 (100.00%)
+Janky frames (legacy): 391 (100.00%)
+50th percentile: 150ms
+90th percentile: 200ms
+95th percentile: 250ms
+[10:31:31] expanding the player by tapping the mini player's title
+[10:31:31] tap '(?i)^never gonna give you up$' at 426 2007
+[10:31:41] ui dump 02-player took 3s
+[02-player labels] content-desc="Album art" content-desc="Collapse" content-desc="Like" content-desc="Lyrics" content-desc="More options" content-desc="Next" content-desc="Play on TVs and speakers" content-desc="Playback position" content-desc="Previous" content-desc="Queue" content-desc="Repeat: Off" content-desc="Share" content-desc="Shuffle" content-desc="Sleep timer" content-desc="Song" content-desc="Video" [10:31:46] thread dump 02-player saved
+Total frames rendered: 405
+Janky frames: 405 (100.00%)
+Janky frames (legacy): 405 (100.00%)
+50th percentile: 150ms
+90th percentile: 250ms
+95th percentile: 300ms
+[10:31:46] tap '^Queue$' at 105 2241
+[10:31:54] ui dump 03-queue-open took 3s
+[03-queue-open labels] content-desc="All, chip" content-desc="Collapse" content-desc="Deep cuts, chip" content-desc="Discover, chip" content-desc="Drag handle" content-desc="More options" content-desc="Party, chip" content-desc="Play Cheri Cheri Lady (Live) by Modern Talking" content-desc="Play Dancing In the Dark by Bruce Springsteen" content-desc="Play Down Under by Men At Work" content-desc="Play I Was Made For Lovin' You by Kiss" content-desc="Play I'm Good (Blue) by David Guetta, Bebe Rexha" content-desc="Play Never Gonna Give You Up by Rick Astley" content-desc="Play Nothing's Gonna Stop Us Now by Starship" content-desc="Play Somebody's Watching Me (Official Music Video) by Rockwell" content-desc="Play Sweet Dreams (Are Made Of This) by Eurythmics, Annie Lennox, Dave Stewart" content-desc="Play Wake Me Up Before You Go-Go (Official Video) by Wham!" content-desc="Pop, chip" content-desc="Popular, chip" content-desc="Repeat mode off" content-desc="Shuffle" content-desc="Sleep timer" content-desc="Unlock queue" [10:31:58] thread dump 03-queue-open saved
+Total frames rendered: 416
+Janky frames: 416 (100.00%)
+Janky frames (legacy): 416 (100.00%)
+50th percentile: 150ms
+90th percentile: 250ms
+95th percentile: 350ms
+[10:31:58] probing: back key
+[10:32:06] ui dump 04-after-back took 2s
+[04-after-back labels] content-desc="Album art" content-desc="Collapse" content-desc="Like" content-desc="Lyrics" content-desc="More options" content-desc="Next" content-desc="Play on TVs and speakers" content-desc="Playback position" content-desc="Previous" content-desc="Queue" content-desc="Repeat: Off" content-desc="Share" content-desc="Shuffle" content-desc="Sleep timer" content-desc="Song" content-desc="Video" [10:32:10] thread dump 04-after-back saved
+Total frames rendered: 431
+Janky frames: 431 (100.00%)
+Janky frames (legacy): 431 (100.00%)
+50th percentile: 150ms
+90th percentile: 250ms
+95th percentile: 300ms
+[10:32:12] ui dump 05-player-again took 2s
+[10:32:12] tap '^Queue$' at 105 2241
+[10:32:19] ui dump 06-queue-open-again took 2s
+[06-queue-open-again labels] content-desc="All, chip" content-desc="Collapse" content-desc="Deep cuts, chip" content-desc="Discover, chip" content-desc="Drag handle" content-desc="More options" content-desc="Party, chip" content-desc="Play Cheri Cheri Lady (Live) by Modern Talking" content-desc="Play Dancing In the Dark by Bruce Springsteen" content-desc="Play Down Under by Men At Work" content-desc="Play I Was Made For Lovin' You by Kiss" content-desc="Play I'm Good (Blue) by David Guetta, Bebe Rexha" content-desc="Play Never Gonna Give You Up by Rick Astley" content-desc="Play Nothing's Gonna Stop Us Now by Starship" content-desc="Play Somebody's Watching Me (Official Music Video) by Rockwell" content-desc="Play Sweet Dreams (Are Made Of This) by Eurythmics, Annie Lennox, Dave Stewart" content-desc="Play Wake Me Up Before You Go-Go (Official Video) by Wham!" content-desc="Pop, chip" content-desc="Popular, chip" content-desc="Repeat mode off" content-desc="Shuffle" content-desc="Sleep timer" content-desc="Unlock queue" [10:32:23] thread dump 06-queue-open-again saved
+Total frames rendered: 443
+Janky frames: 443 (100.00%)
+Janky frames (legacy): 443 (100.00%)
+50th percentile: 150ms
+90th percentile: 250ms
+95th percentile: 300ms
+[10:32:23] tap '(?i)collapse|close|hide|dismiss|down' at 540 2013
+[10:32:36] ui dump 07-after-close-button took 6s
+[07-after-close-button labels] content-desc="All, chip" content-desc="Collapse" content-desc="Deep cuts, chip" content-desc="Discover, chip" content-desc="Drag handle" content-desc="Loading queue…" content-desc="More options" content-desc="Party, chip" content-desc="Play Cheri Cheri Lady (Live) by Modern Talking" content-desc="Play Dancing In the Dark by Bruce Springsteen" content-desc="Play Down Under by Men At Work" content-desc="Play I Was Made For Lovin' You by Kiss" content-desc="Play I'm Good (Blue) by David Guetta, Bebe Rexha" content-desc="Play Never Gonna Give You Up by Rick Astley" content-desc="Play Nothing's Gonna Stop Us Now by Starship" content-desc="Play Somebody's Watching Me (Official Music Video) by Rockwell" content-desc="Play Sweet Dreams (Are Made Of This) by Eurythmics, Annie Lennox, Dave Stewart" content-desc="Play Wake Me Up Before You Go-Go (Official Video) by Wham!" content-desc="Pop, chip" content-desc="Popular, chip" content-desc="Repeat mode off" content-desc="Shuffle" content-desc="Sleep timer" content-desc="Unlock queue" [10:32:40] thread dump 07-after-close-button saved
+Total frames rendered: 664
+Janky frames: 664 (100.00%)
+Janky frames (legacy): 664 (100.00%)
+50th percentile: 150ms
+90th percentile: 200ms
+95th percentile: 300ms
+[10:32:41] done
