@@ -71,6 +71,14 @@ internal class VoiceEffectsAudioProcessor(
     private var reverbs: Array<Reverb> = emptyArray()
     private var limiterGain = 1f
     private var limiterRelease = 0f
+    private var limiterAttack = 0f
+    private var lookaheadFrames = 1
+    private var delay = FloatArray(0)
+    private var queueGain = FloatArray(0)
+    private var queueFrame = LongArray(0)
+    private var queueHead = 0
+    private var queueSize = 0
+    private var frameCount = 0L
 
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
         if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT || inputAudioFormat.channelCount !in 1..2) {
@@ -80,6 +88,13 @@ internal class VoiceEffectsAudioProcessor(
         sampleRate = inputAudioFormat.sampleRate
         bassCoefficient = (1.0 - exp(-2.0 * PI * KARAOKE_BASS_HZ / sampleRate)).toFloat()
         limiterRelease = exp(-1.0 / (LIMITER_RELEASE_SECONDS * sampleRate)).toFloat()
+        lookaheadFrames = (LIMITER_LOOKAHEAD_SECONDS * sampleRate).roundToInt().coerceAtLeast(1)
+        // Most of the way down within the look-ahead, so the gain is low by the time the peak leaves the delay.
+        limiterAttack = (1.0 - exp(-LIMITER_ATTACK_SPEED / lookaheadFrames)).toFloat()
+        delay = FloatArray(lookaheadFrames * channels)
+        queueGain = FloatArray(lookaheadFrames + 1)
+        queueFrame = LongArray(lookaheadFrames + 1)
+        resetLimiter()
         reverbs = Array(channels) { channel -> Reverb(sampleRate, stereoSpread = if (channel == 1) STEREO_SPREAD else 0) }
         return inputAudioFormat
     }
@@ -90,7 +105,7 @@ internal class VoiceEffectsAudioProcessor(
         val output = replaceOutputBuffer(size)
         val current = effects()
         if (current.off) {
-            limiterGain = 1f
+            if (frameCount != 0L) resetLimiter()
             output.put(inputBuffer)
             output.flip()
             return
@@ -159,24 +174,60 @@ internal class VoiceEffectsAudioProcessor(
     }
 
     /**
-     * Applies [gain] and holds every frame under [LIMITER_CEILING]: the gain drops at once on a peak that would
-     * go over and comes back over [LIMITER_RELEASE_SECONDS], the way a broadcast limiter does.
+     * Applies [gain] and holds every frame under [LIMITER_CEILING] with a look-ahead limiter: the audio is delayed by
+     * [LIMITER_LOOKAHEAD_SECONDS], the gain starts falling that much before a peak arrives instead of on it, and it
+     * comes back over [LIMITER_RELEASE_SECONDS]. Falling early is what keeps a large boost (200 %, 400 %) from
+     * crackling on drums. The gain needed over the look-ahead window is its minimum, kept in a monotonic queue.
      */
     private fun limit(
         count: Int,
         gain: Float,
     ) {
+        val window = lookaheadFrames
         var frame = 0
         while (frame < count) {
             val end = minOf(frame + channels, count)
             var peak = 0f
             for (i in frame until end) peak = maxOf(peak, abs(work[i] * gain))
-            val target = if (peak > LIMITER_CEILING) LIMITER_CEILING / peak else 1f
-            limiterGain = if (target < limiterGain) target else target + (limiterGain - target) * limiterRelease
+            val needed = if (peak > LIMITER_CEILING) LIMITER_CEILING / peak else 1f
+
+            // Window minimum of the needed gain over the frames still in the delay line.
+            while (queueSize > 0 && queueGain[(queueHead + queueSize - 1) % queueGain.size] >= needed) queueSize--
+            val tail = (queueHead + queueSize) % queueGain.size
+            queueGain[tail] = needed
+            queueFrame[tail] = frameCount
+            queueSize++
+            while (queueFrame[queueHead] < frameCount - window) {
+                queueHead = (queueHead + 1) % queueGain.size
+                queueSize--
+            }
+            val target = queueGain[queueHead]
+            limiterGain =
+                if (target < limiterGain) {
+                    limiterGain + (target - limiterGain) * limiterAttack
+                } else {
+                    target + (limiterGain - target) * limiterRelease
+                }
+
             val applied = gain * limiterGain
-            for (i in frame until end) work[i] *= applied
+            val slot = (frameCount % window).toInt() * channels
+            for (i in frame until end) {
+                val channel = i - frame
+                val delayed = delay[slot + channel]
+                delay[slot + channel] = work[i]
+                work[i] = delayed * applied
+            }
+            frameCount++
             frame = end
         }
+    }
+
+    private fun resetLimiter() {
+        limiterGain = 1f
+        frameCount = 0L
+        queueHead = 0
+        queueSize = 0
+        delay.fill(0f)
     }
 
     private fun addReverb(
@@ -197,7 +248,7 @@ internal class VoiceEffectsAudioProcessor(
     }
 
     override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
-        limiterGain = 1f
+        resetLimiter()
         bassState = 0f
         bassState2 = 0f
         reverbs.forEach(Reverb::clear)
@@ -293,6 +344,8 @@ internal class VoiceEffectsAudioProcessor(
         const val WET_GAIN = 3f
         const val LIMITER_CEILING = 31_784f // 0.97 of full scale
         const val LIMITER_RELEASE_SECONDS = 0.25
+        const val LIMITER_LOOKAHEAD_SECONDS = 0.004
+        const val LIMITER_ATTACK_SPEED = 6.0
 
         fun clip(value: Float): Short = value.coerceIn(Short.MIN_VALUE.toFloat(), Short.MAX_VALUE.toFloat()).toInt().toShort()
     }

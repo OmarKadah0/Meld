@@ -14,7 +14,9 @@ package com.metrolist.shared.ui.settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
-import com.meld.audio.MAX_VOLUME_BOOST_DB
+import com.meld.audio.MAX_VOLUME_BOOST_PERCENT
+import com.meld.audio.volumeBoostDb
+import com.meld.audio.volumeBoostPercent
 import com.meld.device.rememberBackgroundPlaybackAccess
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.KeepScreenOnMode
@@ -345,16 +347,21 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 ) { settings.meldReverbRoom = it }
             }
             group("meldSound", stringResource(Res.string.meld_sound_boost)) {
+                // Shown and set as a percentage of the song's level (200 % is about +6 dB); stored in dB.
+                val boostPercent = volumeBoostPercent(settings.meldVolumeBoostDb)
                 inlineSlider(
                     id = "meldVolumeBoost",
                     title = stringResource(Res.string.meld_volume_boost),
                     description = stringResource(Res.string.meld_volume_boost_description),
-                    valueLabel = stringResource(Res.string.loudness_value, "+${settings.meldVolumeBoostDb.roundToInt()}"),
-                    value = settings.meldVolumeBoostDb,
-                    defaultValue = settings.defaultValue(settings::meldVolumeBoostDb),
-                    range = 0f..MAX_VOLUME_BOOST_DB,
-                    steps = MAX_VOLUME_BOOST_DB.toInt() - 1,
-                ) { settings.meldVolumeBoostDb = it.roundToInt().toFloat() }
+                    valueLabel = "${boostPercent.roundToInt()}${stringResource(Res.string.percent_symbol)}",
+                    value = boostPercent,
+                    defaultValue = 100f,
+                    range = 100f..MAX_VOLUME_BOOST_PERCENT,
+                    steps = ((MAX_VOLUME_BOOST_PERCENT - 100f) / VOLUME_BOOST_STEP_PERCENT).toInt() - 1,
+                ) { percent ->
+                    val snapped = (percent / VOLUME_BOOST_STEP_PERCENT).roundToInt() * VOLUME_BOOST_STEP_PERCENT
+                    settings.meldVolumeBoostDb = volumeBoostDb(snapped)
+                }
                 inlineSlider(
                     id = "meldBalance",
                     title = stringResource(Res.string.meld_balance),
@@ -548,3 +555,5 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
         }
     }
 }
+
+private const val VOLUME_BOOST_STEP_PERCENT = 25f
