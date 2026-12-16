@@ -18,7 +18,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
             }
 
             SettingsPageId.PLAYER -> {
-                listOf("audio", "sound", "voiceEffects", "video", "cast", "queue", "device")
+                listOf("audio", "sound", "voiceEffects", "meldSound", "video", "cast", "queue", "device")
             }
 
             SettingsPageId.LYRICS -> {

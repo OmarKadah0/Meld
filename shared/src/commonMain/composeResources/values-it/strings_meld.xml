@@ -182,4 +182,11 @@
     <string name="meld_glass_refraction">Rifrazione</string>
     <string name="meld_glass_refraction_description">Quanto il bordo del vetro piega ciò che c'è dietro. Richiede Android 13 o successivo.</string>
     <string name="meld_glass_tint">Tinta</string>
+    <string name="meld_sound_boost">Volume e bilanciamento</string>
+    <string name="meld_volume_boost">Amplificatore volume</string>
+    <string name="meld_volume_boost_description">Alza il volume dei brani bassi e degli altoparlanti deboli. Un limitatore abbassa i passaggi forti per evitare distorsioni.</string>
+    <string name="meld_balance">Bilanciamento</string>
+    <string name="meld_balance_value">S %1$d · D %2$d</string>
+    <string name="meld_mono">Audio mono</string>
+    <string name="meld_mono_description">Riproduce entrambi i canali in ciascun orecchio, per ascoltare con un solo auricolare.</string>
 </resources>

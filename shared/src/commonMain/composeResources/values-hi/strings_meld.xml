@@ -177,4 +177,11 @@
     <string name="meld_glass_refraction">रोशनी का मुड़ना</string>
     <string name="meld_glass_refraction_description">ग्लास का किनारा पीछे की चीज़ों को कितना मोड़ता है। Android 13 या नया चाहिए।</string>
     <string name="meld_glass_tint">रंगत</string>
+    <string name="meld_sound_boost">वॉल्यूम और बैलेंस</string>
+    <string name="meld_volume_boost">वॉल्यूम बूस्टर</string>
+    <string name="meld_volume_boost_description">धीमे गानों और कमज़ोर स्पीकर की आवाज़ बढ़ाता है। लिमिटर तेज़ हिस्सों को कम कर देता है ताकि आवाज़ न फटे।</string>
+    <string name="meld_balance">बैलेंस</string>
+    <string name="meld_balance_value">बायाँ %1$d · दायाँ %2$d</string>
+    <string name="meld_mono">मोनो ऑडियो</string>
+    <string name="meld_mono_description">दोनों चैनल हर कान में चलाता है, एक ईयरबड से सुनने के लिए।</string>
 </resources>

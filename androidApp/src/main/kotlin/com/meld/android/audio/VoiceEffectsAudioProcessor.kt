@@ -5,10 +5,13 @@ import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
 import androidx.media3.common.util.UnstableApi
+import com.meld.audio.MAX_VOLUME_BOOST_DB
 import com.metrolist.shared.settings.Settings
 import java.nio.ByteBuffer
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.pow
 import kotlin.math.roundToInt
 
 /** What the effects read from the settings once per buffer. */
@@ -19,8 +22,14 @@ internal data class VoiceEffects(
     val reverb: Float,
     /** 0 = a small room, 1 = a hall. */
     val room: Float,
+    /** Linear gain of the volume booster, 1 = off. */
+    val boost: Float = 1f,
+    /** -1 = left only, 0 = centre, 1 = right only. */
+    val balance: Float = 0f,
+    /** Both channels mixed into each ear. */
+    val mono: Boolean = false,
 ) {
-    val off: Boolean get() = karaoke <= 0f && reverb <= 0f
+    val off: Boolean get() = karaoke <= 0f && reverb <= 0f && boost <= 1f && balance == 0f && !mono
 
     companion object {
         fun fromSettings(): VoiceEffects {
@@ -29,17 +38,23 @@ internal data class VoiceEffects(
                 karaoke = if (settings.meldKaraokeEnabled) settings.meldKaraokeStrength.coerceIn(0f, 1f) else 0f,
                 reverb = settings.meldReverbAmount.coerceIn(0f, 1f),
                 room = settings.meldReverbRoom.coerceIn(0f, 1f),
+                boost = 10f.pow(settings.meldVolumeBoostDb.coerceIn(0f, MAX_VOLUME_BOOST_DB) / 20f),
+                balance = settings.meldBalance.coerceIn(-1f, 1f),
+                mono = settings.meldMono,
             )
         }
     }
 }
 
 /**
- * Omar Music: karaoke (vocal removal) and reverb on the PCM the player plays, after the equalizer.
+ * Omar Music: karaoke (vocal removal), reverb, mono, balance and the volume booster on the PCM the player
+ * plays, after the equalizer.
  *
  * Karaoke removes what both channels share, which in most mixes is the lead vocal, and keeps that shared part
  * below [KARAOKE_BASS_HZ] so kick and bass stay. Mono audio has no stereo picture to separate, so karaoke leaves
  * it alone. Reverb is a Schroeder/Freeverb network of four combs and two allpasses per channel.
+ * Everything is worked in floats and goes through one peak limiter at the end, so the booster and the reverb
+ * turn the gain down on loud passages instead of clipping them.
  * 16-bit PCM only, like the equalizer; any other encoding passes through untouched.
  */
 @OptIn(UnstableApi::class)
@@ -49,10 +64,13 @@ internal class VoiceEffectsAudioProcessor(
     private var channels = 0
     private var sampleRate = 0
     private var samples = ShortArray(0)
+    private var work = FloatArray(0)
     private var bassState = 0f
     private var bassState2 = 0f
     private var bassCoefficient = 0f
     private var reverbs: Array<Reverb> = emptyArray()
+    private var limiterGain = 1f
+    private var limiterRelease = 0f
 
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
         if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT || inputAudioFormat.channelCount !in 1..2) {
@@ -61,6 +79,7 @@ internal class VoiceEffectsAudioProcessor(
         channels = inputAudioFormat.channelCount
         sampleRate = inputAudioFormat.sampleRate
         bassCoefficient = (1.0 - exp(-2.0 * PI * KARAOKE_BASS_HZ / sampleRate)).toFloat()
+        limiterRelease = exp(-1.0 / (LIMITER_RELEASE_SECONDS * sampleRate)).toFloat()
         reverbs = Array(channels) { channel -> Reverb(sampleRate, stereoSpread = if (channel == 1) STEREO_SPREAD else 0) }
         return inputAudioFormat
     }
@@ -71,19 +90,27 @@ internal class VoiceEffectsAudioProcessor(
         val output = replaceOutputBuffer(size)
         val current = effects()
         if (current.off) {
+            limiterGain = 1f
             output.put(inputBuffer)
             output.flip()
             return
         }
         val count = size / 2
-        if (samples.size < count) samples = ShortArray(count)
+        if (samples.size < count) {
+            samples = ShortArray(count)
+            work = FloatArray(count)
+        }
         // Media3 PCM buffers use native byte order, which the short views inherit.
         inputBuffer.asShortBuffer().get(samples, 0, count)
         inputBuffer.position(inputBuffer.limit())
+        for (i in 0 until count) work[i] = samples[i].toFloat()
 
         if (channels == 2 && current.karaoke > 0f) removeCentre(count, current.karaoke)
         if (current.reverb > 0f) addReverb(count, current.reverb, current.room)
+        if (channels == 2 && (current.mono || current.balance != 0f)) shapeStereo(count, current.mono, current.balance)
+        limit(count, current.boost.coerceAtLeast(1f))
 
+        for (i in 0 until count) samples[i] = clip(work[i])
         output.asShortBuffer().put(samples, 0, count)
         output.position(count * 2)
         output.flip()
@@ -95,17 +122,60 @@ internal class VoiceEffectsAudioProcessor(
     ) {
         var i = 0
         while (i + 1 < count) {
-            val left = samples[i].toFloat()
-            val right = samples[i + 1].toFloat()
+            val left = work[i]
+            val right = work[i + 1]
             val mid = (left + right) * 0.5f
             val side = (left - right) * 0.5f
             // Two one-pole stages: one lets too much of the voice's lower range through.
             bassState += bassCoefficient * (mid - bassState)
             bassState2 += bassCoefficient * (bassState - bassState2)
             val keptMid = mid + (bassState2 - mid) * strength
-            samples[i] = clip(keptMid + side)
-            samples[i + 1] = clip(keptMid - side)
+            work[i] = keptMid + side
+            work[i + 1] = keptMid - side
             i += 2
+        }
+    }
+
+    private fun shapeStereo(
+        count: Int,
+        mono: Boolean,
+        balance: Float,
+    ) {
+        val leftGain = (1f - balance).coerceAtMost(1f)
+        val rightGain = (1f + balance).coerceAtMost(1f)
+        var i = 0
+        while (i + 1 < count) {
+            var left = work[i]
+            var right = work[i + 1]
+            if (mono) {
+                val mid = (left + right) * 0.5f
+                left = mid
+                right = mid
+            }
+            work[i] = left * leftGain
+            work[i + 1] = right * rightGain
+            i += 2
+        }
+    }
+
+    /**
+     * Applies [gain] and holds every frame under [LIMITER_CEILING]: the gain drops at once on a peak that would
+     * go over and comes back over [LIMITER_RELEASE_SECONDS], the way a broadcast limiter does.
+     */
+    private fun limit(
+        count: Int,
+        gain: Float,
+    ) {
+        var frame = 0
+        while (frame < count) {
+            val end = minOf(frame + channels, count)
+            var peak = 0f
+            for (i in frame until end) peak = maxOf(peak, abs(work[i] * gain))
+            val target = if (peak > LIMITER_CEILING) LIMITER_CEILING / peak else 1f
+            limiterGain = if (target < limiterGain) target else target + (limiterGain - target) * limiterRelease
+            val applied = gain * limiterGain
+            for (i in frame until end) work[i] *= applied
+            frame = end
         }
     }
 
@@ -120,13 +190,14 @@ internal class VoiceEffectsAudioProcessor(
         var i = 0
         while (i < count) {
             val reverb = reverbs[i % channels]
-            val input = samples[i].toFloat()
-            samples[i] = clip(input * dry + reverb.process(input, feedback) * wet)
+            val input = work[i]
+            work[i] = input * dry + reverb.process(input, feedback) * wet
             i++
         }
     }
 
     override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
+        limiterGain = 1f
         bassState = 0f
         bassState2 = 0f
         reverbs.forEach(Reverb::clear)
@@ -220,6 +291,8 @@ internal class VoiceEffectsAudioProcessor(
         const val ROOM_FEEDBACK_RANGE = 0.28f
         const val DRY_DUCK = 0.35f
         const val WET_GAIN = 3f
+        const val LIMITER_CEILING = 31_784f // 0.97 of full scale
+        const val LIMITER_RELEASE_SECONDS = 0.25
 
         fun clip(value: Float): Short = value.coerceIn(Short.MIN_VALUE.toFloat(), Short.MAX_VALUE.toFloat()).toInt().toShort()
     }

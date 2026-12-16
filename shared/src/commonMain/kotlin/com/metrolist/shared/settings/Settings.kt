@@ -170,6 +170,9 @@ import com.metrolist.shared.constants.MeldKaraokeEnabledKey
 import com.metrolist.shared.constants.MeldKaraokeStrengthKey
 import com.metrolist.shared.constants.MeldReverbAmountKey
 import com.metrolist.shared.constants.MeldReverbRoomKey
+import com.metrolist.shared.constants.MeldVolumeBoostDbKey
+import com.metrolist.shared.constants.MeldBalanceKey
+import com.metrolist.shared.constants.MeldMonoKey
 import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
@@ -429,6 +432,11 @@ class Settings(
     var meldKaraokeStrength by preference(MeldKaraokeStrengthKey, 1f)
     var meldReverbAmount by preference(MeldReverbAmountKey, 0f)
     var meldReverbRoom by preference(MeldReverbRoomKey, 0.6f)
+
+    // Omar Music: volume booster, balance and mono (Android).
+    var meldVolumeBoostDb by preference(MeldVolumeBoostDbKey, 0f)
+    var meldBalance by preference(MeldBalanceKey, 0f)
+    var meldMono by preference(MeldMonoKey, false)
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)

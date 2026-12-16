@@ -172,4 +172,11 @@
     <string name="meld_glass_refraction">折射</string>
     <string name="meld_glass_refraction_description">玻璃边缘折射其后内容的强度。需要 Android 13 或更高版本。</string>
     <string name="meld_glass_tint">着色</string>
+    <string name="meld_sound_boost">音量与平衡</string>
+    <string name="meld_volume_boost">音量增强</string>
+    <string name="meld_volume_boost_description">让音量小的歌曲和较弱的扬声器更响亮。限幅器会压低响亮段落，避免失真。</string>
+    <string name="meld_balance">平衡</string>
+    <string name="meld_balance_value">左 %1$d · 右 %2$d</string>
+    <string name="meld_mono">单声道音频</string>
+    <string name="meld_mono_description">在每只耳朵中播放两个声道，适合只戴一只耳机时收听。</string>
 </resources>

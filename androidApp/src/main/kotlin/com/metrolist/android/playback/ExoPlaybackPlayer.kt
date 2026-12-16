@@ -1,5 +1,6 @@
 package com.metrolist.android.playback
 
+import com.meld.android.audio.VoiceEffects
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
@@ -1008,6 +1009,7 @@ class ExoPlaybackPlayer(
                     Settings.shared.audioNormalization to Settings.shared.loudnessLevel,
                 )
             }.combine(AudioSpectrumMeter.hasConsumers) { _, _ -> Unit }
+                .combine(snapshotFlow { VoiceEffects.fromSettings().off }) { _, _ -> Unit }
                 .collect { applyAudioPreferences() }
         }
         attachPlayerListeners(exo)
@@ -2126,6 +2128,7 @@ class ExoPlaybackPlayer(
                     meterActive = AudioSpectrumMeter.hasConsumers.value,
                     audioResourceAvailable = resource != null,
                     outputFailed = offloadFailed,
+                    meldEffects = !VoiceEffects.fromSettings().off,
                 ).canOffload
         val requireGapless =
             nextPlaylistIndex != C.INDEX_UNSET &&

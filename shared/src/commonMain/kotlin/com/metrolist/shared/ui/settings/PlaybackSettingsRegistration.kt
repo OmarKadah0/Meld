@@ -14,6 +14,7 @@ package com.metrolist.shared.ui.settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
+import com.meld.audio.MAX_VOLUME_BOOST_DB
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
@@ -341,6 +342,38 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     steps = 9,
                     enabled = settings.meldReverbAmount > 0f,
                 ) { settings.meldReverbRoom = it }
+            }
+            group("meldSound", stringResource(Res.string.meld_sound_boost)) {
+                inlineSlider(
+                    id = "meldVolumeBoost",
+                    title = stringResource(Res.string.meld_volume_boost),
+                    description = stringResource(Res.string.meld_volume_boost_description),
+                    valueLabel = stringResource(Res.string.loudness_value, "+${settings.meldVolumeBoostDb.roundToInt()}"),
+                    value = settings.meldVolumeBoostDb,
+                    defaultValue = settings.defaultValue(settings::meldVolumeBoostDb),
+                    range = 0f..MAX_VOLUME_BOOST_DB,
+                    steps = MAX_VOLUME_BOOST_DB.toInt() - 1,
+                ) { settings.meldVolumeBoostDb = it.roundToInt().toFloat() }
+                inlineSlider(
+                    id = "meldBalance",
+                    title = stringResource(Res.string.meld_balance),
+                    valueLabel =
+                        stringResource(
+                            Res.string.meld_balance_value,
+                            ((1f - settings.meldBalance).coerceAtMost(1f) * 100).roundToInt(),
+                            ((1f + settings.meldBalance).coerceAtMost(1f) * 100).roundToInt(),
+                        ),
+                    value = settings.meldBalance,
+                    defaultValue = settings.defaultValue(settings::meldBalance),
+                    range = -1f..1f,
+                    steps = 19,
+                ) { settings.meldBalance = (it * 10).roundToInt() / 10f }
+                switch(
+                    id = "meldMono",
+                    title = stringResource(Res.string.meld_mono),
+                    description = stringResource(Res.string.meld_mono_description),
+                    checked = settings.meldMono,
+                ) { settings.meldMono = it }
             }
         }
         group("queue", stringResource(Res.string.queue)) {
