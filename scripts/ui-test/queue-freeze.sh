@@ -72,10 +72,14 @@ adb shell am start -a android.intent.action.VIEW -d "https://music.youtube.com/w
 sleep 30
 step 01-after-deeplink
 
-if ! python3 "$HERE/ui.py" "$OUT/01-after-deeplink.xml" '^Queue$' > /dev/null; then
-  log "expanding the player by tapping the mini player's title"
-  tap 01-after-deeplink '(?i)^never gonna give you up$' && sleep 6
-fi
+# Wait for the mini player (its Previous button near the bottom), then open the player from its title.
+for attempt in 1 2 3 4 5 6 7 8; do
+  python3 "$HERE/ui.py" "$OUT/01-after-deeplink.xml" '^Previous$' bottom > /dev/null && break
+  log "mini player not shown yet (attempt $attempt)"
+  sleep 8
+  dump 01-after-deeplink || true
+done
+tap 01-after-deeplink '^Previous$' row-start && sleep 6
 step 02-player
 
 tap 02-player '^Queue$' && sleep 5

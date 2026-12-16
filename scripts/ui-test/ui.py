@@ -15,8 +15,11 @@ def main() -> int:
             continue
         left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
         x, y = (left + right) // 2, (top + bottom) // 2
-        if region == "bottom" and y < 1200:
+        if region in ("bottom", "row-start") and y < 1200:
             continue
+        if region == "row-start":
+            # The start of the same row: the mini player's title, left of its buttons.
+            x = 300
         print(x, y)
         return 0
     return 1
