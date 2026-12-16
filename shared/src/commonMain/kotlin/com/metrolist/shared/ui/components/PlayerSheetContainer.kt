@@ -41,6 +41,9 @@ internal class PlayerSheetContainerState {
     var coordinates: LayoutCoordinates? = null
     var bounds by mutableStateOf<Rect?>(null)
     var style by mutableStateOf<PlayerSheetContainerStyle?>(null)
+
+    // Omar Music: the glass mini player draws only while the sheet rests collapsed.
+    var collapsed: () -> Boolean = { true }
 }
 
 internal data class PlayerSheetContainerStyle(
@@ -79,7 +82,7 @@ fun PlayerSheetSurface(
 ) {
     val container = LocalPlayerSheetContainer.current
     // Omar Music: a glass mini player leaves the container clear and draws the glass itself.
-    val glass = if (container != null && glassEnabled) LocalGlassBackdrop.current else null
+    val glass = if (container != null && glassEnabled && container.collapsed()) LocalGlassBackdrop.current else null
     val style =
         remember(color, cornerRadius, expressive, elevation, border, glass) {
             if (glass == null) {

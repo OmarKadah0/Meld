@@ -1503,7 +1503,14 @@ fun MetrolistApp(
                                             } else {
                                                 Modifier
                                             },
-                                        ).then(if (appGlassBackdrop != null) Modifier.layerBackdrop(appGlassBackdrop) else Modifier),
+                                        ).then(
+                                            // Omar Music: the player covers this content, so nothing needs to see through to it then.
+                                            if (appGlassBackdrop != null && !isPlayerExpandedOrExpanding) {
+                                                Modifier.layerBackdrop(appGlassBackdrop)
+                                            } else {
+                                                Modifier
+                                            },
+                                        ),
                             ) {
                                 Column(
                                     // Measure the full content slot before the import card and top inset reduce the scaffold.

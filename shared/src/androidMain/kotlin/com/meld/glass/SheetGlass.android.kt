@@ -18,7 +18,9 @@ actual fun SheetWindowBlur(amount: Float) {
     val view = LocalView.current
     val style = GlassStyle.fromSettings()
     val blurDp = (if (style.lite) style.blurDp * LITE_WINDOW_BLUR_SCALE else style.blurDp) * WINDOW_BLUR_SCALE
-    val radius = (with(LocalDensity.current) { blurDp.dp.toPx() } * amount.coerceIn(0f, 1f)).roundToInt()
+    // A few steps instead of every frame: each change relays out the sheet's window.
+    val stepped = (amount.coerceIn(0f, 1f) * WINDOW_BLUR_STEPS).roundToInt() / WINDOW_BLUR_STEPS.toFloat()
+    val radius = (with(LocalDensity.current) { blurDp.dp.toPx() } * stepped).roundToInt()
     SideEffect {
         val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
         if (!window.windowManager.isCrossWindowBlurEnabled) return@SideEffect
@@ -44,6 +46,7 @@ actual fun glassSheetColor(color: Color): Color {
 // The whole app lies behind a sheet, so it is blurred harder than what a small floating bar covers.
 private const val WINDOW_BLUR_SCALE = 2.5f
 private const val LITE_WINDOW_BLUR_SCALE = 0.6f
+private const val WINDOW_BLUR_STEPS = 3
 
 // Below this the sheet's text gets hard to read over a busy screen.
 private const val SHEET_MIN_ALPHA = 0.6f
