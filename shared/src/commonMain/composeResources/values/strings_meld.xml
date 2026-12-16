@@ -208,4 +208,11 @@
     <string name="meld_balance_value">L %1$d · R %2$d</string>
     <string name="meld_mono">Mono audio</string>
     <string name="meld_mono_description">Plays both channels in each ear, for listening with one earbud.</string>
+    <string name="meld_display">Display</string>
+    <string name="meld_high_refresh_rate">Highest refresh rate</string>
+    <string name="meld_high_refresh_rate_description">Runs the app at the screen's top rate, such as 120 Hz, for smoother scrolling and motion. Some phones otherwise keep apps at 60 Hz.</string>
+    <string name="meld_background_playback">Keep playing in the background</string>
+    <string name="meld_background_playback_description">Lets music go on with the screen off. HONOR, Huawei and some other phones stop background apps unless they are allowed here, and also under Battery or App launch.</string>
+    <string name="meld_background_playback_allowed">Allowed</string>
+    <string name="meld_background_playback_restricted">Restricted</string>
 </resources>

@@ -184,4 +184,11 @@
     <string name="meld_balance_value">बायाँ %1$d · दायाँ %2$d</string>
     <string name="meld_mono">मोनो ऑडियो</string>
     <string name="meld_mono_description">दोनों चैनल हर कान में चलाता है, एक ईयरबड से सुनने के लिए।</string>
+    <string name="meld_display">डिस्प्ले</string>
+    <string name="meld_high_refresh_rate">सबसे ऊँचा रिफ़्रेश रेट</string>
+    <string name="meld_high_refresh_rate_description">ऐप को स्क्रीन के सबसे ऊँचे रेट, जैसे 120 Hz, पर चलाता है ताकि स्क्रॉल और एनिमेशन ज़्यादा स्मूद हों। कुछ फ़ोन वरना ऐप को 60 Hz पर रखते हैं।</string>
+    <string name="meld_background_playback">बैकग्राउंड में चलाते रहें</string>
+    <string name="meld_background_playback_description">स्क्रीन बंद होने पर भी संगीत चलने देता है। HONOR, Huawei और कुछ दूसरे फ़ोन बैकग्राउंड ऐप रोक देते हैं, जब तक उन्हें यहाँ और बैटरी या ऐप लॉन्च में अनुमति न दी जाए।</string>
+    <string name="meld_background_playback_allowed">अनुमति है</string>
+    <string name="meld_background_playback_restricted">प्रतिबंधित</string>
 </resources>

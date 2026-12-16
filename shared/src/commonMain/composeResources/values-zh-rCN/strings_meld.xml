@@ -179,4 +179,11 @@
     <string name="meld_balance_value">左 %1$d · 右 %2$d</string>
     <string name="meld_mono">单声道音频</string>
     <string name="meld_mono_description">在每只耳朵中播放两个声道，适合只戴一只耳机时收听。</string>
+    <string name="meld_display">显示</string>
+    <string name="meld_high_refresh_rate">最高刷新率</string>
+    <string name="meld_high_refresh_rate_description">让应用以屏幕的最高刷新率（如 120 Hz）运行，使滚动和动画更流畅。部分手机否则会将应用限制在 60 Hz。</string>
+    <string name="meld_background_playback">后台继续播放</string>
+    <string name="meld_background_playback_description">让音乐在熄屏后继续播放。荣耀、华为等手机会停止后台应用，除非在此处以及“电池”或“应用启动管理”中允许。</string>
+    <string name="meld_background_playback_allowed">已允许</string>
+    <string name="meld_background_playback_restricted">受限制</string>
 </resources>

@@ -10,6 +10,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                     "theme",
                     "playerAppearance",
                     "tabs",
+                    "meldDisplay",
                     "glass",
                     "desktopLayouts",
                     "gestures",

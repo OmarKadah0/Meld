@@ -516,6 +516,14 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
         }
         // Omar Music: one glass material for the floating surfaces, with its blur, refraction and tint.
         if (host.platform == SettingsPlatform.ANDROID) {
+            group("meldDisplay", stringResource(Res.string.meld_display)) {
+                switch(
+                    id = "meldHighRefreshRate",
+                    title = stringResource(Res.string.meld_high_refresh_rate),
+                    description = stringResource(Res.string.meld_high_refresh_rate_description),
+                    checked = settings.meldHighRefreshRate,
+                ) { settings.meldHighRefreshRate = it }
+            }
             group("glass", stringResource(Res.string.meld_glass)) {
                 val percent = stringResource(Res.string.percent_symbol)
                 switch(

@@ -11,6 +11,7 @@ import android.os.Trace
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.meld.android.display.followHighRefreshRate
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -241,6 +242,7 @@ class MainActivity : ComponentActivity() {
                 app.restoreDeviceConnectIfEnabled()
                 prepareIncomingPlayback()
                 showContent()
+                lifecycleScope.launch { followHighRefreshRate() }
             }
         }
     }

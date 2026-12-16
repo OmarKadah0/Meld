@@ -15,6 +15,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import com.meld.audio.MAX_VOLUME_BOOST_DB
+import com.meld.device.rememberBackgroundPlaybackAccess
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
@@ -479,6 +480,21 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
         if (host.platform != SettingsPlatform.DESKTOP) {
             group("device", stringResource(Res.string.appearance_misc)) {
                 if (host.platform == SettingsPlatform.ANDROID) {
+                    // Omar Music: HONOR's MagicOS and similar systems stop background playback unless allowed.
+                    rememberBackgroundPlaybackAccess()?.let { access ->
+                        action(
+                            id = "meldBackgroundPlayback",
+                            title = stringResource(Res.string.meld_background_playback),
+                            description = stringResource(Res.string.meld_background_playback_description),
+                            valueLabel =
+                                if (access.allowed) {
+                                    stringResource(Res.string.meld_background_playback_allowed)
+                                } else {
+                                    stringResource(Res.string.meld_background_playback_restricted)
+                                },
+                            onClick = access.open,
+                        )
+                    }
                     switch(
                         "stopOnTaskClear",
                         stringResource(Res.string.stop_music_on_task_clear),

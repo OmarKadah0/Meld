@@ -189,4 +189,11 @@
     <string name="meld_balance_value">S %1$d · D %2$d</string>
     <string name="meld_mono">Audio mono</string>
     <string name="meld_mono_description">Riproduce entrambi i canali in ciascun orecchio, per ascoltare con un solo auricolare.</string>
+    <string name="meld_display">Schermo</string>
+    <string name="meld_high_refresh_rate">Frequenza di aggiornamento massima</string>
+    <string name="meld_high_refresh_rate_description">Esegue l'app alla frequenza più alta dello schermo, ad esempio 120 Hz, per scorrimenti e animazioni più fluidi. Alcuni telefoni altrimenti tengono le app a 60 Hz.</string>
+    <string name="meld_background_playback">Continua la riproduzione in background</string>
+    <string name="meld_background_playback_description">Permette alla musica di continuare a schermo spento. HONOR, Huawei e altri telefoni fermano le app in background se non sono autorizzate qui e anche in Batteria o Avvio app.</string>
+    <string name="meld_background_playback_allowed">Consentito</string>
+    <string name="meld_background_playback_restricted">Limitato</string>
 </resources>

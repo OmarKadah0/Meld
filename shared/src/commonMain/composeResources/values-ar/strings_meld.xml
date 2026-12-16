@@ -204,4 +204,11 @@
     <string name="meld_balance_value">يسار %1$d · يمين %2$d</string>
     <string name="meld_mono">صوت أحادي</string>
     <string name="meld_mono_description">يشغّل القناتين في كل أذن، للاستماع بسماعة واحدة.</string>
+    <string name="meld_display">الشاشة</string>
+    <string name="meld_high_refresh_rate">أعلى معدل تحديث</string>
+    <string name="meld_high_refresh_rate_description">يشغّل التطبيق بأعلى معدل تحديث للشاشة، مثل 120 هرتز، لتمرير وحركة أكثر سلاسة. بعض الهواتف تُبقي التطبيقات على 60 هرتز بخلاف ذلك.</string>
+    <string name="meld_background_playback">متابعة التشغيل في الخلفية</string>
+    <string name="meld_background_playback_description">يتيح استمرار الموسيقى والشاشة مطفأة. هواتف HONOR وHuawei وغيرها توقف التطبيقات في الخلفية ما لم يُسمح لها هنا وفي البطارية أو تشغيل التطبيقات.</string>
+    <string name="meld_background_playback_allowed">مسموح</string>
+    <string name="meld_background_playback_restricted">مقيّد</string>
 </resources>

@@ -173,6 +173,7 @@ import com.metrolist.shared.constants.MeldReverbRoomKey
 import com.metrolist.shared.constants.MeldVolumeBoostDbKey
 import com.metrolist.shared.constants.MeldBalanceKey
 import com.metrolist.shared.constants.MeldMonoKey
+import com.metrolist.shared.constants.MeldHighRefreshRateKey
 import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
@@ -437,6 +438,9 @@ class Settings(
     var meldVolumeBoostDb by preference(MeldVolumeBoostDbKey, 0f)
     var meldBalance by preference(MeldBalanceKey, 0f)
     var meldMono by preference(MeldMonoKey, false)
+
+    // Omar Music: run at the screen's highest refresh rate (Android).
+    var meldHighRefreshRate by preference(MeldHighRefreshRateKey, true)
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)
