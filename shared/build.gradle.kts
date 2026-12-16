@@ -377,7 +377,7 @@ kotlin {
                 api(libs.components.resources)
                 implementation(libs.ui.tooling.preview)
                 implementation(libs.compose.reorderable)
-                implementation(libs.kyant.backdrop)
+                api(libs.kyant.backdrop) // androidApp records the glass backdrop too
                 implementation(libs.kyant.shapes)
                 implementation(libs.swipe)
                 api(libs.markdown.renderer)
