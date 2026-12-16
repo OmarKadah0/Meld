@@ -184,7 +184,7 @@
     <string name="meld_glass_tint">Tinta</string>
     <string name="meld_sound_boost">Volume e bilanciamento</string>
     <string name="meld_volume_boost">Amplificatore volume</string>
-    <string name="meld_volume_boost_description">Alza il volume dei brani bassi e degli altoparlanti deboli. Un limitatore abbassa i passaggi forti per evitare distorsioni.</string>
+    <string name="meld_volume_boost_description">Rende più forti i brani e gli altoparlanti deboli smussando i picchi più alti. Un telefono non può superare il suo livello massimo: oltre circa il 300 % i brani già forti guadagnano poco e iniziano a suonare ruvidi, mentre quelli bassi continuano a salire.</string>
     <string name="meld_balance">Bilanciamento</string>
     <string name="meld_balance_value">S %1$d · D %2$d</string>
     <string name="meld_mono">Audio mono</string>

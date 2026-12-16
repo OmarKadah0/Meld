@@ -174,7 +174,7 @@
     <string name="meld_glass_tint">着色</string>
     <string name="meld_sound_boost">音量与平衡</string>
     <string name="meld_volume_boost">音量增强</string>
-    <string name="meld_volume_boost_description">让音量小的歌曲和较弱的扬声器更响亮。限幅器会压低响亮段落，避免失真。</string>
+    <string name="meld_volume_boost_description">通过削圆最响的峰值，让歌曲和较弱的扬声器更响亮。手机无法超过其最大音量，因此超过约 300% 后，本身就很响的歌曲几乎不会再变响并开始失真；安静的歌曲仍会继续变响。</string>
     <string name="meld_balance">平衡</string>
     <string name="meld_balance_value">左 %1$d · 右 %2$d</string>
     <string name="meld_mono">单声道音频</string>

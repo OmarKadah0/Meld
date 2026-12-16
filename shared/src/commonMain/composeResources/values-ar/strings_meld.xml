@@ -199,7 +199,7 @@
     <string name="meld_glass_tint">لون الزجاج</string>
     <string name="meld_sound_boost">مستوى الصوت والتوازن</string>
     <string name="meld_volume_boost">مضخّم الصوت</string>
-    <string name="meld_volume_boost_description">يرفع صوت الأغاني الهادئة والسماعات الضعيفة. ويخفض المحدِّد المقاطع العالية حتى لا يتشوّه الصوت.</string>
+    <string name="meld_volume_boost_description">يرفع صوت الأغاني والسماعات الضعيفة بتدوير أعلى القمم. لا يستطيع الهاتف تجاوز أقصى مستوى له، لذا بعد نحو 300% لا تزداد الأغاني العالية إلا قليلًا ويبدأ صوتها بالخشونة، بينما تواصل الأغاني الهادئة الارتفاع.</string>
     <string name="meld_balance">التوازن</string>
     <string name="meld_balance_value">يسار %1$d · يمين %2$d</string>
     <string name="meld_mono">صوت أحادي</string>

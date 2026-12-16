@@ -13,6 +13,7 @@ import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import kotlin.math.tanh
 
 /** What the effects read from the settings once per buffer. */
 internal data class VoiceEffects(
@@ -123,7 +124,15 @@ internal class VoiceEffectsAudioProcessor(
         if (channels == 2 && current.karaoke > 0f) removeCentre(count, current.karaoke)
         if (current.reverb > 0f) addReverb(count, current.reverb, current.room)
         if (channels == 2 && (current.mono || current.balance != 0f)) shapeStereo(count, current.mono, current.balance)
-        limit(count, current.boost.coerceAtLeast(1f))
+        val boost = current.boost.coerceAtLeast(1f)
+        if (boost > 1f) {
+            // A limiter alone only turns a loud master back down to where it was; rounding the peaks off is
+            // what makes it louder. The limiter caps how hard the clipper is driven, which bounds the distortion.
+            limit(count, boost, BOOST_DRIVE_CEILING)
+            softClip(count)
+        } else {
+            limit(count, 1f, LIMITER_CEILING)
+        }
 
         for (i in 0 until count) samples[i] = clip(work[i])
         output.asShortBuffer().put(samples, 0, count)
@@ -174,7 +183,7 @@ internal class VoiceEffectsAudioProcessor(
     }
 
     /**
-     * Applies [gain] and holds every frame under [LIMITER_CEILING] with a look-ahead limiter: the audio is delayed by
+     * Applies [gain] and holds every frame under [ceiling] with a look-ahead limiter: the audio is delayed by
      * [LIMITER_LOOKAHEAD_SECONDS], the gain starts falling that much before a peak arrives instead of on it, and it
      * comes back over [LIMITER_RELEASE_SECONDS]. Falling early is what keeps a large boost (200 %, 400 %) from
      * crackling on drums. The gain needed over the look-ahead window is its minimum, kept in a monotonic queue.
@@ -182,6 +191,7 @@ internal class VoiceEffectsAudioProcessor(
     private fun limit(
         count: Int,
         gain: Float,
+        ceiling: Float,
     ) {
         val window = lookaheadFrames
         var frame = 0
@@ -189,7 +199,7 @@ internal class VoiceEffectsAudioProcessor(
             val end = minOf(frame + channels, count)
             var peak = 0f
             for (i in frame until end) peak = maxOf(peak, abs(work[i] * gain))
-            val needed = if (peak > LIMITER_CEILING) LIMITER_CEILING / peak else 1f
+            val needed = if (peak > ceiling) ceiling / peak else 1f
 
             // Window minimum of the needed gain over the frames still in the delay line.
             while (queueSize > 0 && queueGain[(queueHead + queueSize - 1) % queueGain.size] >= needed) queueSize--
@@ -219,6 +229,19 @@ internal class VoiceEffectsAudioProcessor(
             }
             frameCount++
             frame = end
+        }
+    }
+
+    /** Linear up to [CLIP_KNEE], then bends smoothly towards [LIMITER_CEILING] without ever reaching it. */
+    private fun softClip(count: Int) {
+        val range = LIMITER_CEILING - CLIP_KNEE
+        for (i in 0 until count) {
+            val sample = work[i]
+            val magnitude = abs(sample)
+            if (magnitude > CLIP_KNEE) {
+                val bent = CLIP_KNEE + range * tanh((magnitude - CLIP_KNEE) / range)
+                work[i] = if (sample < 0f) -bent else bent
+            }
         }
     }
 
@@ -343,7 +366,9 @@ internal class VoiceEffectsAudioProcessor(
         const val DRY_DUCK = 0.35f
         const val WET_GAIN = 3f
         const val LIMITER_CEILING = 31_784f // 0.97 of full scale
-        const val LIMITER_RELEASE_SECONDS = 0.25
+        const val LIMITER_RELEASE_SECONDS = 0.1
+        const val CLIP_KNEE = 18_022f // 0.55 of full scale
+        const val BOOST_DRIVE_CEILING = 65_534f // twice full scale: at most about 6 dB into the clipper
         const val LIMITER_LOOKAHEAD_SECONDS = 0.004
         const val LIMITER_ATTACK_SPEED = 6.0
 

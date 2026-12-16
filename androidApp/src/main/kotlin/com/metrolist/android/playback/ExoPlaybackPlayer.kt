@@ -2199,7 +2199,7 @@ class ExoPlaybackPlayer(
             enabled = Settings.shared.audioNormalization,
             level = Settings.shared.loudnessLevel,
             perceptualLoudnessDb = this?.perceptualLoudnessDb,
-        )
+        ).let { gain -> if (VoiceEffects.fromSettings().boost > 1f) maxOf(gain, 1f) else gain } // Omar Music: never undo the booster
 
     override fun startNextPlayback(): Boolean {
         if (playbackTransitions.recovering) return false

@@ -184,7 +184,7 @@
     <string name="meld_glass_tint">Teinte</string>
     <string name="meld_sound_boost">Volume et balance</string>
     <string name="meld_volume_boost">Amplificateur de volume</string>
-    <string name="meld_volume_boost_description">Rend plus forts les morceaux faibles et les haut-parleurs peu puissants. Un limiteur baisse les passages forts pour éviter la distorsion.</string>
+    <string name="meld_volume_boost_description">Rend les morceaux et les haut-parleurs faibles plus forts en arrondissant les crêtes les plus hautes. Un téléphone ne peut pas dépasser son niveau maximal : au-delà d’environ 300 %, les morceaux déjà forts gagnent peu et deviennent rugueux, les morceaux doux continuent de monter.</string>
     <string name="meld_balance">Balance</string>
     <string name="meld_balance_value">G %1$d · D %2$d</string>
     <string name="meld_mono">Audio mono</string>

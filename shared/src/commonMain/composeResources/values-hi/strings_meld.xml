@@ -179,7 +179,7 @@
     <string name="meld_glass_tint">रंगत</string>
     <string name="meld_sound_boost">वॉल्यूम और बैलेंस</string>
     <string name="meld_volume_boost">वॉल्यूम बूस्टर</string>
-    <string name="meld_volume_boost_description">धीमे गानों और कमज़ोर स्पीकर की आवाज़ बढ़ाता है। लिमिटर तेज़ हिस्सों को कम कर देता है ताकि आवाज़ न फटे।</string>
+    <string name="meld_volume_boost_description">सबसे ऊँची चोटियों को गोल करके गानों और कमज़ोर स्पीकर की आवाज़ बढ़ाता है। फ़ोन अपनी अधिकतम आवाज़ से ऊपर नहीं जा सकता, इसलिए लगभग 300% के बाद तेज़ गाने ज़्यादा नहीं बढ़ते और खुरदुरे लगने लगते हैं; धीमे गाने बढ़ते रहते हैं।</string>
     <string name="meld_balance">बैलेंस</string>
     <string name="meld_balance_value">बायाँ %1$d · दायाँ %2$d</string>
     <string name="meld_mono">मोनो ऑडियो</string>
