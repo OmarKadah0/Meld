@@ -15,6 +15,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import com.meld.audio.MAX_VOLUME_BOOST_PERCENT
+import com.meld.audio.VOLUME_BOOST_STEP_PERCENT
+import com.meld.audio.snapVolumeBoostPercent
 import com.meld.audio.volumeBoostDb
 import com.meld.audio.volumeBoostPercent
 import com.meld.device.rememberBackgroundPlaybackAccess
@@ -358,10 +360,7 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     defaultValue = 100f,
                     range = 100f..MAX_VOLUME_BOOST_PERCENT,
                     steps = ((MAX_VOLUME_BOOST_PERCENT - 100f) / VOLUME_BOOST_STEP_PERCENT).toInt() - 1,
-                ) { percent ->
-                    val snapped = (percent / VOLUME_BOOST_STEP_PERCENT).roundToInt() * VOLUME_BOOST_STEP_PERCENT
-                    settings.meldVolumeBoostDb = volumeBoostDb(snapped)
-                }
+                ) { settings.meldVolumeBoostDb = volumeBoostDb(snapVolumeBoostPercent(it)) }
                 inlineSlider(
                     id = "meldBalance",
                     title = stringResource(Res.string.meld_balance),
@@ -555,5 +554,3 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
         }
     }
 }
-
-private const val VOLUME_BOOST_STEP_PERCENT = 25f

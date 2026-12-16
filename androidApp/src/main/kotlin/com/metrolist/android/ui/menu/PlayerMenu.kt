@@ -7,6 +7,7 @@
 
 package com.metrolist.android.ui.menu
 
+import com.meld.audio.VolumeBoostSlider
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -233,6 +234,7 @@ fun PlayerMenu(
                             varispeed = Settings.shared.varispeed,
                             rememberProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
                             initialAutoEqSearch = searchAutoEq,
+                            extraContent = { VolumeBoostSlider() },
                         ) { onBack ->
                             TempoPitchControls(
                                 speed = playbackSpeed,

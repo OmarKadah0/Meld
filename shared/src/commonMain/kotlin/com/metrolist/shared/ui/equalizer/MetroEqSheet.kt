@@ -46,6 +46,8 @@ fun MetroEqSheet(
     rememberProfilePicker: (@Composable (onPicked: (fileName: String, content: String) -> Unit) -> () -> Unit)? = null,
     isAudioProcessingAvailable: Boolean = true,
     initialAutoEqSearch: Boolean = false,
+    // Omar Music: sound controls of the platform's own, shown above the tempo and pitch entry.
+    extraContent: (@Composable () -> Unit)? = null,
     tempoPitchContent: @Composable (onBack: () -> Unit) -> Unit,
 ) {
     var showTempoPitch by rememberSaveable { mutableStateOf(false) }
@@ -97,6 +99,7 @@ fun MetroEqSheet(
                             initialAutoEqSearch = initialAutoEqSearch,
                         )
                     }
+                    extraContent?.let { Box(Modifier.padding(horizontal = 16.dp)) { it() } }
                     Box(Modifier.padding(16.dp)) {
                         PlayerMenuActionGroup(
                             actions = listOf(tempoPitchMenuAction(varispeed) { showTempoPitch = true }),
