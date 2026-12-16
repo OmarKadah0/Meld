@@ -20,9 +20,9 @@ dump() {
     return 1
   fi
 }
-tap() { # tap <dump name> <regex> [bottom]
+tap() { # tap <dump name> <regex> [bottom|row-start|any] [matches to skip]
   local xy
-  if xy=$(python3 "$HERE/ui.py" "$OUT/$1.xml" "$2" "${3:-}"); then
+  if xy=$(python3 "$HERE/ui.py" "$OUT/$1.xml" "$2" "${3:-any}" "${4:-0}"); then
     log "tap '$2' at $xy"
     adb shell input tap $xy
   else
@@ -89,15 +89,43 @@ adb shell input keyevent KEYCODE_BACK
 sleep 5
 step 04-after-back
 
+queue_open() { [[ -f "$OUT/$1.xml" ]] && grep -q 'content-desc="Drag handle"' "$OUT/$1.xml"; }
+verdict() { if queue_open "$1"; then log "RESULT $1: queue STILL OPEN"; else log "RESULT $1: queue closed"; fi; }
+
 # Open the queue and close it with its own collapse button, several times, the way the bug was reported.
-for round in 1 2 3 4 5; do
+for round in 1 2; do
   dump "1${round}a-player" || true
   tap "1${round}a-player" '^Queue$' || break
   sleep 4
   step "1${round}b-queue-open"
   tap "1${round}b-queue-open" '^Collapse$' bottom || break
   sleep 4
-  step "1${round}c-after-collapse"
+  step "1${round}c-after-collapse"; verdict "1${round}c-after-collapse"
+done
+
+# As in the screen recording: open the queue, scroll it, play another song from it, then press collapse.
+read -r w h < <(adb shell wm size | tr -d '\r' | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/')
+for round in 1 2 3; do
+  dump "2${round}a-player" || true
+  tap "2${round}a-player" '^Queue$' || break
+  sleep 4
+  log "scrolling the queue"
+  adb shell input swipe $((w / 2)) $((h * 70 / 100)) $((w / 2)) $((h * 35 / 100)) 400
+  sleep 3
+  dump "2${round}b-scrolled" || true
+  tap "2${round}b-scrolled" '^Play ' any $((round + 1))
+  sleep 6
+  step "2${round}c-after-song-tap"
+  tap "2${round}c-after-song-tap" '^Collapse$' bottom || break
+  sleep 5
+  step "2${round}d-after-collapse"; verdict "2${round}d-after-collapse"
+  if queue_open "2${round}d-after-collapse"; then
+    log "trying the back key"
+    adb shell input keyevent KEYCODE_BACK
+    sleep 5
+    step "2${round}e-after-back"; verdict "2${round}e-after-back"
+    break
+  fi
 done
 
 adb logcat -d > "$OUT/logcat.txt"
