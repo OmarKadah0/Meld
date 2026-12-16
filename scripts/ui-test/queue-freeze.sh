@@ -78,6 +78,8 @@ adb shell am start -a android.intent.action.VIEW -d "https://music.youtube.com/w
 sleep 30
 step 01-after-deeplink
 
+# An older release asks to update first.
+if tap 01-after-deeplink '^Not now$'; then sleep 3; dump 01-after-deeplink || true; fi
 # Wait for the mini player (its Previous button near the bottom), then open the player from its title.
 for attempt in 1 2 3 4 5 6 7 8; do
   python3 "$HERE/ui.py" "$OUT/01-after-deeplink.xml" '^Previous$' bottom > /dev/null && break
