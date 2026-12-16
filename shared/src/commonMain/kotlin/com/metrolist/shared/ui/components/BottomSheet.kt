@@ -6,6 +6,8 @@
 package com.metrolist.shared.ui.components
 
 import com.meld.glass.collapsedSheetColor
+import com.meld.ui.SheetDiagnostics
+import com.meld.ui.SheetExpandRequest
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.AnimationVector1D
@@ -79,8 +81,10 @@ import com.metrolist.shared.ui.player.PlayerArtworkHandoff
 import com.metrolist.shared.ui.theme.uiEnhanced
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.time.TimeSource
 import kotlin.math.pow
 
 private object HiddenSheetContentShape : Shape {
@@ -582,12 +586,39 @@ class BottomSheetState(
     fun collapse(animationSpec: AnimationSpec<Dp>): Job {
         onDismissComplete = null
         changeAnchor(COLLAPSED_ANCHOR)
+        checkCollapsed()
         return coroutineScope.launch {
             animatable.animateTo(collapsedBound, animationSpec)
         }
     }
 
+    // Omar Music: a collapse that never arrives is reported with what the sheet was doing, then finished by a snap.
+    private var lastExpandRequest: Throwable? = null
+    private var collapseRequestedAt: TimeSource.Monotonic.ValueTimeMark? = null
+
+    private fun sheetNumbers(): String =
+        "value=$value collapsedBound=$collapsedBound expandedBound=$expandedBound dismissedBound=$dismissedBound " +
+            "targetAnchor=$targetAnchor isDragging=$isDragging animating=${animatable.isRunning} " +
+            "animationTarget=${animatable.targetValue} lowerBound=${animatable.lowerBound} upperBound=${animatable.upperBound}"
+
+    private fun checkCollapsed() {
+        collapseRequestedAt = TimeSource.Monotonic.markNow()
+        coroutineScope.launch {
+            delay(SheetDiagnostics.STUCK_AFTER_MS)
+            if (isCollapsed || isDismissed || targetAnchor != COLLAPSED_ANCHOR || isDragging) return@launch
+            SheetDiagnostics.report("A sheet did not collapse: ${sheetNumbers()}", lastExpandRequest)
+            animatable.snapTo(collapsedBound)
+        }
+    }
+
     fun expand(animationSpec: AnimationSpec<Dp>) {
+        lastExpandRequest = SheetExpandRequest()
+        // Nobody taps collapse and then expand within a second; something else re-opening the sheet would.
+        val sinceCollapse = collapseRequestedAt?.elapsedNow()
+        if (sinceCollapse != null && sinceCollapse.inWholeMilliseconds < REOPEN_SUSPECT_MS && !isDragging) {
+            val waited = sinceCollapse.inWholeMilliseconds
+            SheetDiagnostics.report("A sheet expanded again $waited ms after a collapse: ${sheetNumbers()}", lastExpandRequest)
+        }
         onDismissComplete = null
         changeAnchor(EXPANDED_ANCHOR)
         coroutineScope.launch {
@@ -754,6 +785,8 @@ internal fun bottomSheetAcceptsInput(
     isSettledExpanded: Boolean,
     isDragging: Boolean,
 ): Boolean = targetAnchor == EXPANDED_ANCHOR && (isSettledExpanded || isDragging)
+
+private const val REOPEN_SUSPECT_MS = 1_000L
 
 const val EXPANDED_ANCHOR = 2
 const val COLLAPSED_ANCHOR = 1

@@ -6,6 +6,7 @@
 package com.metrolist.android
 
 import com.meld.android.diagnostics.FreezeWatchdog
+import com.meld.android.diagnostics.SheetReports
 import android.app.Application
 import android.app.UiModeManager
 import android.app.WallpaperManager
@@ -180,6 +181,7 @@ class App :
         val processName = currentProcessName()
         if (processName == packageName) {
             FreezeWatchdog.start(this)
+            SheetReports.install(this)
             Settings.shared.hasCanvasToggle = true
             recovery.run { initializeMainProcess() }
             return
