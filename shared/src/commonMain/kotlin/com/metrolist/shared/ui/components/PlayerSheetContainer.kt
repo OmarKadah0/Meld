@@ -105,7 +105,10 @@ fun PlayerSheetSurface(
                     }
                 }
             },
-        ).then(if (glass != null) Modifier.glassSurface(glass, { shape }, color) else Modifier)
+        ).then(
+            // The expressive outline is not a rounded rectangle, which the glass lens needs; the container clips it.
+            if (glass != null) Modifier.glassSurface(glass, { RoundedCornerShape(cornerRadius) }, color) else Modifier,
+        )
     val surfaceColor = if (container == null) color else Color.Transparent
     val surfaceElevation = if (container == null) elevation else 0.dp
     val surfaceBorder = if (container == null) border else null

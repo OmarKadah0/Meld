@@ -1,5 +1,6 @@
 package com.meld.glass
 
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -17,6 +18,7 @@ import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.isRenderEffectSupported
 import com.kyant.backdrop.shadow.Shadow
+import com.kyant.shapes.RoundedRectangularShape
 import com.metrolist.shared.settings.Settings
 
 /**
@@ -77,7 +79,8 @@ fun Modifier.glassSurface(
         effects = {
             vibrancy()
             blur(blurPx)
-            if (bends) lens(refractionHeightPx, refractionAmountPx)
+            // The lens shader only knows rounded rectangles; any other shape is blurred without it.
+            if (bends && shape().bendable()) lens(refractionHeightPx, refractionAmountPx)
         },
         highlight = if (style.lite) null else ({ Highlight.Default }),
         shadow = { Shadow.Default },
@@ -93,6 +96,8 @@ fun collapsedSheetColor(
     color: Color,
     expanded: Color,
 ): Color = if (color.alpha == 0f) expanded.copy(alpha = 0f) else color.copy(alpha = 1f)
+
+private fun Shape.bendable(): Boolean = this is CornerBasedShape || this is RoundedRectangularShape
 
 private const val LITE_BLUR_SCALE = 0.6f
 private const val REFRACTION_HEIGHT_DP = 14f
