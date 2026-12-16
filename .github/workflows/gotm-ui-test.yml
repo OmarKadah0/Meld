@@ -1,0 +1,75 @@
+name: GOTM UI test
+
+# Runs the latest released Omar Music APK on an Android emulator and drives the player and queue with adb, to
+# reproduce UI bugs off a real phone. Screenshots, UI dumps, thread dumps and logcat are pushed to the
+# ui-test-results branch, which can be fetched without artifact access.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to test (empty for the latest)
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/ui-test/**'
+      - '.github/workflows/gotm-ui-test.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gotm-ui-test
+  cancel-in-progress: true
+
+jobs:
+  ui:
+    name: UI test on emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release download ${TAG:+"$TAG"} --repo "$GITHUB_REPOSITORY" --pattern Meld.apk --dir dist
+          ls -la dist
+
+      - name: Run the app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash scripts/ui-test/queue-freeze.sh dist/Meld.apk ui-results
+
+      - name: Publish results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ -d ui-results ]] || exit 0
+          cd ui-results
+          git init -q
+          git checkout -q -b ui-test-results
+          git add -A
+          git -c user.name="gotm-ui-test" -c user.email="gotm-ui-test@users.noreply.github.com" commit -qm "UI test run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ui-test-results
