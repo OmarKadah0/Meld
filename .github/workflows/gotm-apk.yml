@@ -139,12 +139,22 @@ jobs:
         run: |
           set -euo pipefail
           notes="$(git log -1 --format='%s%n%n%b' "$GITHUB_SHA")"
-          gh release create "v$VERSION" dist/Meld.apk \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "Meld GOTM $VERSION" \
-            --notes "$notes" \
-            --latest
+          # GitHub has refused this call now and then with a 403 that the next attempt does not get.
+          for attempt in 1 2 3 4; do
+            if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              gh release upload "v$VERSION" dist/Meld.apk --repo "$GITHUB_REPOSITORY" --clobber && break
+            elif gh release create "v$VERSION" dist/Meld.apk \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Meld GOTM $VERSION" \
+              --notes "$notes" \
+              --latest; then
+              break
+            fi
+            [[ $attempt -lt 4 ]] || exit 1
+            echo "Publishing failed, retrying in $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
 
       # The app reads this copy of the releases list first: a release download is not held to the API's
       # 60 requests an hour per address, which phones behind a shared carrier address use up.
