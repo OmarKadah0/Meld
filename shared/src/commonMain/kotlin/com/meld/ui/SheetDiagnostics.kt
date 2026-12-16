@@ -25,3 +25,8 @@ object SheetDiagnostics {
 
 /** Where an expand request came from, kept so a sheet that re-opens on its own can be traced. */
 class SheetExpandRequest : Throwable("Last expand request of the sheet")
+
+/** Where the last direct move of the sheet came from: a drag, a scroll handed to it, or a resize. */
+class SheetMoveRequest(
+    what: String,
+) : Throwable(what)
