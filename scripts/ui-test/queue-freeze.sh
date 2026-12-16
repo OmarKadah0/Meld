@@ -53,6 +53,12 @@ step() { shot "$1"; dump "$1"; labels "$1"; threads "$1"; }
 
 adb root > /dev/null; sleep 3; adb wait-for-device
 adb shell settings put system screen_off_timeout 1800000
+# The HONOR 400 Pro's screen: 1280x2800 at 3.5x, with three-button navigation. Its sizes in dp are what exposed
+# the queue's collapse bug, so the emulator takes them on.
+adb shell wm size 1280x2800
+adb shell wm density 560
+adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton > /dev/null 2>&1 || true
+sleep 3
 adb shell svc power stayon true
 log "installing"
 adb install -r -g "$APK" | tail -1

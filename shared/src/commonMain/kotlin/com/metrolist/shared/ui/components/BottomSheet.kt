@@ -6,10 +6,8 @@
 package com.metrolist.shared.ui.components
 
 import com.meld.glass.collapsedSheetColor
-import com.meld.ui.SheetDiagnostics
-import com.meld.ui.SheetExpandRequest
-import com.meld.ui.SheetMoveRequest
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationEndReason
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.VectorConverter
@@ -82,13 +80,8 @@ import com.metrolist.shared.ui.player.PlayerArtworkHandoff
 import com.metrolist.shared.ui.theme.uiEnhanced
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
-import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 import kotlin.math.abs
-import kotlin.time.TimeSource
 import kotlin.math.pow
 
 private object HiddenSheetContentShape : Shape {
@@ -469,7 +462,7 @@ fun BottomSheet(
 
 @Stable
 class BottomSheetState(
-    private val draggableState: DraggableState,
+    draggableState: DraggableState,
     private val coroutineScope: CoroutineScope,
     private val animatable: Animatable<Dp, AnimationVector1D>,
     private val onAnchorChanged: (Int) -> Unit,
@@ -518,10 +511,7 @@ class BottomSheetState(
             }
         val wasAnimating = animatable.isRunning
         if (dismissedBound == lowerBound && expandedBound == expanded && collapsedBound == collapsed) {
-            if (!isDragging && !wasAnimating && value != target) {
-                lastMoveRequest = SheetMoveRequest("updateBounds snap to $target, bounds unchanged")
-                animatable.snapTo(target)
-            }
+            if (!isDragging && !wasAnimating && value != target) animatable.snapTo(target)
             return
         }
         val velocity = animatable.velocity
@@ -556,10 +546,10 @@ class BottomSheetState(
         dismissedBound = lowerBound.coerceAtMost(expanded)
         expandedBound = expanded
         animatable.updateBounds(dismissedBound, expanded)
-        lastMoveRequest = SheetMoveRequest("updateBounds snap to $resizedValue, bounds changed, wasAnimating=$wasAnimating")
         animatable.snapTo(resizedValue)
         if (wasAnimating) {
             coroutineScope.launch {
+                leaveBoundTowards(target)
                 animatable.animateTo(target, spatialSpec, initialVelocity = velocity)
                 if (targetAnchor == DISMISSED_ANCHOR) completeDismissal()
             }
@@ -594,67 +584,24 @@ class BottomSheetState(
     fun collapse(animationSpec: AnimationSpec<Dp>): Job {
         onDismissComplete = null
         changeAnchor(COLLAPSED_ANCHOR)
-        checkCollapsed()
         return coroutineScope.launch {
-            // Omar Music: on some phones the collapse animation is stopped before it moves and nothing restarts it.
-            repeat(COLLAPSE_ATTEMPTS) { attempt ->
-                val outcome =
-                    try {
-                        val result = animatable.animateTo(collapsedBound, if (attempt == 0) animationSpec else spatialSpec)
-                        "ended ${result.endReason} at ${result.endState.value}"
-                    } catch (interrupted: CancellationException) {
-                        // Our own job being cancelled is a real cancel; anything else interrupted only the animation.
-                        currentCoroutineContext().ensureActive()
-                        "interrupted at $value by ${interrupted::class.simpleName}"
-                    }
-                lastCollapseOutcome = "attempt ${attempt + 1}: $outcome"
-                if (isCollapsed || targetAnchor != COLLAPSED_ANCHOR || isDragging) return@launch
+            leaveBoundTowards(collapsedBound)
+            val result = animatable.animateTo(collapsedBound, animationSpec)
+            // Any other early stop on a bound must not leave the sheet open with a collapse requested.
+            if (result.endReason == AnimationEndReason.BoundReached && targetAnchor == COLLAPSED_ANCHOR && !isDragging) {
+                animatable.snapTo(collapsedBound)
             }
-            animatable.snapTo(collapsedBound)
-        }
-    }
-
-    override fun dispatchRawDelta(delta: Float) {
-        lastMoveRequest = SheetMoveRequest("dispatchRawDelta($delta)")
-        draggableState.dispatchRawDelta(delta)
-    }
-
-    private var lastCollapseOutcome: String? = null
-    private var lastMoveRequest: Throwable? = null
-
-    // Omar Music: a collapse that never arrives is reported with what the sheet was doing, then finished by a snap.
-    private var lastExpandRequest: Throwable? = null
-    private var collapseRequestedAt: TimeSource.Monotonic.ValueTimeMark? = null
-
-    private fun sheetNumbers(): String =
-        "value=$value collapsedBound=$collapsedBound expandedBound=$expandedBound dismissedBound=$dismissedBound " +
-            "targetAnchor=$targetAnchor isDragging=$isDragging animating=${animatable.isRunning} " +
-            "animationTarget=${animatable.targetValue} lowerBound=${animatable.lowerBound} upperBound=${animatable.upperBound} " +
-            "collapse=[$lastCollapseOutcome] lastMove=[${lastMoveRequest?.message}] " +
-            "lastMoveStack=[${lastMoveRequest?.stackTraceToString()?.lines()?.take(MOVE_STACK_LINES)?.joinToString(" | ")}]"
-
-    private fun checkCollapsed() {
-        collapseRequestedAt = TimeSource.Monotonic.markNow()
-        coroutineScope.launch {
-            delay(SheetDiagnostics.STUCK_AFTER_MS)
-            if (isCollapsed || isDismissed || targetAnchor != COLLAPSED_ANCHOR || isDragging) return@launch
-            SheetDiagnostics.report("A sheet did not collapse: ${sheetNumbers()}", lastExpandRequest)
-            animatable.snapTo(collapsedBound)
         }
     }
 
     fun expand(animationSpec: AnimationSpec<Dp>) {
-        lastExpandRequest = SheetExpandRequest()
-        // Nobody taps collapse and then expand within a second; something else re-opening the sheet would.
-        val sinceCollapse = collapseRequestedAt?.elapsedNow()
-        if (sinceCollapse != null && sinceCollapse.inWholeMilliseconds < REOPEN_SUSPECT_MS && !isDragging) {
-            val waited = sinceCollapse.inWholeMilliseconds
-            SheetDiagnostics.report("A sheet expanded again $waited ms after a collapse: ${sheetNumbers()}", lastExpandRequest)
-        }
         onDismissComplete = null
         changeAnchor(EXPANDED_ANCHOR)
         coroutineScope.launch {
-            animatable.upperBound?.let { animatable.animateTo(it, animationSpec) }
+            animatable.upperBound?.let {
+                leaveBoundTowards(it)
+                animatable.animateTo(it, animationSpec)
+            }
         }
     }
 
@@ -683,6 +630,7 @@ class BottomSheetState(
         changeAnchor(DISMISSED_ANCHOR)
         coroutineScope.launch {
             animatable.lowerBound?.let {
+                leaveBoundTowards(it)
                 animatable.animateTo(it, spatialSpec)
                 completeDismissal()
             }
@@ -698,8 +646,25 @@ class BottomSheetState(
                     DISMISSED_ANCHOR -> dismissedBound
                     else -> error("Unknown BottomSheet anchor")
                 }
+            leaveBoundTowards(target)
             animatable.animateTo(target, spatialSpec)
             if (targetAnchor == DISMISSED_ANCHOR) completeDismissal()
+        }
+    }
+
+    /**
+     * Omar Music: a spring's first frame rebuilds its start as (start - target) + target, which in floats can land a
+     * hair past the start. From a bound, where a settled sheet rests, that hair is out of bounds, so the animation
+     * ends at once with BoundReached and the sheet does not move: a HONOR phone's queue at 755.7143 dp got 755.71436
+     * and never collapsed. Starting a hair inside the bound avoids it.
+     */
+    private suspend fun leaveBoundTowards(target: Dp) {
+        val upper = animatable.upperBound
+        val lower = animatable.lowerBound
+        if (upper != null && target < value && value >= upper) {
+            animatable.snapTo(upper - BOUND_EPSILON)
+        } else if (lower != null && target > value && value <= lower) {
+            animatable.snapTo(lower + BOUND_EPSILON)
         }
     }
 
@@ -818,9 +783,7 @@ internal fun bottomSheetAcceptsInput(
     isDragging: Boolean,
 ): Boolean = targetAnchor == EXPANDED_ANCHOR && (isSettledExpanded || isDragging)
 
-private const val REOPEN_SUSPECT_MS = 1_000L
-private const val COLLAPSE_ATTEMPTS = 2
-private const val MOVE_STACK_LINES = 14
+private val BOUND_EPSILON = 0.01.dp
 
 const val EXPANDED_ANCHOR = 2
 const val COLLAPSED_ANCHOR = 1
