@@ -1,0 +1,98 @@
+[19:14:24] installing
+[19:15:14] ui dump 00-first-launch took 3s
+[19:15:15] onboarding marked complete
+[19:15:53] ui dump 01-after-deeplink took 4s
+[19:15:58] thread dump 01-after-deeplink saved
+Total frames rendered: 197
+Janky frames: 197 (100.00%)
+Janky frames (legacy): 197 (100.00%)
+50th percentile: 250ms
+90th percentile: 500ms
+95th percentile: 700ms
+[19:15:59] tap '^Wait$' at 640 1561
+[19:15:59] ANR dialog at start: waited
+[19:16:18] ui dump 01-after-deeplink took 9s
+[19:16:18] tap '^Wait$' at 640 1561
+[19:16:18] ANR dialog at start: waited
+[19:16:32] ui dump 01-after-deeplink took 4s
+[19:16:32] tap '^Wait$' at 640 1561
+[19:16:32] ANR dialog at start: waited
+[19:16:46] ui dump 01-after-deeplink took 4s
+[19:16:46] no node matches '^Not now$' in 01-after-deeplink
+[19:16:46] mini player not shown yet (attempt 1)
+[19:16:58] ui dump 01-after-deeplink took 4s
+[19:16:58] mini player not shown yet (attempt 2)
+[19:17:10] ui dump 01-after-deeplink took 4s
+[19:17:10] mini player not shown yet (attempt 3)
+[19:17:21] ui dump 01-after-deeplink took 3s
+[19:17:21] mini player not shown yet (attempt 4)
+[19:17:32] ui dump 01-after-deeplink took 3s
+[19:17:32] mini player not shown yet (attempt 5)
+[19:17:43] ui dump 01-after-deeplink took 3s
+[19:17:43] mini player not shown yet (attempt 6)
+[19:17:55] ui dump 01-after-deeplink took 4s
+[19:17:55] mini player not shown yet (attempt 7)
+[19:18:06] ui dump 01-after-deeplink took 3s
+[19:18:06] mini player not shown yet (attempt 8)
+[19:18:17] ui dump 01-after-deeplink took 3s
+[19:18:17] no node matches '^Previous$' in 01-after-deeplink
+[19:18:22] ui dump 02-player took 3s
+[19:18:26] thread dump 02-player saved
+Total frames rendered: 1165
+Janky frames: 1165 (100.00%)
+Janky frames (legacy): 1165 (100.00%)
+50th percentile: 250ms
+90th percentile: 350ms
+95th percentile: 400ms
+[19:18:28] no node matches '^Queue$' in 02-player
+[19:18:38] recorded 31-anim-queue
+[19:18:43] ui dump 32-player-after-queue took 3s
+[19:18:47] thread dump 32-player-after-queue saved
+Total frames rendered: 1299
+Janky frames: 1299 (100.00%)
+Janky frames (legacy): 1299 (100.00%)
+50th percentile: 250ms
+90th percentile: 350ms
+95th percentile: 400ms
+[19:18:55] recorded 33-anim-player-close
+[19:19:01] ui dump 34-home took 3s
+[19:19:06] thread dump 34-home saved
+Total frames rendered: 1417
+Janky frames: 1417 (100.00%)
+Janky frames (legacy): 1417 (100.00%)
+50th percentile: 250ms
+90th percentile: 350ms
+95th percentile: 400ms
+[19:19:14] recorded 35-anim-home-scroll
+[19:19:15] no node matches '^Library$' in 34-home
+[19:19:24] recorded 36-anim-tabs
+[19:19:27] ui dump 37-home-again took 3s
+[19:19:27] no node matches '^Library$' in 37-home-again
+[19:19:31] ui dump 38-library took 2s
+[19:19:36] thread dump 38-library saved
+Total frames rendered: 1623
+Janky frames: 1623 (100.00%)
+Janky frames (legacy): 1623 (100.00%)
+50th percentile: 250ms
+90th percentile: 350ms
+95th percentile: 400ms
+[19:19:36] no node matches '^Search$' in 38-library
+[19:19:40] ui dump 39-search took 3s
+[19:19:44] thread dump 39-search saved
+Total frames rendered: 1686
+Janky frames: 1686 (100.00%)
+Janky frames (legacy): 1686 (100.00%)
+50th percentile: 250ms
+90th percentile: 350ms
+95th percentile: 400ms
+[19:19:59] ui dump 40-search-results took 4s
+[40-search-results labels] content-desc="At a glance" content-desc="Chrome" content-desc="Gmail" content-desc="Google Lens" content-desc="Google app" content-desc="Google search" content-desc="Home" content-desc="Messages" content-desc="Omar Music has 1 notification" content-desc="Phone" content-desc="Photos" content-desc="Thu, Dec 17" content-desc="Voice search" content-desc="YouTube" [19:19:59] app process gone
+[19:20:00] no node matches '^Play ' in 40-search-results
+[19:20:00] no node matches '(?i)wegz' in 40-search-results
+[19:20:09] ui dump 41-after-result took 2s
+[41-after-result labels] content-desc="At a glance" content-desc="Chrome" content-desc="Gmail" content-desc="Google Lens" content-desc="Google app" content-desc="Google search" content-desc="Home" content-desc="Messages" content-desc="Omar Music has 1 notification" content-desc="Phone" content-desc="Photos" content-desc="Thu, Dec 17" content-desc="Voice search" content-desc="YouTube" [19:20:09] app process gone
+[19:20:15] ui dump 42-back-home took 2s
+[19:20:15] no node matches '^Profile$' in 42-back-home
+[19:20:18] ui dump 43-profile took 2s
+[43-profile labels] content-desc="At a glance" content-desc="Chrome" content-desc="Gmail" content-desc="Google Lens" content-desc="Google app" content-desc="Google search" content-desc="Home" content-desc="Messages" content-desc="Omar Music has 1 notification" content-desc="Phone" content-desc="Photos" content-desc="Thu, Dec 17" content-desc="Voice search" content-desc="YouTube" [19:20:18] app process gone
+[19:20:18] done

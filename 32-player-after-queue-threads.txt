@@ -1,0 +1,950 @@
+
+----- pid 3375 at 2026-12-17 19:18:43.128239642+0000 -----
+Cmd line: com.gotm.meld
+Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys'
+ABI: 'x86_64'
+Build type: optimized
+Debug Store: 3,0,321718::;;
+suspend all histogram:	Sum: 20.121ms 99% C.I. 0.001ms-12.318ms Avg: 1.257ms Max: 12.945ms
+DALVIK THREADS (37):
+"main" prio=5 tid=1 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x73c94f98 self=0x7f597a74b7b0
+  | sysTid=3375 nice=-10 cgrp=top-app sched=0/0 handle=0x7f5ae772b088
+  | state=S schedstat=( 1764015404 11083658164 6610 ) utm=151 stm=24 core=0 HZ=100
+  | stack=0x7ffc1ea03000-0x7ffc1ea05000 stackSize=8188KB
+  | held mutexes=
+  native: #00 pc 0008f806  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0006c91b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 00079e88  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #03 pc 002e2aeb  /system/lib64/libhwui.so (android::uirenderer::renderthread::DrawFrameTask::drawFrame+379) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  at android.graphics.HardwareRenderer.nSyncAndDrawFrame(Native method)
+  at android.graphics.HardwareRenderer.syncAndDrawFrame(HardwareRenderer.java:487)
+  at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:816)
+  at android.view.ViewRootImpl.draw(ViewRootImpl.java:5837)
+  at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:5488)
+  at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:4482)
+  at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:3076)
+  at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:10643)
+  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1570)
+  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1579)
+  at android.view.Choreographer.doCallbacks(Choreographer.java:1179)
+  at android.view.Choreographer.doFrame(Choreographer.java:1108)
+  at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1553)
+  at android.os.Handler.handleCallback(Handler.java:995)
+  at android.os.Handler.dispatchMessage(Handler.java:103)
+  at android.os.Looper.loopOnce(Looper.java:248)
+  at android.os.Looper.loop(Looper.java:338)
+  at android.app.ActivityThread.main(ActivityThread.java:9067)
+  at java.lang.reflect.Method.invoke(Native method)
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+DumpLatencyMs: 0.391018
+
+"ReferenceQueueDaemon" daemon prio=5 tid=7 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2000548 self=0x7f597a763d10
+  | sysTid=3382 nice=4 cgrp=top-app sched=0/0 handle=0x7f5790ee9690
+  | state=S schedstat=( 3496697 135955284 15 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f5790de6000-0x7f5790de8000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x007c9a82> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+  at java.lang.Object.wait(Object.java:405)
+  at java.lang.Object.wait(Object.java:543)
+  at java.lang.Daemons$ReferenceQueueDaemon.runInternal(Daemons.java:260)
+  - locked <0x007c9a82> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+  at java.lang.Daemons$Daemon.run(Daemons.java:132)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 194.169
+
+"FinalizerDaemon" daemon prio=5 tid=8 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x20005d8 self=0x7f597a750b20
+  | sysTid=3383 nice=4 cgrp=top-app sched=0/0 handle=0x7f5790dd9690
+  | state=S schedstat=( 811983 102241871 8 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f5790cd6000-0x7f5790cd8000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0ead9593> (a java.lang.Object)
+  at java.lang.Object.wait(Object.java:405)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:207)
+  - locked <0x0ead9593> (a java.lang.Object)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:228)
+  at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:348)
+  at java.lang.Daemons$Daemon.run(Daemons.java:132)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 194.383
+
+"FinalizerWatchdogDaemon" daemon prio=5 tid=9 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2000668 self=0x7f597a7542c0
+  | sysTid=3384 nice=4 cgrp=top-app sched=0/0 handle=0x7f5790cc9690
+  | state=S schedstat=( 128557 72253770 6 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f5790bc6000-0x7f5790bc8000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x062da9d0> (a java.lang.Daemons$FinalizerWatchdogDaemon)
+  at java.lang.Object.wait(Object.java:405)
+  at java.lang.Object.wait(Object.java:543)
+  at java.lang.Daemons$FinalizerWatchdogDaemon.sleepUntilNeeded(Daemons.java:481)
+  - locked <0x062da9d0> (a java.lang.Daemons$FinalizerWatchdogDaemon)
+  at java.lang.Daemons$FinalizerWatchdogDaemon.runInternal(Daemons.java:461)
+  at java.lang.Daemons$Daemon.run(Daemons.java:132)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 194.506
+
+"OmarMusicFreezeWatchdog" daemon prio=1 tid=14 Sleeping
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2020630 self=0x7f597a773760
+  | sysTid=3400 nice=19 cgrp=top-app sched=0/0 handle=0x7f5811d63690
+  | state=S schedstat=( 12146650 9756057852 207 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f5811c60000-0x7f5811c62000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Thread.sleep(Native method)
+  - sleeping on <0x020eddc9> (a java.lang.Object)
+  at java.lang.Thread.sleep(Thread.java:451)
+  - locked <0x020eddc9> (a java.lang.Object)
+  at java.lang.Thread.sleep(Thread.java:356)
+  at androidx.work.WorkerKt$$ExternalSyntheticLambda2.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:39)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 195.148
+
+"OkHttp www.youtube.com" daemon prio=5 tid=33 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2495918 self=0x7f597a7ab160
+  | sysTid=3475 nice=0 cgrp=top-app sched=0/0 handle=0x7f57899ee690
+  | state=S schedstat=( 4120814 67255720 39 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f57898eb000-0x7f57898ed000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000dd748  /apex/com.android.runtime/lib64/bionic/libc.so (recvfrom+8) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00026973  /apex/com.android.art/lib64/libopenjdk.so (NET_Read+67) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  native: #02 pc 000273e8  /apex/com.android.art/lib64/libopenjdk.so (SocketInputStream_socketRead0+216) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  at java.net.SocketInputStream.socketRead0(Native method)
+  at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+  at java.net.SocketInputStream.read(SocketInputStream.java:173)
+  at java.net.SocketInputStream.read(SocketInputStream.java:143)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:994)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:958)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readUntilDataAvailable(ConscryptEngineSocket.java:873)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.read(ConscryptEngineSocket.java:846)
+  - locked <@addr=0x24c1d50> (a java.lang.Object)
+  at okio.internal.DefaultSocket$SocketSource.read(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:42)
+  at okio.RealBufferedSource.request(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:24)
+  at okio.RealBufferedSource.require(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:1)
+  at okhttp3.internal.http2.Http2Reader.nextFrame(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:6)
+  at com.meld.spotify.ui.SearchExtrasKt$entryRows$3$1$1$1.invoke(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:30)
+  at okhttp3.internal.concurrent.TaskQueue$execute$1.runOnce(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:19)
+  at androidx.lifecycle.LiveData$1.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:76)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 218.756
+
+"OkHttp music.youtube.com" daemon prio=5 tid=38 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x24ae3f0 self=0x7f597a7b8fe0
+  | sysTid=3491 nice=0 cgrp=top-app sched=0/0 handle=0x7f578949e690
+  | state=S schedstat=( 5915838 97648011 41 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f578939b000-0x7f578939d000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000dd748  /apex/com.android.runtime/lib64/bionic/libc.so (recvfrom+8) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00026973  /apex/com.android.art/lib64/libopenjdk.so (NET_Read+67) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  native: #02 pc 000273e8  /apex/com.android.art/lib64/libopenjdk.so (SocketInputStream_socketRead0+216) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  at java.net.SocketInputStream.socketRead0(Native method)
+  at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+  at java.net.SocketInputStream.read(SocketInputStream.java:173)
+  at java.net.SocketInputStream.read(SocketInputStream.java:143)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:994)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:958)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readUntilDataAvailable(ConscryptEngineSocket.java:873)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.read(ConscryptEngineSocket.java:846)
+  - locked <@addr=0x2495f70> (a java.lang.Object)
+  at okio.internal.DefaultSocket$SocketSource.read(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:42)
+  at okio.RealBufferedSource.request(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:24)
+  at okio.RealBufferedSource.require(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:1)
+  at okhttp3.internal.http2.Http2Reader.nextFrame(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:6)
+  at com.meld.spotify.ui.SearchExtrasKt$entryRows$3$1$1$1.invoke(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:30)
+  at okhttp3.internal.concurrent.TaskQueue$execute$1.runOnce(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:19)
+  at androidx.lifecycle.LiveData$1.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:76)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 220.334
+
+"OkHttp release-assets.githubusercontent.com" daemon prio=5 tid=40 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x24ae650 self=0x7f597a7c36c0
+  | sysTid=3496 nice=0 cgrp=top-app sched=0/0 handle=0x7f578927e690
+  | state=S schedstat=( 3388327 40175050 26 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f578917b000-0x7f578917d000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000dd748  /apex/com.android.runtime/lib64/bionic/libc.so (recvfrom+8) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00026973  /apex/com.android.art/lib64/libopenjdk.so (NET_Read+67) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  native: #02 pc 000273e8  /apex/com.android.art/lib64/libopenjdk.so (SocketInputStream_socketRead0+216) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  at java.net.SocketInputStream.socketRead0(Native method)
+  at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+  at java.net.SocketInputStream.read(SocketInputStream.java:173)
+  at java.net.SocketInputStream.read(SocketInputStream.java:143)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:994)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:958)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readUntilDataAvailable(ConscryptEngineSocket.java:873)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.read(ConscryptEngineSocket.java:846)
+  - locked <@addr=0x2779920> (a java.lang.Object)
+  at okio.internal.DefaultSocket$SocketSource.read(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:42)
+  at okio.RealBufferedSource.request(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:24)
+  at okio.RealBufferedSource.require(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:1)
+  at okhttp3.internal.http2.Http2Reader.nextFrame(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:6)
+  at com.meld.spotify.ui.SearchExtrasKt$entryRows$3$1$1$1.invoke(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:30)
+  at okhttp3.internal.concurrent.TaskQueue$execute$1.runOnce(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:19)
+  at androidx.lifecycle.LiveData$1.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:76)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 265.543
+
+"OkHttp ConnectionPool connection closer" daemon prio=5 tid=54 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x31a62d0 self=0x7f597a80c6e0
+  | sysTid=3848 nice=0 cgrp=top-app sched=0/0 handle=0x7f580f132690
+  | state=S schedstat=( 3650921 137487832 32 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f580f02f000-0x7f580f031000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0a5ddcce> (a okhttp3.internal.concurrent.TaskRunner)
+  at okhttp3.internal.concurrent.TaskRunner.awaitTaskToRun(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:171)
+  at androidx.lifecycle.LiveData$1.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:121)
+  - locked <0x0a5ddcce> (a okhttp3.internal.concurrent.TaskRunner)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 274.551
+
+"OkHttp yt3.googleusercontent.com" daemon prio=5 tid=55 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x3528718 self=0x7f597a807370
+  | sysTid=3849 nice=0 cgrp=top-app sched=0/0 handle=0x7f580f022690
+  | state=S schedstat=( 101972487 2556922129 332 ) utm=7 stm=2 core=1 HZ=100
+  | stack=0x7f580ef1f000-0x7f580ef21000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000dd748  /apex/com.android.runtime/lib64/bionic/libc.so (recvfrom+8) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00026973  /apex/com.android.art/lib64/libopenjdk.so (NET_Read+67) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  native: #02 pc 000273e8  /apex/com.android.art/lib64/libopenjdk.so (SocketInputStream_socketRead0+216) (BuildId: 065513f5749e14161720d3df2e29d4ad)
+  at java.net.SocketInputStream.socketRead0(Native method)
+  at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+  at java.net.SocketInputStream.read(SocketInputStream.java:173)
+  at java.net.SocketInputStream.read(SocketInputStream.java:143)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:994)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:958)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readUntilDataAvailable(ConscryptEngineSocket.java:873)
+  at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.read(ConscryptEngineSocket.java:846)
+  - locked <@addr=0x351dec8> (a java.lang.Object)
+  at okio.internal.DefaultSocket$SocketSource.read(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:42)
+  at okio.RealBufferedSource.request(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:24)
+  at okio.RealBufferedSource.require(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:1)
+  at okhttp3.internal.http2.Http2Reader.nextFrame(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:6)
+  at com.meld.spotify.ui.SearchExtrasKt$entryRows$3$1$1$1.invoke(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:30)
+  at okhttp3.internal.concurrent.TaskQueue$execute$1.runOnce(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:19)
+  at androidx.lifecycle.LiveData$1.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:76)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 275.013
+
+"Signal Catcher" daemon prio=10 tid=2 Runnable
+  | group="system" sCount=0 ucsCount=0 flags=0 obj=0x2003d00 self=0x7f597a74d380
+  | sysTid=3378 nice=-20 cgrp=top-app sched=0/0 handle=0x7f57dfd16690
+  | state=R schedstat=( 298064484 667617691 818 ) utm=19 stm=10 core=0 HZ=100
+  | stack=0x7f57dfc1f000-0x7f57dfc21000 stackSize=989KB
+  | held mutexes= "mutator lock"(shared held)
+  native: #00 pc 007edde4  /apex/com.android.art/lib64/libart.so (art::DumpNativeStack+196) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #01 pc 008fc9af  /apex/com.android.art/lib64/libart.so (art::Thread::DumpStack const+383) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #02 pc 0091f0b8  /apex/com.android.art/lib64/libart.so (art::DumpCheckpoint::Run+584) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #03 pc 0091832e  /apex/com.android.art/lib64/libart.so (art::ThreadList::RunCheckpoint+2654) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #04 pc 00916ea4  /apex/com.android.art/lib64/libart.so (art::ThreadList::Dump+1044) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #05 pc 00916a52  /apex/com.android.art/lib64/libart.so (art::ThreadList::DumpForSigQuit+1538) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #06 pc 008ba8cf  /apex/com.android.art/lib64/libart.so (art::Runtime::DumpForSigQuit+47) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #07 pc 008dfe4c  /apex/com.android.art/lib64/libart.so (art::SignalCatcher::Run+5212) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 292.841
+
+"perfetto_hprof_listener" prio=10 tid=3 Native (still starting up)
+  | group="" sCount=1 ucsCount=0 flags=1 obj=0x0 self=0x7f597a74ef50
+  | sysTid=3379 nice=-20 cgrp=top-app sched=0/0 handle=0x7f57dfc12690
+  | state=S schedstat=( 342949 4407619 11 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f57dfb1b000-0x7f57dfb1d000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dc8a5  /apex/com.android.runtime/lib64/bionic/libc.so (read+5) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00028c3d  /apex/com.android.art/lib64/libperfetto_hprof.so (void* std::__1::__thread_proxy[abi:nn200000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, ArtPlugin_Initialize::$_7>>+333) (BuildId: 6518b1b194726c448ae03c84c6ea3ff9)
+  native: #02 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #03 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 70.6653
+
+"Jit thread pool worker thread 0" daemon prio=5 tid=4 Native
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2003dc0 self=0x7f597a76ffc0
+  | sysTid=3380 nice=9 cgrp=top-app sched=0/0 handle=0x7f57dfb0e690
+  | state=S schedstat=( 501037328 17445623563 875 ) utm=39 stm=10 core=1 HZ=100
+  | stack=0x7f57dfa0f000-0x7f57dfa11000 stackSize=1021KB
+  | held mutexes=
+  native: #00 pc 0008f806  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0046d6af  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+111) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #02 pc 0091fc6a  /apex/com.android.art/lib64/libart.so (art::ThreadPoolWorker::Run+170) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #03 pc 0091f6cc  /apex/com.android.art/lib64/libart.so (art::ThreadPoolWorker::Callback+156) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #04 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #05 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 107.36
+
+"binder:3375_1" prio=5 tid=5 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2006de0 self=0x7f597a76ac50
+  | sysTid=3385 nice=0 cgrp=top-app sched=0/0 handle=0x7f5790abb690
+  | state=S schedstat=( 48467865 5311185366 1118 ) utm=2 stm=1 core=1 HZ=100
+  | stack=0x7f57909c4000-0x7f57909c6000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dcbc7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00075e65  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 0004a270  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+304) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #03 pc 0004eb00  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #04 pc 0007e07c  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #05 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0011b82e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  native: #07 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 162.891
+
+"HeapTaskDaemon" daemon prio=5 tid=6 WaitingForTaskProcessor
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x20004b8 self=0x7f597a749be0
+  | sysTid=3381 nice=4 cgrp=top-app sched=0/0 handle=0x7f5790ff9690
+  | state=S schedstat=( 160129948 3092472153 228 ) utm=11 stm=4 core=0 HZ=100
+  | stack=0x7f5790ef6000-0x7f5790ef8000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 0008f806  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0046d6af  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+111) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #02 pc 005ce4e1  /apex/com.android.art/lib64/libart.so (art::gc::TaskProcessor::RunAllTasks+993) (BuildId: 108a321dc93c20580e74b855c407e975)
+  at dalvik.system.VMRuntime.runHeapTasks(Native method)
+  at java.lang.Daemons$HeapTaskDaemon.runInternal(Daemons.java:764)
+  at java.lang.Daemons$Daemon.run(Daemons.java:132)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 190.158
+
+"binder:3375_2" prio=5 tid=10 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x200be08 self=0x7f597a76c820
+  | sysTid=3386 nice=0 cgrp=top-app sched=0/0 handle=0x7f57909b7690
+  | state=S schedstat=( 35444415 4205897727 1089 ) utm=2 stm=1 core=1 HZ=100
+  | stack=0x7f57908c0000-0x7f57908c2000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dcbc7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00075e65  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 0004a270  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+304) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #03 pc 0004eb00  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #04 pc 0007e07c  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #05 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0011b82e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  native: #07 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 194.607
+
+"binder:3375_7" prio=5 tid=11 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x4124020 self=0x7f597a7acd30
+  | sysTid=5668 nice=0 cgrp=top-app sched=0/0 handle=0x7f5812093690
+  | state=S schedstat=( 9051339 1277104603 244 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f5811f9c000-0x7f5811f9e000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dcbc7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00075e65  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 0004a270  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+304) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #03 pc 0004eb00  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #04 pc 0007e07c  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #05 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0011b82e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  native: #07 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 292.565
+
+"DefaultDispatcher-worker-1" daemon prio=5 tid=12 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x201efd0 self=0x7f597a775330
+  | sysTid=3398 nice=0 cgrp=top-app sched=0/0 handle=0x7f5811f83690
+  | state=S schedstat=( 173214239 3032363346 319 ) utm=13 stm=3 core=1 HZ=100
+  | stack=0x7f5811e80000-0x7f5811e82000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+  at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:244)
+DumpLatencyMs: 194.9
+
+"settings-blobs" daemon prio=5 tid=16 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20393d0 self=0x7f597a77c270
+  | sysTid=3413 nice=0 cgrp=top-app sched=0/0 handle=0x7f578d007690
+  | state=S schedstat=( 32403864 586992900 72 ) utm=1 stm=1 core=0 HZ=100
+  | stack=0x7f578cf04000-0x7f578cf06000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:519)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3805)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3746)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1707)
+  at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1082)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 196.202
+
+"queued-work-looper" prio=5 tid=17 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2074e48 self=0x7f597a778ad0
+  | sysTid=3414 nice=-2 cgrp=top-app sched=0/0 handle=0x7f578cef7690
+  | state=S schedstat=( 227351 27061757 12 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f578cdf4000-0x7f578cdf6000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000ddbea  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0001707d  /system/lib64/libutils.so (android::Looper::pollOnce+413) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #02 pc 001b92a6  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:913)
+  at android.os.MessageQueue.next(MessageQueue.java:1025)
+  at android.os.Looper.loopOnce(Looper.java:196)
+  at android.os.Looper.loop(Looper.java:338)
+  at android.os.HandlerThread.run(HandlerThread.java:85)
+DumpLatencyMs: 197.911
+
+"Profile Saver" daemon prio=5 tid=18 Native
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2077d60 self=0x7f597a77de40
+  | sysTid=3389 nice=9 cgrp=top-app sched=0/0 handle=0x7f578d20a690
+  | state=S schedstat=( 64029459 1344277802 149 ) utm=5 stm=0 core=0 HZ=100
+  | stack=0x7f578d113000-0x7f578d115000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 0008f806  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0046d6af  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+111) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #02 pc 0064e88d  /apex/com.android.art/lib64/libart.so (art::ProfileSaver::RunProfileSaverThread+2541) (BuildId: 108a321dc93c20580e74b855c407e975)
+  native: #03 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #04 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 203.994
+
+"binder:3375_3" prio=5 tid=19 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20b4a90 self=0x7f597a7831b0
+  | sysTid=3423 nice=0 cgrp=top-app sched=0/0 handle=0x7f578cde7690
+  | state=S schedstat=( 39105068 4860276308 1064 ) utm=2 stm=1 core=0 HZ=100
+  | stack=0x7f578ccf0000-0x7f578ccf2000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dcbc7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00075e65  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 0004a270  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+304) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #03 pc 0004eb00  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #04 pc 0007e07c  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #05 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0011b82e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  native: #07 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 204.703
+
+"RenderThread" daemon prio=7 tid=21 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20beea8 self=0x7f597a788520
+  | sysTid=3424 nice=-10 cgrp=top-app sched=0/0 handle=0x7f578cbc7690
+  | state=R schedstat=( 66398328150 102612954653 56969 ) utm=462 stm=6177 core=0 HZ=100
+  | stack=0x7f578cad0000-0x7f578cad2000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dc8a7  /apex/com.android.runtime/lib64/bionic/libc.so (read+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0001a382  /vendor/lib64/egl/libEGL_emulation.so (qemu_pipe_read+18) (BuildId: 973ca4c519f4bc05637a8fb444d96f05)
+  native: #02 pc 0000e3af  /vendor/lib64/libOpenglSystemCommon.so (QemuPipeStream::commitBufferAndReadFully+367) (BuildId: 6dd141487dd526bb1a1a87970b0fd881)
+  native: #03 pc 0000bb61  /vendor/lib64/lib_renderControl_enc.so ((anonymous namespace)::rcCreateSyncKHR_enc+353) (BuildId: 68ed32e942105df6d94345d3c288ae05)
+  native: #04 pc 00015478  /vendor/lib64/egl/libEGL_emulation.so (createNativeSync+120) (BuildId: 973ca4c519f4bc05637a8fb444d96f05)
+  native: #05 pc 0000f218  /vendor/lib64/egl/libEGL_emulation.so (egl_window_surface_t::swapBuffers+232) (BuildId: 973ca4c519f4bc05637a8fb444d96f05)
+  native: #06 pc 00014661  /vendor/lib64/egl/libEGL_emulation.so (eglSwapBuffers+513) (BuildId: 973ca4c519f4bc05637a8fb444d96f05)
+  native: #07 pc 00023618  /system/lib64/libEGL.so (android::eglSwapBuffersWithDamageKHRImpl+1064) (BuildId: 88ca89e9a6d7fc01edcb6da366fefcca)
+  native: #08 pc 0001ef24  /system/lib64/libEGL.so (eglSwapBuffersWithDamageKHR+52) (BuildId: 88ca89e9a6d7fc01edcb6da366fefcca)
+  native: #09 pc 00338eda  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::swapBuffers+106) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #10 pc 00334e9c  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::swapBuffers+124) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #11 pc 002dfe1f  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::draw+1455) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #12 pc 002e346d  /system/lib64/libhwui.so (std::__1::__function::__func<android::uirenderer::renderthread::DrawFrameTask::postAndWait::$_0, std::__1::allocator<android::uirenderer::renderthread::DrawFrameTask::postAndWait::$_0>, void >::operator +1469) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #13 pc 002eef6e  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process+670) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #14 pc 003400fb  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop+459) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #15 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #16 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #17 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #18 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 204.867
+
+"hwuiTask1" daemon prio=6 tid=22 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20ced08 self=0x7f597a78d890
+  | sysTid=3430 nice=-2 cgrp=top-app sched=0/0 handle=0x7f578aec6690
+  | state=S schedstat=( 286038360 12692020715 4788 ) utm=23 stm=5 core=0 HZ=100
+  | stack=0x7f578adcf000-0x7f578add1000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 0008f806  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0006c91b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 00079e88  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #03 pc 0009c0d1  /system/lib64/libc++.so (std::__1::condition_variable::wait+17) (BuildId: 2152edc243cb4e44a53f7f9ded6b2814dd5bb8b2)
+  native: #04 pc 002f8491  /system/lib64/libhwui.so (void* std::__1::__thread_proxy[abi:nn200000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, android::uirenderer::CommonPool::CommonPool::$_0>> +433) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #05 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #06 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 212.109
+
+"hwuiTask0" daemon prio=6 tid=23 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20cedb8 self=0x7f597a78f460
+  | sysTid=3429 nice=-2 cgrp=top-app sched=0/0 handle=0x7f578afca690
+  | state=S schedstat=( 264571717 13514228198 4612 ) utm=21 stm=5 core=0 HZ=100
+  | stack=0x7f578aed3000-0x7f578aed5000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 0008f806  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0006c91b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 00079e88  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #03 pc 0009c0d1  /system/lib64/libc++.so (std::__1::condition_variable::wait+17) (BuildId: 2152edc243cb4e44a53f7f9ded6b2814dd5bb8b2)
+  native: #04 pc 002f8491  /system/lib64/libhwui.so (void* std::__1::__thread_proxy[abi:nn200000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, android::uirenderer::CommonPool::CommonPool::$_0>> +433) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #05 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #06 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 217.715
+
+"settings-preferences" daemon prio=5 tid=25 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20ba090 self=0x7f597a7963a0
+  | sysTid=3434 nice=0 cgrp=top-app sched=0/0 handle=0x7f578a7c4690
+  | state=S schedstat=( 6095981 96231014 79 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f578a6c1000-0x7f578a6c3000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:519)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3805)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3746)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1707)
+  at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1082)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 217.921
+
+"android.bg" daemon prio=5 tid=26 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20ba950 self=0x7f597a799b40
+  | sysTid=3436 nice=10 cgrp=top-app sched=0/0 handle=0x7f578a04e690
+  | state=S schedstat=( 628356 74237523 14 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f5789f4b000-0x7f5789f4d000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000ddbea  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0001707d  /system/lib64/libutils.so (android::Looper::pollOnce+413) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #02 pc 001b92a6  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:913)
+  at android.os.MessageQueue.next(MessageQueue.java:1025)
+  at android.os.Looper.loopOnce(Looper.java:196)
+  at android.os.Looper.loop(Looper.java:338)
+  at android.os.HandlerThread.run(HandlerThread.java:85)
+DumpLatencyMs: 218.035
+
+"kotlinx.coroutines.DefaultExecutor" daemon prio=5 tid=28 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x227f340 self=0x7f597a7a0a80
+  | sysTid=3438 nice=0 cgrp=top-app sched=0/0 handle=0x7f5789f3e690
+  | state=S schedstat=( 395819 27091666 10 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f5789e3b000-0x7f5789e3d000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+  at kotlinx.coroutines.DefaultExecutor.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:129)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 218.625
+
+"ConscryptStatsLog" daemon prio=5 tid=37 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2504ab8 self=0x7f597a7a9590
+  | sysTid=3488 nice=0 cgrp=top-app sched=0/0 handle=0x7f57896be690
+  | state=S schedstat=( 873095 70282391 20 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f57895bb000-0x7f57895bd000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:519)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3805)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3746)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1707)
+  at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1082)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 220.222
+
+"ExoPlayer:Playback" prio=5 tid=41 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x28bf740 self=0x7f597a7c5290
+  | sysTid=3510 nice=-16 cgrp=top-app sched=0/0 handle=0x7f578905e690
+  | state=S schedstat=( 2066435 39357215 25 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f5788f5b000-0x7f5788f5d000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000ddbea  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0001707d  /system/lib64/libutils.so (android::Looper::pollOnce+413) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #02 pc 001b92a6  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:913)
+  at android.os.MessageQueue.next(MessageQueue.java:1025)
+  at android.os.Looper.loopOnce(Looper.java:196)
+  at android.os.Looper.loop(Looper.java:338)
+  at android.os.HandlerThread.run(HandlerThread.java:85)
+DumpLatencyMs: 269.935
+
+"ExoPlayer:BackgroundExecutor" prio=5 tid=42 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x28bb690 self=0x7f597a7bff20
+  | sysTid=3509 nice=0 cgrp=top-app sched=0/0 handle=0x7f578916e690
+  | state=S schedstat=( 1274585 38564143 21 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f578906b000-0x7f578906d000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:519)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3805)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3746)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1707)
+  at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1082)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+  at java.lang.Thread.run(Thread.java:1119)
+DumpLatencyMs: 270.394
+
+"AudioPortEventHandler" prio=5 tid=44 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2a9c210 self=0x7f597a7cdda0
+  | sysTid=3519 nice=0 cgrp=top-app sched=0/0 handle=0x7f5788e3e690
+  | state=S schedstat=( 250197 4446359 11 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7f5788d3b000-0x7f5788d3d000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000ddbea  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0001707d  /system/lib64/libutils.so (android::Looper::pollOnce+413) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #02 pc 001b92a6  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:913)
+  at android.os.MessageQueue.next(MessageQueue.java:1025)
+  at android.os.Looper.loopOnce(Looper.java:196)
+  at android.os.Looper.loop(Looper.java:338)
+  at android.os.HandlerThread.run(HandlerThread.java:85)
+DumpLatencyMs: 270.487
+
+"SurfaceSyncGroupTimer" prio=5 tid=45 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2ae4920 self=0x7f597a7d3110
+  | sysTid=3541 nice=0 cgrp=top-app sched=0/0 handle=0x7f5788d2e690
+  | state=S schedstat=( 577647 45564833 22 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f5788c2b000-0x7f5788c2d000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000ddbea  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0001707d  /system/lib64/libutils.so (android::Looper::pollOnce+413) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #02 pc 001b92a6  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:913)
+  at android.os.MessageQueue.next(MessageQueue.java:1025)
+  at android.os.Looper.loopOnce(Looper.java:196)
+  at android.os.Looper.loop(Looper.java:338)
+  at android.os.HandlerThread.run(HandlerThread.java:85)
+DumpLatencyMs: 270.842
+
+"binder:3375_4" prio=5 tid=46 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2af20d8 self=0x7f597a7b5840
+  | sysTid=3606 nice=0 cgrp=top-app sched=0/0 handle=0x7f5788c1e690
+  | state=S schedstat=( 19807747 2705552719 595 ) utm=1 stm=0 core=0 HZ=100
+  | stack=0x7f5788b27000-0x7f5788b29000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dcbc7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00075e65  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 0004a270  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+304) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #03 pc 0004eb00  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #04 pc 0007e07c  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #05 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0011b82e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  native: #07 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 273.951
+
+"binder:3375_5" prio=5 tid=47 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2b1d4e8 self=0x7f597a7eb670
+  | sysTid=3775 nice=0 cgrp=top-app sched=0/0 handle=0x7f5786df8690
+  | state=S schedstat=( 13372957 1762973763 359 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7f5786d01000-0x7f5786d03000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dcbc7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00075e65  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 0004a270  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+304) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #03 pc 0004eb00  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #04 pc 0007e07c  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #05 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0011b82e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  native: #07 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 274.151
+
+"DefaultDispatcher-worker-2" daemon prio=5 tid=49 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x350d500 self=0x7f597a8057a0
+  | sysTid=3830 nice=0 cgrp=top-app sched=0/0 handle=0x7f580fe36690
+  | state=S schedstat=( 35242127 1423330081 92 ) utm=2 stm=1 core=1 HZ=100
+  | stack=0x7f580fd33000-0x7f580fd35000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+  at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(r8-map-id-3c52ce905ef43485ec2975bbe64e426b9bc0ada9e06341f57cde16c5e57a05ed:244)
+DumpLatencyMs: 274.365
+
+"binder:3375_6" prio=5 tid=56 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x3fc4020 self=0x7f597a813620
+  | sysTid=4664 nice=0 cgrp=top-app sched=0/0 handle=0x7f580d894690
+  | state=S schedstat=( 38408168 3113697152 870 ) utm=2 stm=1 core=1 HZ=100
+  | stack=0x7f580d79d000-0x7f580d79f000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000dcbc7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 00075e65  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 0004a270  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+304) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #03 pc 0004eb00  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #04 pc 0007e07c  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: b7589d9934fb8f80f7e724921db0fb7a)
+  native: #05 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0011b82e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 88fea1b94cf3198cbd0e8df7e23e9710)
+  native: #07 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #08 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #09 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  (no managed stack frames)
+DumpLatencyMs: 292.28
+
+"TracingMuxer" prio=10 (not attached)
+  | sysTid=3428 nice=-10 cgrp=top-app
+  | state=S schedstat=( 853521 9414024 19 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 000ddd0a  /apex/com.android.runtime/lib64/bionic/libc.so (__ppoll+10) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0007887f  /apex/com.android.runtime/lib64/bionic/libc.so (poll+79) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 000535e6  /system/lib64/libperfetto_c.so (perfetto::base::UnixTaskRunner::Run+390) (BuildId: 6cd50aabb59b5e12d578b894f408cc65)
+  native: #03 pc 00052738  /system/lib64/libperfetto_c.so (perfetto::base::ThreadTaskRunner::RunTaskThread+728) (BuildId: 6cd50aabb59b5e12d578b894f408cc65)
+  native: #04 pc 00052ac9  /system/lib64/libperfetto_c.so (void* std::__1::__thread_proxy[abi:nn200000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void , perfetto::base::ThreadTaskRunner*, std::__1::function<void >>>+153) (BuildId: 6cd50aabb59b5e12d578b894f408cc65)
+  native: #05 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #06 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+
+"binder:3375_3" prio=5 (not attached)
+  | sysTid=3804 nice=0 cgrp=top-app
+  | state=S schedstat=( 15818025 1488082159 1851 ) utm=0 stm=0 core=1 HZ=100
+  native: #00 pc 0008f806  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0006c91b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #02 pc 00079e88  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #03 pc 0009c0d1  /system/lib64/libc++.so (std::__1::condition_variable::wait+17) (BuildId: 2152edc243cb4e44a53f7f9ded6b2814dd5bb8b2)
+  native: #04 pc 00102fef  /system/lib64/libgui.so (android::AsyncWorker::run+143) (BuildId: d041732e11a97a233c984fab20954d74)
+  native: #05 pc 000c78d4  /system/lib64/libgui.so (void* std::__1::__thread_proxy[abi:nn200000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void , android::AsyncWorker*>>+68) (BuildId: d041732e11a97a233c984fab20954d74)
+  native: #06 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #07 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+
+"GrallocUploadTh" prio=5 (not attached)
+  | sysTid=3888 nice=0 cgrp=top-app
+  | state=S schedstat=( 62774817 1559207690 73 ) utm=0 stm=6 core=1 HZ=100
+  native: #00 pc 000ddbea  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #01 pc 0001707d  /system/lib64/libutils.so (android::Looper::pollOnce+413) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #02 pc 002eec9d  /system/lib64/libhwui.so (android::uirenderer::ThreadBase::waitForWork+157) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #03 pc 002ee407  /system/lib64/libhwui.so (android::uirenderer::ThreadBase::threadLoop+71) (BuildId: 59fca66c51f3945e32200c0de4d386c2)
+  native: #04 pc 000196f1  /system/lib64/libutils.so (android::Thread::_threadLoop+161) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #05 pc 0001b9af  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: 5cc628b071d29c54b7d93955e6a5c990)
+  native: #06 pc 0007ac5f  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start+63) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+  native: #07 pc 0006d94d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+
+Zygote loaded classes=33398 post zygote classes=3203
+Dumping registered class loaders
+#0 dalvik.system.PathClassLoader: [], parent #1
+#1 java.lang.BootClassLoader: [], no parent
+#2 dalvik.system.PathClassLoader: [/data/app/~~wmRF-fmcXb4SXDVew6tjDw==/com.gotm.meld-QnV_18QkehbK5tzzMZbiJg==/base.apk!classes3.dex:/data/app/~~wmRF-fmcXb4SXDVew6tjDw==/com.gotm.meld-QnV_18QkehbK5tzzMZbiJg==/base.apk:/data/app/~~wmRF-fmcXb4SXDVew6tjDw==/com.gotm.meld-QnV_18QkehbK5tzzMZbiJg==/base.apk!classes2.dex], parent #1
+#3 dalvik.system.PathClassLoader: [/system_ext/framework/androidx.window.extensions.jar], parent #1
+Done dumping class loaders
+Classes initialized: 0 in 0
+Intern table: 56523 strong; 1023 weak
+JNI: CheckJNI is off; globals=444 (plus 70 weak)
+Libraries: libandroid.so libaudioeffect_jni.so libcompiler_rt.so libframework-connectivity-jni.so libframework-connectivity-tiramisu-jni.so libicu_jni.so libjavacore.so libjavacrypto.so libjnigraphics.so libmainlinecronet.133.0.6876.3.so libmedia_jni.so libopenjdk.so librs_jni.so librtp_jni.so libsoundpool.so libstats_jni.so libvintf_jni.so libwebviewchromium_loader.so (18)
+Heap: 31% free, 38MB/56MB
+Image spaces:
+/data/user/0/com.gotm.meld/cache/oat_primary/x86_64/base.art
+/system/framework/x86_64/boot.art
+/system/framework/x86_64/boot-core-libart.art
+/system/framework/x86_64/boot-okhttp.art
+/system/framework/x86_64/boot-bouncycastle.art
+/system/framework/x86_64/boot-apache-xml.art
+/system/framework/x86_64/boot-framework.art
+/system/framework/x86_64/boot-framework-graphics.art
+/system/framework/x86_64/boot-framework-location.art
+/system/framework/x86_64/boot-ext.art
+/system/framework/x86_64/boot-telephony-common.art
+/system/framework/x86_64/boot-voip-common.art
+/system/framework/x86_64/boot-ims-common.art
+/system/framework/x86_64/boot-framework-ondeviceintelligence-platform.art
+/system/framework/x86_64/boot-core-icu4j.art
+/system/framework/x86_64/boot-framework-adservices.art
+Dumping cumulative Gc timings
+Start Dumping Averages for 2 iterations for concurrent mark compact
+ProcessMarkStack:	Sum: 1.302s Avg: 651.056ms
+CompactMovingSpace:	Sum: 1.030s Avg: 515.183ms
+ScanGrayAllocSpaceObjects:	Sum: 301.691ms Avg: 150.845ms
+FinishPhase:	Sum: 245.246ms Avg: 122.623ms
+UpdateAndMarkImageModUnionTable:	Sum: 71.929ms Avg: 35.964ms
+MarkRootsCheckpoint:	Sum: 68.925ms Avg: 34.462ms
+RunningThreadFlips:	Sum: 33.312ms Avg: 16.656ms
+ForwardSoftReferences:	Sum: 31ms Avg: 15.500ms
+ThreadListFlip:	Sum: 12.973ms Avg: 6.486ms
+MarkConcurrentRoots:	Sum: 11.135ms Avg: 5.567ms
+CompactionPhase:	Sum: 10.805ms Avg: 5.402ms
+(Paused)ScanGrayAllocSpaceObjects:	Sum: 8.100ms Avg: 4.050ms
+ScanGrayImmuneSpaceObjects:	Sum: 3.826ms Avg: 1.913ms
+UpdateAndMarkZygoteModUnionTable:	Sum: 3.784ms Avg: 1.892ms
+(Paused)UpdateImmuneSpaces:	Sum: 3.252ms Avg: 1.626ms
+(Paused)KernelPreparation:	Sum: 2.383ms Avg: 1.191ms
+SweepLargeObjects:	Sum: 1.337ms Avg: 668.500us
+PrepareForCompaction:	Sum: 856us Avg: 428us
+ProcessReferences:	Sum: 583us Avg: 291.500us
+(Paused)MarkingPause:	Sum: 512us Avg: 256us
+SweepSystemWeaks:	Sum: 511us Avg: 255.500us
+(Paused)UpdateRoots:	Sum: 375us Avg: 187.500us
+PrepareForMarking:	Sum: 260us Avg: 130us
+(Paused)SweepSystemWeaks:	Sum: 253us Avg: 126.500us
+(Paused)ScanGrayImmuneSpaceObjects:	Sum: 238us Avg: 119us
+EnqueueFinalizerReferences:	Sum: 144us Avg: 72us
+MarkingPhase:	Sum: 95us Avg: 47.500us
+MarkAllocStackAsLive:	Sum: 57us Avg: 28.500us
+ScanGrayZygoteSpaceObjects:	Sum: 56us Avg: 28us
+MarkNonThreadRoots:	Sum: 54us Avg: 27us
+(Paused)UpdateCompactionDataStructures:	Sum: 21us Avg: 10.500us
+(Paused)UpdateNonMovingSpace:	Sum: 17us Avg: 8.500us
+FlipThreadSuspension:	Sum: 15us Avg: 7.500us
+SweepMallocSpace:	Sum: 15us Avg: 7.500us
+SwapBitmaps:	Sum: 13us Avg: 6.500us
+InitializePhase:	Sum: 12us Avg: 6us
+(Paused)ScanGrayZygoteSpaceObjects:	Sum: 11us Avg: 5.500us
+ReclaimPhase:	Sum: 7us Avg: 3.500us
+PreCleanCards:	Sum: 5us Avg: 2.500us
+Sweep:	Sum: 3us Avg: 1.500us
+MarkRoots:	Sum: 2us Avg: 1us
+UnBindBitmaps:	Sum: 1us Avg: 500ns
+CompactionPause:	Sum: 1us Avg: 500ns
+ReMarkRoots:	Sum: 0 Avg: 0
+SwapStacks:	Sum: 0 Avg: 0
+Done Dumping Averages
+concurrent mark compact paused:	Sum: 31.841ms 99% C.I. 0.893ms-18.400ms Avg: 7.960ms Max: 18.400ms
+concurrent mark compact freed-bytes: Avg: 33MB Max: 35MB Min: 31MB
+Freed-bytes histogram: 30720:1,35840:1
+concurrent mark compact total time: 3.146s mean time: 1.573s
+concurrent mark compact freed: 66MB
+concurrent mark compact throughput: 21MB/s  per cpu-time: 439408704/s / 419MB/s
+concurrent mark compact tracing throughput: 15MB/s  per cpu-time: 303MB/s
+Total time spent in GC: 3.146s
+Mean GC size throughput: 21MB/s per cpu-time: 418MB/s
+Total bytes allocated 105MB
+Total bytes freed 66MB
+Free memory 18MB
+Free memory until GC 18MB
+Free memory until OOME 153MB
+Total memory 56MB
+Max memory 192MB
+Zygote space size 6476KB
+Total mutator paused time: 31.841ms
+Total time waiting for GC to complete: 0
+Total GC count: 2
+Total GC time: 3.146s
+Total blocking GC count: 0
+Total blocking GC time: 0
+Total pre-OOME GC count: 0
+Histogram of GC count per 10000 ms: 0:1
+Histogram of blocking GC count per 10000 ms: 0:1
+Native bytes total: 46604148 registered: 10879556
+Total native bytes at last GC: 51265956
+/system/framework/oat/x86_64/android.test.base.odex: verify
+/system/framework/oat/x86_64/android.hidl.manager-V1.0-java.odex: verify
+/system/framework/oat/x86_64/com.android.media.remotedisplay.odex: verify
+/system/framework/oat/x86_64/com.android.location.provider.odex: speed
+/system/framework/oat/x86_64/android.hidl.base-V1.0-java.odex: verify
+/system_ext/framework/oat/x86_64/androidx.window.sidecar.odex: verify
+/system/framework/oat/x86_64/org.apache.http.legacy.odex: speed-profile
+/system_ext/framework/oat/x86_64/androidx.window.extensions.odex: verify
+/data/app/~~wmRF-fmcXb4SXDVew6tjDw==/com.gotm.meld-QnV_18QkehbK5tzzMZbiJg==/oat/x86_64/base.odex: verify
+Current JIT code cache size (used / resident): 755KB / 764KB
+Current JIT data cache size (used / resident): 403KB / 416KB
+Zygote JIT code cache size (at point of fork): 0KB / 32KB
+Zygote JIT data cache size (at point of fork): 0KB / 32KB
+Current JIT mini-debug-info size: 113KB
+Current JIT capacity: 2048KB
+Current number of JIT JNI stub entries: 0
+Current number of JIT code cache entries: 437
+Total number of JIT baseline compilations: 341
+Total number of JIT optimized compilations: 95
+Total number of JIT compilations for on stack replacement: 1
+Total number of JIT code cache collections: 0
+Memory used for stack maps: Avg: 441B Max: 8584B Min: 16B
+Memory used for compiled code: Avg: 1763B Max: 20KB Min: 34B
+Memory used for profiling info: Avg: 290B Max: 3408B Min: 32B
+Start Dumping Averages for 437 iterations for JIT timings
+Compiling baseline:	Sum: 444.876ms Avg: 1.018ms
+Compiling optimized:	Sum: 30.730ms Avg: 70.320us
+TrimMaps:	Sum: 15.459ms Avg: 35.375us
+Compiling OSR:	Sum: 2.929ms Avg: 6.702us
+Done Dumping Averages
+Memory used for compilation: Avg: 214KB Max: 3120KB Min: 11KB
+ProfileSaver total_bytes_written=22391
+ProfileSaver total_number_of_writes=1
+ProfileSaver total_number_of_code_cache_queries=4
+ProfileSaver total_number_of_skipped_writes=3
+ProfileSaver total_number_of_failed_writes=0
+ProfileSaver total_ms_of_sleep=163149
+ProfileSaver total_ms_of_work=582
+ProfileSaver total_number_of_hot_spikes=7
+ProfileSaver total_number_of_wake_ups=10
+
+*** ART internal metrics ***
+  Metadata:
+    timestamp_since_start_ms: 207449
+  Metrics:
+    ClassLoadingTotalTime: count = 766308
+    ClassVerificationTotalTime: count = 0
+    ClassVerificationCount: count = 0
+    WorldStopTimeDuringGCAvg: count = 15921
+    YoungGcCount: count = 0
+    FullGcCount: count = 2
+    TotalBytesAllocated: count = 108424288
+    TotalGcCollectionTime: count = 3161
+    YoungGcThroughputAvg: count = 0
+    FullGcThroughputAvg: count = 20
+    YoungGcTracingThroughputAvg: count = 0
+    FullGcTracingThroughputAvg: count = 24
+    JitMethodCompileTotalTime: count = 13835566
+    JitMethodCompileCount: count = 437
+    YoungGcCollectionTime: range = 0...60000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    FullGcCollectionTime: range = 0...60000, buckets: 2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    YoungGcThroughput: range = 0...10000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    FullGcThroughput: range = 0...10000, buckets: 2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    YoungGcTracingThroughput: range = 0...10000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    FullGcTracingThroughput: range = 0...10000, buckets: 2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    GcWorldStopTime: count = 31842
+    GcWorldStopCount: count = 2
+    YoungGcScannedBytes: count = 0
+    YoungGcFreedBytes: count = 0
+    YoungGcDuration: count = 0
+    FullGcScannedBytes: count = 50675366
+    FullGcFreedBytes: count = 37184000
+    FullGcDuration: count = 3161
+    GcWorldStopTimeDelta: count = 0
+    GcWorldStopCountDelta: count = 0
+    YoungGcScannedBytesDelta: count = 0
+    YoungGcFreedBytesDelta: count = 0
+    YoungGcDurationDelta: count = 0
+    FullGcScannedBytesDelta: count = 0
+    FullGcFreedBytesDelta: count = 0
+    FullGcDurationDelta: count = 0
+    JitMethodCompileTotalTimeDelta: count = 222563
+    JitMethodCompileCountDelta: count = 5
+    ClassVerificationTotalTimeDelta: count = 0
+    ClassVerificationCountDelta: count = 0
+    ClassLoadingTotalTimeDelta: count = 0
+    TotalBytesAllocatedDelta: count = 258096
+    TotalGcCollectionTimeDelta: count = 0
+    YoungGcCountDelta: count = 0
+    FullGcCountDelta: count = 0
+    TimeElapsedDelta: count = 20943
+    AppSlowPathDuringYoungGcDurationDelta: count = 0
+    AppSlowPathDuringFullGcDurationDelta: count = 0
+*** Done dumping ART internal metrics ***
+
+----- end 3375 -----
