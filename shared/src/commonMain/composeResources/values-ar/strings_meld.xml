@@ -221,4 +221,6 @@
     <string name="meld_duplicates_summary">لدى %1$d أغنية أكثر من نسخة. ستُحذف النسخ المحددة، وتبقى النسخة الأجدر بالاحتفاظ غير محددة.</string>
     <string name="meld_duplicates_delete">حذف %1$d</string>
     <string name="meld_duplicates_deleted">حُذفت %1$d نسخة.</string>
+    <string name="meld_deep_dark">السمة الداكنة العميقة</string>
+    <string name="meld_deep_dark_description">في الوضع الداكن تبقى الصفحة قريبة من الأسود فتبرز صور الأغلفة، مع بقاء البطاقات والقوائم بارزة فوقها.</string>
 </resources>

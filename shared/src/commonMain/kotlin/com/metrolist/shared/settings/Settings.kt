@@ -175,6 +175,7 @@ import com.metrolist.shared.constants.MeldBalanceKey
 import com.metrolist.shared.constants.MeldMonoKey
 import com.metrolist.shared.constants.MeldHighRefreshRateKey
 import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
+import com.metrolist.shared.constants.MeldDeepDarkKey
 import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
@@ -445,6 +446,9 @@ class Settings(
 
     // Omar Music: resume once another app that took the sound is done with it (Android).
     var meldResumeAfterOtherApps by preference(MeldResumeAfterOtherAppsKey, true)
+
+    // Omar Music: a deeper, near-black dark theme (Android).
+    var meldDeepDark by preference(MeldDeepDarkKey, true)
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)

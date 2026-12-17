@@ -206,4 +206,6 @@
     <string name="meld_duplicates_summary">%1$d brani hanno più di una copia. Le copie selezionate verranno eliminate; quella da tenere resta deselezionata.</string>
     <string name="meld_duplicates_delete">Elimina %1$d</string>
     <string name="meld_duplicates_deleted">%1$d copie eliminate.</string>
+    <string name="meld_deep_dark">Tema scuro profondo</string>
+    <string name="meld_deep_dark_description">In modalità scura mantiene la pagina quasi nera, così le copertine risaltano, con schede e menu ancora in rilievo.</string>
 </resources>

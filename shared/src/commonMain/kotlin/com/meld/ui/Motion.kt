@@ -1,10 +1,12 @@
 package com.meld.ui
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,7 +68,30 @@ fun Modifier.playingArtworkScale(
         }
     }
 
+/**
+ * Omar Music: a bouncy pop when [active] turns on, as a heart does when a song is liked. Nothing moves on the first
+ * showing or when it turns off.
+ */
+fun Modifier.popWhenActivated(active: Boolean): Modifier =
+    composed {
+        val scale = remember { Animatable(1f) }
+        var previous by remember { mutableStateOf(active) }
+        LaunchedEffect(active) {
+            if (active && !previous) {
+                scale.snapTo(POP_START_SCALE)
+                scale.animateTo(1f, spring(dampingRatio = POP_DAMPING, stiffness = Spring.StiffnessMedium))
+            }
+            previous = active
+        }
+        graphicsLayer {
+            scaleX = scale.value
+            scaleY = scale.value
+        }
+    }
+
 private const val PRESSED_SCALE = 0.94f
+private const val POP_START_SCALE = 0.55f
+private const val POP_DAMPING = 0.3f
 private const val BOUNCE_DAMPING = 0.45f
 private const val PAUSED_ARTWORK_SCALE = 0.88f
 private const val ARTWORK_DAMPING = 0.7f

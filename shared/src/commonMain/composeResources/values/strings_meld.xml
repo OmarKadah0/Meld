@@ -225,4 +225,6 @@
     <string name="meld_duplicates_summary">%1$d songs have more than one copy. Checked copies will be deleted; the copy worth keeping is left unchecked.</string>
     <string name="meld_duplicates_delete">Delete %1$d</string>
     <string name="meld_duplicates_deleted">Deleted %1$d copies.</string>
+    <string name="meld_deep_dark">Deep dark theme</string>
+    <string name="meld_deep_dark_description">In dark mode, keeps the page close to black so artwork stands out, with cards and menus still lifted above it.</string>
 </resources>

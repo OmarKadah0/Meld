@@ -5,6 +5,7 @@
 
 package com.metrolist.android.ui.theme
 
+import com.meld.ui.deepDark
 import android.app.UiModeManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -150,10 +151,13 @@ fun MetrolistTheme(
             }
         }
 
+    val deepDark = Settings.shared.meldDeepDark
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
+        remember(baseColorScheme, pureBlack, darkTheme, deepDark) {
             if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
+            } else if (darkTheme && deepDark) {
+                baseColorScheme.deepDark()
             } else {
                 baseColorScheme
             }

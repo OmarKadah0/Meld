@@ -2,6 +2,7 @@
 
 package com.metrolist.shared.ui.components
 
+import com.meld.ui.popWhenActivated
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloatAsState
@@ -643,7 +644,7 @@ fun PlayerLikeShareButtons(
                         Icon(
                             if (isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                             contentDescription = null,
-                            modifier = Modifier.size(iconSize),
+                            modifier = Modifier.size(iconSize).popWhenActivated(isLiked),
                         )
                     }
                 },

@@ -206,4 +206,6 @@
     <string name="meld_duplicates_summary">%1$d canciones tienen más de una copia. Las copias marcadas se eliminarán; la que conviene conservar queda sin marcar.</string>
     <string name="meld_duplicates_delete">Eliminar %1$d</string>
     <string name="meld_duplicates_deleted">Se eliminaron %1$d copias.</string>
+    <string name="meld_deep_dark">Tema oscuro profundo</string>
+    <string name="meld_deep_dark_description">En modo oscuro deja la página casi negra para que las portadas resalten, con tarjetas y menús aún elevados.</string>
 </resources>

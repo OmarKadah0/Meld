@@ -201,4 +201,6 @@
     <string name="meld_duplicates_summary">%1$d गानों की एक से ज़्यादा कॉपी है। चुनी गई कॉपी हटा दी जाएँगी; रखने लायक कॉपी बिना चुनी रहती है।</string>
     <string name="meld_duplicates_delete">%1$d हटाएँ</string>
     <string name="meld_duplicates_deleted">%1$d कॉपी हटाई गईं।</string>
+    <string name="meld_deep_dark">गहरी डार्क थीम</string>
+    <string name="meld_deep_dark_description">डार्क मोड में पेज को लगभग काला रखता है ताकि आर्टवर्क उभरे, और कार्ड व मेन्यू फिर भी ऊपर दिखें।</string>
 </resources>

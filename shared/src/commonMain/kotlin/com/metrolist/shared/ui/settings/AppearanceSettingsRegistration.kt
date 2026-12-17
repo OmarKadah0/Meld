@@ -523,6 +523,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.meld_high_refresh_rate_description),
                     checked = settings.meldHighRefreshRate,
                 ) { settings.meldHighRefreshRate = it }
+                switch(
+                    id = "meldDeepDark",
+                    title = stringResource(Res.string.meld_deep_dark),
+                    description = stringResource(Res.string.meld_deep_dark_description),
+                    checked = settings.meldDeepDark,
+                ) { settings.meldDeepDark = it }
             }
             group("glass", stringResource(Res.string.meld_glass)) {
                 val percent = stringResource(Res.string.percent_symbol)

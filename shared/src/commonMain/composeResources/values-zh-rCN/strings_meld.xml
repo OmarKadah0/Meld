@@ -196,4 +196,6 @@
     <string name="meld_duplicates_summary">%1$d 首歌曲有多个副本。勾选的副本将被删除；值得保留的副本未勾选。</string>
     <string name="meld_duplicates_delete">删除 %1$d 个</string>
     <string name="meld_duplicates_deleted">已删除 %1$d 个副本。</string>
+    <string name="meld_deep_dark">深邃深色主题</string>
+    <string name="meld_deep_dark_description">在深色模式下让页面接近黑色，使封面更突出，卡片和菜单仍保持层次。</string>
 </resources>

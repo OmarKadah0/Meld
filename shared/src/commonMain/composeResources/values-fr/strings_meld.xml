@@ -206,4 +206,6 @@
     <string name="meld_duplicates_summary">%1$d morceaux ont plusieurs copies. Les copies cochées seront supprimées ; celle à garder reste décochée.</string>
     <string name="meld_duplicates_delete">Supprimer %1$d</string>
     <string name="meld_duplicates_deleted">%1$d copies supprimées.</string>
+    <string name="meld_deep_dark">Thème sombre profond</string>
+    <string name="meld_deep_dark_description">En mode sombre, garde la page presque noire pour faire ressortir les pochettes, avec cartes et menus toujours en relief.</string>
 </resources>
