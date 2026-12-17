@@ -1,5 +1,6 @@
 package com.meld.android.download
 
+import com.meld.network.DataSaver
 import com.metrolist.android.playback.AndroidPlaybackPlayer
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.playback.observeAndroidScrobbles
@@ -38,7 +39,7 @@ internal fun startAutoDownloadOnPlay(
             timedSongId = null
         }
         if (!playing || song == null || song.isLocal || song.id == queuedSongId || timer != null) return
-        if (!Settings.shared.meldAutoDownloadOnPlay) return
+        if (!Settings.shared.meldAutoDownloadOnPlay || !DataSaver.autoDownloadAllowed()) return
         timedSongId = song.id
         timer =
             scope.launch {

@@ -17,6 +17,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
 import coil3.request.ImageResult
 import coil3.request.SuccessResult
+import com.meld.android.network.DataSaverArtwork
 import com.metrolist.android.playback.DownloadedArtwork
 import com.metrolist.shared.network.ArtworkResponseSizeLimitInterceptor
 import com.metrolist.shared.network.PublicArtworkDns
@@ -49,6 +50,7 @@ fun createAppImageLoader(context: Context): ImageLoader {
             .Builder(appContext)
             .components {
                 add(DownloadedArtworkFallbackInterceptor(appContext))
+                add(DataSaverArtwork)
                 add(ArtworkSizingInterceptor { imageLoader })
                 add(
                     OkHttpNetworkFetcherFactory(

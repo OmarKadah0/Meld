@@ -240,4 +240,26 @@
     <string name="meld_shake_to_skip_description">Shake the phone firmly to skip to the next song</string>
     <string name="meld_boost_per_output">Boost for each output</string>
     <string name="meld_boost_per_output_description">Keep a separate volume boost for the speaker and for each pair of headphones. New headphones start without a boost</string>
+    <string name="meld_data_saving">Data saving</string>
+    <string name="meld_data_saving_description">Data used, quality on mobile data and Wi-Fi only downloads</string>
+    <string name="meld_data_usage_this_month">This month</string>
+    <string name="meld_data_usage_mobile">Mobile data</string>
+    <string name="meld_data_usage_wifi">Wi-Fi</string>
+    <string name="meld_data_usage_reset">Reset counter</string>
+    <string name="meld_data_usage_reset_description">Counts the data this app uses and starts again every month</string>
+    <string name="meld_data_usage_reset_confirm">Start counting from zero?</string>
+    <string name="meld_on_mobile_data">On mobile data</string>
+    <string name="meld_mobile_audio_quality">Audio quality on mobile data</string>
+    <string name="meld_mobile_audio_quality_description">Also used on Wi-Fi hotspots that are paid for by use. Downloads keep the normal quality, and songs heard at this quality are not kept automatically</string>
+    <string name="meld_same_as_wifi">Same as on Wi-Fi</string>
+    <string name="meld_mobile_video">Videos on mobile data</string>
+    <string name="meld_video_audio_only">Audio only</string>
+    <string name="meld_downloads_wifi_only">Download on Wi-Fi only</string>
+    <string name="meld_downloads_wifi_only_description">Downloads wait for Wi-Fi. Songs played on mobile data are not kept automatically</string>
+    <string name="meld_mobile_small_artwork">Smaller artwork on mobile data</string>
+    <string name="meld_mobile_small_artwork_description">Covers load at a lower size</string>
+    <string name="meld_sound_effects_page">Sound and effects</string>
+    <string name="meld_sound_effects_page_description">Normalization, volume booster, karaoke and reverb</string>
+    <string name="meld_glass_display_page">Glass and display</string>
+    <string name="meld_glass_display_page_description">Glass material, refresh rate and deep dark</string>
 </resources>

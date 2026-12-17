@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.meld.network.DataSaver
 import com.metrolist.android.App
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -93,7 +94,7 @@ class DownloadService : Service() {
                     manager.resetInterruptedDownloads()
                     var completedStartId = 0
                     do {
-                        while (isActive && manager.processNext()) {
+                        while (isActive && DataSaver.downloadsAllowed() && manager.processNext()) {
                         }
                     } while (
                         synchronized(drainLock) {
@@ -108,7 +109,8 @@ class DownloadService : Service() {
                         }
                     )
                     manager.flushQueue()
-                    if (!manager.hasRunnableDownloads()) {
+                    // Downloads waiting for Wi-Fi are picked up again when an unmetered network comes.
+                    if (!manager.hasRunnableDownloads() || !DataSaver.downloadsAllowed()) {
                         if (stopSelfResult(completedStartId)) {
                             ServiceCompat.stopForeground(this@DownloadService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                         }

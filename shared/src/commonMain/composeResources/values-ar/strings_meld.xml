@@ -236,4 +236,26 @@
     <string name="meld_shake_to_skip_description">هزّ الهاتف بقوة للانتقال إلى الأغنية التالية</string>
     <string name="meld_boost_per_output">تعزيز لكل مخرج صوت</string>
     <string name="meld_boost_per_output_description">يحتفظ بتعزيز صوت مستقل للسماعة الخارجية ولكل سماعة رأس. تبدأ سماعات الرأس الجديدة بدون تعزيز</string>
+    <string name="meld_data_saving">توفير البيانات</string>
+    <string name="meld_data_saving_description">البيانات المستخدمة وجودة الصوت على بيانات الجوال والتنزيل عبر Wi-Fi فقط</string>
+    <string name="meld_data_usage_this_month">هذا الشهر</string>
+    <string name="meld_data_usage_mobile">بيانات الجوال</string>
+    <string name="meld_data_usage_wifi">Wi-Fi</string>
+    <string name="meld_data_usage_reset">إعادة ضبط العدّاد</string>
+    <string name="meld_data_usage_reset_description">يحسب البيانات التي يستخدمها هذا التطبيق ويبدأ من جديد كل شهر</string>
+    <string name="meld_data_usage_reset_confirm">هل تريد بدء العدّ من الصفر؟</string>
+    <string name="meld_on_mobile_data">على بيانات الجوال</string>
+    <string name="meld_mobile_audio_quality">جودة الصوت على بيانات الجوال</string>
+    <string name="meld_mobile_audio_quality_description">تُستخدم أيضًا على نقاط اتصال Wi-Fi المدفوعة حسب الاستخدام. تبقى التنزيلات بالجودة العادية، ولا تُحفظ تلقائيًا الأغاني المسموعة بهذه الجودة</string>
+    <string name="meld_same_as_wifi">مثل Wi-Fi</string>
+    <string name="meld_mobile_video">الفيديوهات على بيانات الجوال</string>
+    <string name="meld_video_audio_only">صوت فقط</string>
+    <string name="meld_downloads_wifi_only">التنزيل عبر Wi-Fi فقط</string>
+    <string name="meld_downloads_wifi_only_description">تنتظر التنزيلات اتصال Wi-Fi. لا تُحفظ تلقائيًا الأغاني المشغّلة على بيانات الجوال</string>
+    <string name="meld_mobile_small_artwork">أغلفة أصغر على بيانات الجوال</string>
+    <string name="meld_mobile_small_artwork_description">تُحمَّل الأغلفة بحجم أصغر</string>
+    <string name="meld_sound_effects_page">الصوت والمؤثرات</string>
+    <string name="meld_sound_effects_page_description">توحيد مستوى الصوت ومعزّز الصوت والكاريوكي والصدى</string>
+    <string name="meld_glass_display_page">الزجاج والعرض</string>
+    <string name="meld_glass_display_page_description">مادة الزجاج ومعدل التحديث والداكن العميق</string>
 </resources>

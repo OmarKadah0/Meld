@@ -1,5 +1,6 @@
 package com.metrolist.shared.youtube.playback
 
+import com.meld.network.DataSaver
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.extraction.AudioQuality
 import com.metrolist.innertubex.extraction.ContentHints
@@ -1155,7 +1156,7 @@ class DefaultStreamResolver(
                                     compareByDescending<HlsStreamVariant> { it.height }
                                         .thenByDescending { it.bandwidth },
                                 )
-                            val targetHeight = Settings.shared.musicVideoQuality.targetHeight ?: maxVideoHeight
+                            val targetHeight = DataSaver.videoQuality(Settings.shared.musicVideoQuality).targetHeight ?: maxVideoHeight
                             val chosenVideo =
                                 if (targetHeight != null) {
                                     sorted.firstOrNull { it.height <= targetHeight } ?: sorted.last()

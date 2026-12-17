@@ -164,7 +164,13 @@ import com.metrolist.shared.constants.MeldAutoDownloadOnPlayKey
 import com.metrolist.shared.constants.MeldBalanceKey
 import com.metrolist.shared.constants.MeldBoostPerOutputKey
 import com.metrolist.shared.constants.MeldBoostPerOutputLevelsKey
+import com.metrolist.shared.constants.MeldDataUsageBootKey
+import com.metrolist.shared.constants.MeldDataUsageLastTotalKey
+import com.metrolist.shared.constants.MeldDataUsageMobileKey
+import com.metrolist.shared.constants.MeldDataUsageMonthKey
+import com.metrolist.shared.constants.MeldDataUsageWifiKey
 import com.metrolist.shared.constants.MeldDeepDarkKey
+import com.metrolist.shared.constants.MeldDownloadsWifiOnlyKey
 import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldGlassBlurKey
 import com.metrolist.shared.constants.MeldGlassEnabledKey
@@ -174,6 +180,9 @@ import com.metrolist.shared.constants.MeldGlassTintKey
 import com.metrolist.shared.constants.MeldHighRefreshRateKey
 import com.metrolist.shared.constants.MeldKaraokeEnabledKey
 import com.metrolist.shared.constants.MeldKaraokeStrengthKey
+import com.metrolist.shared.constants.MeldMobileAudioQualityKey
+import com.metrolist.shared.constants.MeldMobileSmallArtworkKey
+import com.metrolist.shared.constants.MeldMobileVideoKey
 import com.metrolist.shared.constants.MeldMonoKey
 import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
 import com.metrolist.shared.constants.MeldReverbAmountKey
@@ -467,6 +476,20 @@ class Settings(
     // Omar Music: a volume boost of its own for each output, such as the speaker or a pair of headphones (Android).
     var meldBoostPerOutput by preference(MeldBoostPerOutputKey, true)
     var meldBoostPerOutputLevels by preference(MeldBoostPerOutputLevelsKey, "")
+
+    // Omar Music: data saving on a metered network, mobile data or a metered hotspot (Android). SAME keeps the choice
+    // made for every network.
+    var meldMobileAudioQuality by preference(MeldMobileAudioQualityKey, "SAME")
+    var meldMobileVideo by preference(MeldMobileVideoKey, "SAME")
+    var meldDownloadsWifiOnly by preference(MeldDownloadsWifiOnlyKey, false)
+    var meldMobileSmallArtwork by preference(MeldMobileSmallArtworkKey, false)
+
+    // Omar Music: the app's own count of the data it used this month, by kind of network (Android).
+    var meldDataUsageMonth by preference(MeldDataUsageMonthKey, "")
+    var meldDataUsageMobile by preference(MeldDataUsageMobileKey, 0L)
+    var meldDataUsageWifi by preference(MeldDataUsageWifiKey, 0L)
+    var meldDataUsageLastTotal by preference(MeldDataUsageLastTotalKey, -1L)
+    var meldDataUsageBoot by preference(MeldDataUsageBootKey, 0L)
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)

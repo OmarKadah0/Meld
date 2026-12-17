@@ -30,6 +30,7 @@ import androidx.media3.session.SessionResult
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.meld.network.DataSaver
 import com.metrolist.android.MainActivity
 import com.metrolist.android.R
 import com.metrolist.android.cast.AndroidMdnsCastDiscovery
@@ -481,8 +482,8 @@ private const val SABR_UPSWITCH_HEADROOM = 1.5
 internal fun SongItem.toAndroidContentHints(wantVideo: Boolean) =
     toContentHints().let { hints ->
         hints.copy(
-            wantVideo = wantVideo && Settings.shared.musicVideoPlaybackEnabled,
-            maxVideoHeight = androidVideoMaxHeight(Settings.shared.musicVideoQuality, hints.maxVideoHeight),
+            wantVideo = wantVideo && Settings.shared.musicVideoPlaybackEnabled && DataSaver.videoAllowed(),
+            maxVideoHeight = androidVideoMaxHeight(DataSaver.videoQuality(Settings.shared.musicVideoQuality), hints.maxVideoHeight),
         )
     }
 

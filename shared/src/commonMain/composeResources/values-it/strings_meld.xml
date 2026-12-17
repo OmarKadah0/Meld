@@ -221,4 +221,26 @@
     <string name="meld_shake_to_skip_description">Scuoti con decisione il telefono per passare al brano successivo</string>
     <string name="meld_boost_per_output">Amplificazione per ogni uscita</string>
     <string name="meld_boost_per_output_description">Mantiene un'amplificazione separata per l'altoparlante e per ogni paio di cuffie. Le nuove cuffie partono senza amplificazione</string>
+    <string name="meld_data_saving">Risparmio dati</string>
+    <string name="meld_data_saving_description">Dati usati, qualità con i dati mobili e download solo in Wi-Fi</string>
+    <string name="meld_data_usage_this_month">Questo mese</string>
+    <string name="meld_data_usage_mobile">Dati mobili</string>
+    <string name="meld_data_usage_wifi">Wi-Fi</string>
+    <string name="meld_data_usage_reset">Azzera contatore</string>
+    <string name="meld_data_usage_reset_description">Conta i dati usati da questa app e riparte ogni mese</string>
+    <string name="meld_data_usage_reset_confirm">Ricominciare a contare da zero?</string>
+    <string name="meld_on_mobile_data">Con i dati mobili</string>
+    <string name="meld_mobile_audio_quality">Qualità audio con i dati mobili</string>
+    <string name="meld_mobile_audio_quality_description">Usata anche sugli hotspot Wi-Fi a consumo. I download mantengono la qualità normale e i brani ascoltati a questa qualità non vengono salvati automaticamente</string>
+    <string name="meld_same_as_wifi">Come in Wi-Fi</string>
+    <string name="meld_mobile_video">Video con i dati mobili</string>
+    <string name="meld_video_audio_only">Solo audio</string>
+    <string name="meld_downloads_wifi_only">Scarica solo in Wi-Fi</string>
+    <string name="meld_downloads_wifi_only_description">I download attendono il Wi-Fi. I brani riprodotti con i dati mobili non vengono salvati automaticamente</string>
+    <string name="meld_mobile_small_artwork">Copertine più piccole con i dati mobili</string>
+    <string name="meld_mobile_small_artwork_description">Le copertine vengono caricate a una dimensione ridotta</string>
+    <string name="meld_sound_effects_page">Suono ed effetti</string>
+    <string name="meld_sound_effects_page_description">Normalizzazione, amplificazione del volume, karaoke e riverbero</string>
+    <string name="meld_glass_display_page">Vetro e display</string>
+    <string name="meld_glass_display_page_description">Materiale vetro, frequenza di aggiornamento e scuro profondo</string>
 </resources>

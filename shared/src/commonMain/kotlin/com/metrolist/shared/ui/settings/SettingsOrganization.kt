@@ -1,6 +1,7 @@
 package com.metrolist.shared.ui.settings
 
 import androidx.compose.runtime.Composable
+import com.meld.settings.organizeMeldSettings
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.queue
 import com.metrolist.shared.generated.resources.settings_home_library
@@ -36,7 +37,7 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
             stringResource(Res.string.settings_home_library_description),
             moreSettings,
             groupIds = setOf("homeSections", "autoPlaylists"),
-        )
+        ).organizeMeldSettings()
 }
 
 internal fun SettingsUiRegistry.withSubpage(

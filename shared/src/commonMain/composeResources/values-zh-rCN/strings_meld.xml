@@ -211,4 +211,26 @@
     <string name="meld_shake_to_skip_description">用力摇动手机切换到下一首歌曲</string>
     <string name="meld_boost_per_output">按输出设备增强</string>
     <string name="meld_boost_per_output_description">为扬声器和每副耳机分别保存音量增强。新耳机初始不增强</string>
+    <string name="meld_data_saving">节省流量</string>
+    <string name="meld_data_saving_description">已用流量、移动数据下的音质和仅限 Wi-Fi 下载</string>
+    <string name="meld_data_usage_this_month">本月</string>
+    <string name="meld_data_usage_mobile">移动数据</string>
+    <string name="meld_data_usage_wifi">Wi-Fi</string>
+    <string name="meld_data_usage_reset">重置计数</string>
+    <string name="meld_data_usage_reset_description">统计此应用使用的流量，每月重新开始</string>
+    <string name="meld_data_usage_reset_confirm">要从零开始重新计数吗？</string>
+    <string name="meld_on_mobile_data">使用移动数据时</string>
+    <string name="meld_mobile_audio_quality">移动数据音质</string>
+    <string name="meld_mobile_audio_quality_description">按流量计费的 Wi-Fi 热点也会使用。下载保持正常音质，以此音质收听的歌曲不会自动保存</string>
+    <string name="meld_same_as_wifi">与 Wi-Fi 相同</string>
+    <string name="meld_mobile_video">移动数据下的视频</string>
+    <string name="meld_video_audio_only">仅音频</string>
+    <string name="meld_downloads_wifi_only">仅在 Wi-Fi 下下载</string>
+    <string name="meld_downloads_wifi_only_description">下载会等待 Wi-Fi。使用移动数据播放的歌曲不会自动保存</string>
+    <string name="meld_mobile_small_artwork">移动数据下使用较小封面</string>
+    <string name="meld_mobile_small_artwork_description">封面以较小尺寸加载</string>
+    <string name="meld_sound_effects_page">声音与效果</string>
+    <string name="meld_sound_effects_page_description">音量标准化、音量增强、卡拉 OK 和混响</string>
+    <string name="meld_glass_display_page">玻璃与显示</string>
+    <string name="meld_glass_display_page_description">玻璃材质、刷新率和深邃暗色</string>
 </resources>

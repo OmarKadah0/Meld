@@ -15,6 +15,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.meld.settings.registerMeldDataSaving
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -31,6 +32,7 @@ fun rememberMetrolistSettingsRegistry(
     builder.registerContentSettings(host)
     builder.registerLyricsSettings(host)
     builder.registerPrivacySettings(host)
+    val dataSaving = builder.registerMeldDataSaving(host)
 
     @Composable
     fun customPage(
@@ -263,10 +265,12 @@ fun rememberMetrolistSettingsRegistry(
     builder.rootGroup(stringResource(Res.string.settings_privacy_security), SettingsPageId.PRIVACY)
     builder.rootGroup(
         stringResource(Res.string.settings_storage_data),
-        *listOf(SettingsPageId.STORAGE, SettingsPageId.BACKUP_RESTORE)
-            .filter {
-                it in host.availablePages
-            }.toTypedArray(),
+        *(
+            listOf(SettingsPageId.STORAGE, SettingsPageId.BACKUP_RESTORE)
+                .filter {
+                    it in host.availablePages
+                } + listOfNotNull(dataSaving)
+        ).toTypedArray(),
     )
     builder.rootGroup(
         stringResource(Res.string.settings_application_about),

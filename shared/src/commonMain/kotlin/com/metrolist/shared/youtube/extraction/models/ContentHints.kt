@@ -1,5 +1,6 @@
 package com.metrolist.shared.youtube.extraction.models
 
+import com.meld.network.DataSaver
 import com.metrolist.innertubex.extraction.ContentHints
 import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.metrolist.shared.model.SongItem
@@ -28,7 +29,7 @@ fun SongItem.toContentHints(wantVideo: Boolean? = null): ContentHints {
 
     val liveHint = true.takeIf { isLive }
 
-    val quality = Settings.shared.musicVideoQuality
+    val quality = DataSaver.videoQuality(Settings.shared.musicVideoQuality)
     return ContentHints(
         isExplicit = isExplicit,
         isKidsContent = kidsHint,

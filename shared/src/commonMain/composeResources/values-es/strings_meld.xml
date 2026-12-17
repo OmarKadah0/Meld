@@ -221,4 +221,26 @@
     <string name="meld_shake_to_skip_description">Agita el teléfono con fuerza para pasar a la siguiente canción</string>
     <string name="meld_boost_per_output">Amplificación por salida</string>
     <string name="meld_boost_per_output_description">Guarda una amplificación de volumen distinta para el altavoz y para cada par de auriculares. Los auriculares nuevos empiezan sin amplificación</string>
+    <string name="meld_data_saving">Ahorro de datos</string>
+    <string name="meld_data_saving_description">Datos usados, calidad con datos móviles y descargas solo con Wi-Fi</string>
+    <string name="meld_data_usage_this_month">Este mes</string>
+    <string name="meld_data_usage_mobile">Datos móviles</string>
+    <string name="meld_data_usage_wifi">Wi-Fi</string>
+    <string name="meld_data_usage_reset">Reiniciar contador</string>
+    <string name="meld_data_usage_reset_description">Cuenta los datos que usa esta app y vuelve a empezar cada mes</string>
+    <string name="meld_data_usage_reset_confirm">¿Empezar a contar desde cero?</string>
+    <string name="meld_on_mobile_data">Con datos móviles</string>
+    <string name="meld_mobile_audio_quality">Calidad de audio con datos móviles</string>
+    <string name="meld_mobile_audio_quality_description">También se usa en puntos de acceso Wi-Fi de pago por uso. Las descargas mantienen la calidad normal y las canciones escuchadas con esta calidad no se guardan automáticamente</string>
+    <string name="meld_same_as_wifi">Igual que con Wi-Fi</string>
+    <string name="meld_mobile_video">Vídeos con datos móviles</string>
+    <string name="meld_video_audio_only">Solo audio</string>
+    <string name="meld_downloads_wifi_only">Descargar solo con Wi-Fi</string>
+    <string name="meld_downloads_wifi_only_description">Las descargas esperan al Wi-Fi. Las canciones reproducidas con datos móviles no se guardan automáticamente</string>
+    <string name="meld_mobile_small_artwork">Portadas más pequeñas con datos móviles</string>
+    <string name="meld_mobile_small_artwork_description">Las portadas se cargan a menor tamaño</string>
+    <string name="meld_sound_effects_page">Sonido y efectos</string>
+    <string name="meld_sound_effects_page_description">Normalización, amplificación de volumen, karaoke y reverberación</string>
+    <string name="meld_glass_display_page">Cristal y pantalla</string>
+    <string name="meld_glass_display_page_description">Material de cristal, frecuencia de actualización y oscuro profundo</string>
 </resources>
