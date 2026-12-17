@@ -4,6 +4,9 @@
 set -uo pipefail
 APK="$1"
 OUT="$2"
+# queue: the queue open/close checks. screens: a tour of the main screens in dark mode, with screen recordings
+# of the animations, for reviewing the look.
+SCENARIO="${3:-queue}"
 PKG=com.gotm.meld
 HERE="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$OUT"
@@ -60,6 +63,7 @@ adb shell wm density 560
 adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton > /dev/null 2>&1 || true
 sleep 3
 adb shell svc power stayon true
+if [[ "$SCENARIO" == screens ]]; then adb shell cmd uimode night yes; fi
 log "installing"
 adb install -r -g "$APK" | tail -1
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
@@ -89,6 +93,50 @@ for attempt in 1 2 3 4 5 6 7 8; do
 done
 tap 01-after-deeplink '^Previous$' row-start && sleep 6
 step 02-player
+
+record() { # record <name> <seconds> <command...>: a screen recording while the command runs
+  local name=$1 seconds=$2
+  shift 2
+  adb shell "screenrecord --time-limit $seconds --bit-rate 6000000 /sdcard/$name.mp4" &
+  local recorder=$!
+  sleep 1
+  "$@"
+  wait "$recorder"
+  adb pull "/sdcard/$name.mp4" "$OUT/$name.mp4" > /dev/null && log "recorded $name"
+}
+
+if [[ "$SCENARIO" == screens ]]; then
+  read -r w h < <(adb shell wm size | tr -d '\r' | sed -E 's/.*: ([0-9]+)x([0-9]+)/\1 \2/' | tail -1)
+  queue_round() { tap 02-player '^Queue$' && sleep 3 && dump 30-queue && tap 30-queue '^Collapse$' bottom && sleep 2; }
+  record 31-anim-queue 9 queue_round
+  step 32-player-after-queue
+  collapse_player() { adb shell input keyevent KEYCODE_BACK; sleep 3; }
+  record 33-anim-player-close 6 collapse_player
+  step 34-home
+  scroll_home() { adb shell input swipe $((w / 2)) $((h * 75 / 100)) $((w / 2)) $((h * 25 / 100)) 350; sleep 2; adb shell input swipe $((w / 2)) $((h * 30 / 100)) $((w / 2)) $((h * 80 / 100)) 350; sleep 2; }
+  record 35-anim-home-scroll 7 scroll_home
+  tabs() { tap 34-home '^Library$' && sleep 3 && dump 36-library && tap 36-library '^Home$' && sleep 3; }
+  record 36-anim-tabs 9 tabs
+  dump 37-home-again || true
+  tap 37-home-again '^Library$' && sleep 3
+  step 38-library
+  tap 38-library '^Search$' && sleep 3
+  step 39-search
+  adb shell input text wegz
+  adb shell input keyevent KEYCODE_ENTER
+  sleep 8
+  step 40-search-results
+  tap 40-search-results '^Play ' any 0 || tap 40-search-results '(?i)wegz' any 1
+  sleep 6
+  step 41-after-result
+  adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input keyevent KEYCODE_BACK; sleep 2
+  dump 42-back-home || true
+  tap 42-back-home '^Profile$' && sleep 3
+  step 43-profile
+  adb logcat -d > "$OUT/logcat.txt"
+  log "done"
+  exit 0
+fi
 
 tap 02-player '^Queue$' && sleep 5
 step 03-queue-open

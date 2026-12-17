@@ -10,6 +10,10 @@ on:
       tag:
         description: Release tag to test (empty for the latest)
         required: false
+      scenario:
+        description: "queue (open and close the queue) or screens (dark-mode tour with recordings)"
+        required: false
+        default: queue
   push:
     branches: [main]
     paths:
@@ -62,7 +66,7 @@ jobs:
           profile: pixel_6
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash scripts/ui-test/queue-freeze.sh dist/Meld.apk ui-results
+          script: bash scripts/ui-test/queue-freeze.sh dist/Meld.apk ui-results ${{ inputs.scenario || 'queue' }}
 
       - name: Publish results
         if: always()
