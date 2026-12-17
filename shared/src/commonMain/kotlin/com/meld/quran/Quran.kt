@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * removed (hamza forms, taa marbuta, alif maqsura, diacritics and tatweel), so "سوره" and "سورة" match alike.
  */
 object Quran {
-    fun isQuran(song: SongItem): Boolean = isQuran(song.title, song.artists.map { it.name }, song.album?.title)
+    fun isQuran(song: SongItem): Boolean = isQuran(song.title, song.artists.map { it.name }, song.album?.name)
 
     fun isQuran(
         title: String,
