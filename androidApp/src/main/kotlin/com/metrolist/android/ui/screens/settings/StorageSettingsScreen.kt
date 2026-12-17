@@ -98,6 +98,11 @@ import com.metrolist.shared.generated.resources.library_offline_songs
 import com.metrolist.shared.generated.resources.max_animated_artwork_cache_size
 import com.metrolist.shared.generated.resources.max_image_cache_size
 import com.metrolist.shared.generated.resources.max_song_cache_size
+import com.metrolist.shared.generated.resources.meld_duplicates_deleted
+import com.metrolist.shared.generated.resources.meld_find_duplicates
+import com.metrolist.shared.generated.resources.meld_find_duplicates_description
+import com.metrolist.shared.generated.resources.meld_find_duplicates_none
+import com.metrolist.shared.generated.resources.meld_find_duplicates_working
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_description
 import com.metrolist.shared.generated.resources.meld_relink_folder_downloads_result
