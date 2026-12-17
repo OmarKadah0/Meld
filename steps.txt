@@ -1,0 +1,97 @@
+[19:14:07] installing
+[19:14:41] ui dump 00-first-launch took 2s
+[19:14:42] onboarding marked complete
+[19:15:17] ui dump 01-after-deeplink took 3s
+[19:15:22] thread dump 01-after-deeplink saved
+Total frames rendered: 210
+Janky frames: 210 (100.00%)
+Janky frames (legacy): 210 (100.00%)
+50th percentile: 250ms
+90th percentile: 350ms
+95th percentile: 850ms
+[19:15:22] no node matches '^Wait$' in 01-after-deeplink
+[19:15:22] tap '^Not now$' at 668 1953
+[19:15:37] ui dump 01-after-deeplink took 11s
+[19:15:37] tap '^Previous$' at 300 2219
+[19:15:49] ui dump 02-player took 4s
+[02-player labels] content-desc="Album art" content-desc="Collapse" content-desc="Like" content-desc="Lyrics" content-desc="More options" content-desc="Next" content-desc="Play on TVs and speakers" content-desc="Playback position" content-desc="Previous" content-desc="Queue" content-desc="Repeat: Off" content-desc="Share" content-desc="Shuffle" content-desc="Sleep timer" content-desc="Song" content-desc="Video" [19:15:53] thread dump 02-player saved
+Total frames rendered: 514
+Janky frames: 514 (100.00%)
+Janky frames (legacy): 514 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 400ms
+[19:15:54] tap '^Queue$' at 140 2503
+[19:15:59] ui dump 30-queue took 2s
+[19:15:59] tap '^Collapse$' at 962 2485
+[19:16:02] recorded 31-anim-queue
+[19:16:05] ui dump 32-player-after-queue took 2s
+[32-player-after-queue labels] content-desc="Album art" content-desc="Collapse" content-desc="Like" content-desc="Lyrics" content-desc="More options" content-desc="Next" content-desc="Play on TVs and speakers" content-desc="Playback position" content-desc="Previous" content-desc="Queue" content-desc="Repeat: Off" content-desc="Share" content-desc="Shuffle" content-desc="Sleep timer" content-desc="Song" content-desc="Video" [19:16:09] thread dump 32-player-after-queue saved
+Total frames rendered: 535
+Janky frames: 535 (100.00%)
+Janky frames (legacy): 535 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 400ms
+[19:16:16] recorded 33-anim-player-close
+[19:16:25] ui dump 34-home took 8s
+[34-home labels] content-desc="Energize, chip" content-desc="Feel good, chip" content-desc="History" content-desc="Listen Together" content-desc="Next" content-desc="Open a random item" content-desc="Play" content-desc="Podcasts, chip" content-desc="Previous" content-desc="Profile" content-desc="Recognize music" content-desc="Relax, chip" content-desc="Search" content-desc="Shuffle" content-desc="Workout, chip" [19:16:29] thread dump 34-home saved
+Total frames rendered: 708
+Janky frames: 708 (100.00%)
+Janky frames (legacy): 708 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 400ms
+[19:16:37] recorded 35-anim-home-scroll
+[19:16:38] tap '^Library$' at 693 2492
+[19:16:43] ui dump 36-library took 2s
+[19:16:43] tap '^Home$' at 311 2492
+[19:16:47] recorded 36-anim-tabs
+[19:16:56] ui dump 37-home-again took 9s
+[19:16:56] tap '^Library$' at 693 2492
+[19:17:01] ui dump 38-library took 2s
+[38-library labels] content-desc="Albums, chip" content-desc="Artists, chip" content-desc="Direction: ascending" content-desc="Grid" content-desc="History" content-desc="List" content-desc="Listen Together" content-desc="Next" content-desc="Play" content-desc="Playlists, chip" content-desc="Podcasts, chip" content-desc="Previous" content-desc="Profile" content-desc="Search" [19:17:05] thread dump 38-library saved
+Total frames rendered: 916
+Janky frames: 916 (100.00%)
+Janky frames (legacy): 916 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 300ms
+[19:17:05] tap '^Search$' at 695 671
+[19:17:11] ui dump 39-search took 2s
+[39-search labels] content-desc="Albums, chip" content-desc="Artists, chip" content-desc="Clear search" content-desc="Direction: ascending" content-desc="Grid" content-desc="History" content-desc="List" content-desc="Listen Together" content-desc="Next" content-desc="Play" content-desc="Playlists, chip" content-desc="Podcasts, chip" content-desc="Previous" content-desc="Profile" content-desc="Search your library" content-desc="Search" [19:17:15] thread dump 39-search saved
+Total frames rendered: 949
+Janky frames: 949 (100.00%)
+Janky frames (legacy): 949 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 300ms
+[19:17:26] ui dump 40-search-results took 2s
+[40-search-results labels] content-desc="Albums, chip" content-desc="Artists, chip" content-desc="Clear search" content-desc="Direction: ascending" content-desc="Grid" content-desc="History" content-desc="List" content-desc="Listen Together" content-desc="Next" content-desc="Play" content-desc="Playlists, chip" content-desc="Podcasts, chip" content-desc="Previous" content-desc="Profile" content-desc="Search your library" content-desc="Search" [19:17:30] thread dump 40-search-results saved
+Total frames rendered: 964
+Janky frames: 964 (100.00%)
+Janky frames (legacy): 964 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 300ms
+[19:17:30] no node matches '^Play ' in 40-search-results
+[19:17:30] no node matches '(?i)wegz' in 40-search-results
+[19:17:39] ui dump 41-after-result took 2s
+[41-after-result labels] content-desc="Albums, chip" content-desc="Artists, chip" content-desc="Clear search" content-desc="Direction: ascending" content-desc="Grid" content-desc="History" content-desc="List" content-desc="Listen Together" content-desc="Next" content-desc="Play" content-desc="Playlists, chip" content-desc="Podcasts, chip" content-desc="Previous" content-desc="Profile" content-desc="Search your library" content-desc="Search" [19:17:43] thread dump 41-after-result saved
+Total frames rendered: 964
+Janky frames: 964 (100.00%)
+Janky frames (legacy): 964 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 300ms
+[19:17:55] ui dump 42-back-home took 8s
+[19:17:55] tap '^Profile$' at 1183 262
+[19:18:02] ui dump 43-profile took 3s
+[43-profile labels] content-desc="User" [19:18:06] thread dump 43-profile saved
+Total frames rendered: 1168
+Janky frames: 1168 (100.00%)
+Janky frames (legacy): 1168 (100.00%)
+50th percentile: 200ms
+90th percentile: 300ms
+95th percentile: 350ms
+[19:18:07] done
