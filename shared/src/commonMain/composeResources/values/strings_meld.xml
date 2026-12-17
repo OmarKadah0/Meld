@@ -217,4 +217,12 @@
     <string name="meld_background_playback_restricted">Restricted</string>
     <string name="meld_resume_after_other_apps">Resume after other apps</string>
     <string name="meld_resume_after_other_apps_description">When a video in another app, such as Facebook, stops the music, the song continues from where it stopped once that app is quiet again.</string>
+    <string name="meld_find_duplicates">Find duplicate downloads</string>
+    <string name="meld_find_duplicates_description">Lists songs downloaded more than once so you can choose which copies to delete.</string>
+    <string name="meld_find_duplicates_working">Looking for duplicate downloads…</string>
+    <string name="meld_find_duplicates_none">No duplicate downloads found.</string>
+    <string name="meld_duplicates_title">Duplicate downloads</string>
+    <string name="meld_duplicates_summary">%1$d songs have more than one copy. Checked copies will be deleted; the copy worth keeping is left unchecked.</string>
+    <string name="meld_duplicates_delete">Delete %1$d</string>
+    <string name="meld_duplicates_deleted">Deleted %1$d copies.</string>
 </resources>

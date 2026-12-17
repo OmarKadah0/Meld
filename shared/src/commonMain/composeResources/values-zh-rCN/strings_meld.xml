@@ -188,4 +188,12 @@
     <string name="meld_background_playback_restricted">受限制</string>
     <string name="meld_resume_after_other_apps">其他应用结束后继续播放</string>
     <string name="meld_resume_after_other_apps_description">当其他应用（如 Facebook）中的视频使音乐停止时，一旦该应用安静下来，歌曲会从停止处继续播放。</string>
+    <string name="meld_find_duplicates">查找重复下载</string>
+    <string name="meld_find_duplicates_description">列出下载了不止一次的歌曲，方便你选择要删除的副本。</string>
+    <string name="meld_find_duplicates_working">正在查找重复下载…</string>
+    <string name="meld_find_duplicates_none">未找到重复下载。</string>
+    <string name="meld_duplicates_title">重复下载</string>
+    <string name="meld_duplicates_summary">%1$d 首歌曲有多个副本。勾选的副本将被删除；值得保留的副本未勾选。</string>
+    <string name="meld_duplicates_delete">删除 %1$d 个</string>
+    <string name="meld_duplicates_deleted">已删除 %1$d 个副本。</string>
 </resources>

@@ -198,4 +198,12 @@
     <string name="meld_background_playback_restricted">Limitato</string>
     <string name="meld_resume_after_other_apps">Riprendi dopo altre app</string>
     <string name="meld_resume_after_other_apps_description">Quando un video in un'altra app, come Facebook, ferma la musica, il brano riprende da dove si era fermato appena quell'app torna in silenzio.</string>
+    <string name="meld_find_duplicates">Trova download duplicati</string>
+    <string name="meld_find_duplicates_description">Elenca i brani scaricati più di una volta, così puoi scegliere quali copie eliminare.</string>
+    <string name="meld_find_duplicates_working">Ricerca dei download duplicati…</string>
+    <string name="meld_find_duplicates_none">Nessun download duplicato trovato.</string>
+    <string name="meld_duplicates_title">Download duplicati</string>
+    <string name="meld_duplicates_summary">%1$d brani hanno più di una copia. Le copie selezionate verranno eliminate; quella da tenere resta deselezionata.</string>
+    <string name="meld_duplicates_delete">Elimina %1$d</string>
+    <string name="meld_duplicates_deleted">%1$d copie eliminate.</string>
 </resources>

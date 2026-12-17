@@ -213,4 +213,12 @@
     <string name="meld_background_playback_restricted">مقيّد</string>
     <string name="meld_resume_after_other_apps">الاستئناف بعد التطبيقات الأخرى</string>
     <string name="meld_resume_after_other_apps_description">عندما يوقف فيديو في تطبيق آخر، مثل Facebook، الموسيقى، تُستأنف الأغنية من حيث توقفت فور أن يهدأ ذلك التطبيق.</string>
+    <string name="meld_find_duplicates">البحث عن التنزيلات المكررة</string>
+    <string name="meld_find_duplicates_description">يعرض الأغاني التي نُزّلت أكثر من مرة لتختار النسخ التي تحذفها.</string>
+    <string name="meld_find_duplicates_working">جارٍ البحث عن التنزيلات المكررة…</string>
+    <string name="meld_find_duplicates_none">لم يُعثر على تنزيلات مكررة.</string>
+    <string name="meld_duplicates_title">التنزيلات المكررة</string>
+    <string name="meld_duplicates_summary">لدى %1$d أغنية أكثر من نسخة. ستُحذف النسخ المحددة، وتبقى النسخة الأجدر بالاحتفاظ غير محددة.</string>
+    <string name="meld_duplicates_delete">حذف %1$d</string>
+    <string name="meld_duplicates_deleted">حُذفت %1$d نسخة.</string>
 </resources>

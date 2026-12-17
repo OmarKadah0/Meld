@@ -198,4 +198,12 @@
     <string name="meld_background_playback_restricted">Restringido</string>
     <string name="meld_resume_after_other_apps">Reanudar después de otras apps</string>
     <string name="meld_resume_after_other_apps_description">Cuando un vídeo en otra app, como Facebook, detiene la música, la canción sigue desde donde se paró en cuanto esa app vuelve a estar en silencio.</string>
+    <string name="meld_find_duplicates">Buscar descargas duplicadas</string>
+    <string name="meld_find_duplicates_description">Muestra las canciones descargadas más de una vez para que elijas qué copias eliminar.</string>
+    <string name="meld_find_duplicates_working">Buscando descargas duplicadas…</string>
+    <string name="meld_find_duplicates_none">No se encontraron descargas duplicadas.</string>
+    <string name="meld_duplicates_title">Descargas duplicadas</string>
+    <string name="meld_duplicates_summary">%1$d canciones tienen más de una copia. Las copias marcadas se eliminarán; la que conviene conservar queda sin marcar.</string>
+    <string name="meld_duplicates_delete">Eliminar %1$d</string>
+    <string name="meld_duplicates_deleted">Se eliminaron %1$d copias.</string>
 </resources>

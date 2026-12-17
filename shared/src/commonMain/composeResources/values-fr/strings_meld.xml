@@ -198,4 +198,12 @@
     <string name="meld_background_playback_restricted">Restreint</string>
     <string name="meld_resume_after_other_apps">Reprendre après les autres apps</string>
     <string name="meld_resume_after_other_apps_description">Quand une vidéo dans une autre app, comme Facebook, arrête la musique, le morceau reprend là où il s'était arrêté dès que cette app redevient silencieuse.</string>
+    <string name="meld_find_duplicates">Trouver les téléchargements en double</string>
+    <string name="meld_find_duplicates_description">Liste les morceaux téléchargés plusieurs fois pour choisir les copies à supprimer.</string>
+    <string name="meld_find_duplicates_working">Recherche des téléchargements en double…</string>
+    <string name="meld_find_duplicates_none">Aucun téléchargement en double trouvé.</string>
+    <string name="meld_duplicates_title">Téléchargements en double</string>
+    <string name="meld_duplicates_summary">%1$d morceaux ont plusieurs copies. Les copies cochées seront supprimées ; celle à garder reste décochée.</string>
+    <string name="meld_duplicates_delete">Supprimer %1$d</string>
+    <string name="meld_duplicates_deleted">%1$d copies supprimées.</string>
 </resources>

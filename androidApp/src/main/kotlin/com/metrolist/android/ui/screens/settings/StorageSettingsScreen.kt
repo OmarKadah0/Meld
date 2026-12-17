@@ -7,6 +7,9 @@
 
 package com.metrolist.android.ui.screens.settings
 
+import com.meld.android.download.DownloadCopy
+import com.meld.android.download.DuplicateDownloadsDialog
+import com.meld.android.download.findDuplicateDownloads
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -214,6 +217,7 @@ fun StorageSettingsScreen(
     var imageCacheSize by remember { mutableLongStateOf(0L) }
     var isCalculatingSizes by remember { mutableStateOf(true) }
     var downloadSize by remember { mutableLongStateOf(0L) }
+    var duplicateGroups by remember { mutableStateOf<List<List<DownloadCopy>>?>(null) }
     var animatedCoverCacheSize by remember { mutableLongStateOf(0L) }
     var musicVideoCacheEntries by remember { mutableIntStateOf(0) }
     var maxSongCacheSize by remember { mutableIntStateOf(Settings.shared.maxSongCacheSize) }
@@ -788,7 +792,7 @@ fun StorageSettingsScreen(
                                 },
                             ),
                         isFirst = false,
-                        isLast = !isCustomLocation,
+                        isLast = false,
                     )
                     if (isCustomLocation) {
                         SettingsSubScreenItemRow(
@@ -849,7 +853,44 @@ fun StorageSettingsScreen(
                                     },
                                 ),
                             isFirst = false,
-                            isLast = true,
+                            isLast = false,
+                        )
+                    }
+                    // Omar Music: the same track downloaded more than once, for the user to choose what to delete.
+                    SettingsSubScreenItemRow(
+                        item =
+                            SettingsSubScreenItem(
+                                title = stringResource(Res.string.meld_find_duplicates),
+                                description = stringResource(Res.string.meld_find_duplicates_description),
+                                onClick = {
+                                    coroutineScope.launch {
+                                        Toast.makeText(context, getString(Res.string.meld_find_duplicates_working), Toast.LENGTH_SHORT).show()
+                                        val groups = withContext(Dispatchers.IO) { findDuplicateDownloads(database) }
+                                        if (groups.isEmpty()) {
+                                            Toast.makeText(context, getString(Res.string.meld_find_duplicates_none), Toast.LENGTH_LONG).show()
+                                        } else {
+                                            duplicateGroups = groups
+                                        }
+                                    }
+                                },
+                            ),
+                        isFirst = false,
+                        isLast = true,
+                    )
+                    duplicateGroups?.let { groups ->
+                        DuplicateDownloadsDialog(
+                            groups = groups,
+                            onDelete = { ids ->
+                                duplicateGroups = null
+                                val appContext = context.applicationContext
+                                // The app's scope, so deleting finishes even if the screen is left.
+                                appScope.launch(Dispatchers.Main) {
+                                    val deleted = withContext(Dispatchers.IO) { ids.count { audioCacheManager.removeDownload(it) } }
+                                    Toast.makeText(appContext, getString(Res.string.meld_duplicates_deleted, deleted), Toast.LENGTH_LONG).show()
+                                    downloadSize = withContext(Dispatchers.IO) { audioCacheManager.getDownloadSizeBytes() }
+                                }
+                            },
+                            onDismiss = { duplicateGroups = null },
                         )
                     }
                 }

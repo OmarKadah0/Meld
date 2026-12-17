@@ -193,4 +193,12 @@
     <string name="meld_background_playback_restricted">प्रतिबंधित</string>
     <string name="meld_resume_after_other_apps">दूसरे ऐप के बाद फिर से चलाएँ</string>
     <string name="meld_resume_after_other_apps_description">जब किसी दूसरे ऐप, जैसे Facebook, का वीडियो संगीत रोक दे, तो उस ऐप के शांत होते ही गाना वहीं से आगे चलता है जहाँ रुका था।</string>
+    <string name="meld_find_duplicates">डुप्लिकेट डाउनलोड खोजें</string>
+    <string name="meld_find_duplicates_description">एक से ज़्यादा बार डाउनलोड हुए गाने दिखाता है ताकि आप चुन सकें कि कौन-सी कॉपी हटानी है।</string>
+    <string name="meld_find_duplicates_working">डुप्लिकेट डाउनलोड खोजे जा रहे हैं…</string>
+    <string name="meld_find_duplicates_none">कोई डुप्लिकेट डाउनलोड नहीं मिला।</string>
+    <string name="meld_duplicates_title">डुप्लिकेट डाउनलोड</string>
+    <string name="meld_duplicates_summary">%1$d गानों की एक से ज़्यादा कॉपी है। चुनी गई कॉपी हटा दी जाएँगी; रखने लायक कॉपी बिना चुनी रहती है।</string>
+    <string name="meld_duplicates_delete">%1$d हटाएँ</string>
+    <string name="meld_duplicates_deleted">%1$d कॉपी हटाई गईं।</string>
 </resources>
