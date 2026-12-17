@@ -82,6 +82,13 @@ adb shell am start -a android.intent.action.VIEW -d "https://music.youtube.com/w
 sleep 30
 step 01-after-deeplink
 
+# A slow cold start on the emulator's software renderer can raise "isn't responding": wait, and note it.
+for attempt in 1 2 3; do
+  tap 01-after-deeplink '^Wait$' || break
+  log "ANR dialog at start: waited"
+  sleep 10
+  dump 01-after-deeplink || true
+done
 # An older release asks to update first.
 if tap 01-after-deeplink '^Not now$'; then sleep 3; dump 01-after-deeplink || true; fi
 # Wait for the mini player (its Previous button near the bottom), then open the player from its title.
