@@ -528,6 +528,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.pause_music_when_media_is_muted_desc),
                     checked = settings.pauseOnMute,
                 ) { settings.pauseOnMute = it }
+                if (host.platform == SettingsPlatform.ANDROID) {
+                    switch(
+                        id = "meldResumeAfterOtherApps",
+                        title = stringResource(Res.string.meld_resume_after_other_apps),
+                        description = stringResource(Res.string.meld_resume_after_other_apps_description),
+                        checked = settings.meldResumeAfterOtherApps,
+                    ) { settings.meldResumeAfterOtherApps = it }
+                }
                 val choices =
                     listOf(
                         SettingsChoice(KeepScreenOnMode.NEVER.name, stringResource(Res.string.none)),

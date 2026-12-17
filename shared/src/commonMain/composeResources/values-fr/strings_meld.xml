@@ -196,4 +196,6 @@
     <string name="meld_background_playback_description">Laisse la musique continuer écran éteint. HONOR, Huawei et d'autres téléphones arrêtent les apps en arrière-plan si elles ne sont pas autorisées ici, ainsi que dans Batterie ou Lancement des apps.</string>
     <string name="meld_background_playback_allowed">Autorisé</string>
     <string name="meld_background_playback_restricted">Restreint</string>
+    <string name="meld_resume_after_other_apps">Reprendre après les autres apps</string>
+    <string name="meld_resume_after_other_apps_description">Quand une vidéo dans une autre app, comme Facebook, arrête la musique, le morceau reprend là où il s'était arrêté dès que cette app redevient silencieuse.</string>
 </resources>

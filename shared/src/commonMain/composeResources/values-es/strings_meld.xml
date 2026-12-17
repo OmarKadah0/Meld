@@ -196,4 +196,6 @@
     <string name="meld_background_playback_description">Permite que la música siga con la pantalla apagada. HONOR, Huawei y otros teléfonos detienen las apps en segundo plano si no se permiten aquí y también en Batería o Inicio de apps.</string>
     <string name="meld_background_playback_allowed">Permitido</string>
     <string name="meld_background_playback_restricted">Restringido</string>
+    <string name="meld_resume_after_other_apps">Reanudar después de otras apps</string>
+    <string name="meld_resume_after_other_apps_description">Cuando un vídeo en otra app, como Facebook, detiene la música, la canción sigue desde donde se paró en cuanto esa app vuelve a estar en silencio.</string>
 </resources>

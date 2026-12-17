@@ -186,4 +186,6 @@
     <string name="meld_background_playback_description">让音乐在熄屏后继续播放。荣耀、华为等手机会停止后台应用，除非在此处以及“电池”或“应用启动管理”中允许。</string>
     <string name="meld_background_playback_allowed">已允许</string>
     <string name="meld_background_playback_restricted">受限制</string>
+    <string name="meld_resume_after_other_apps">其他应用结束后继续播放</string>
+    <string name="meld_resume_after_other_apps_description">当其他应用（如 Facebook）中的视频使音乐停止时，一旦该应用安静下来，歌曲会从停止处继续播放。</string>
 </resources>

@@ -53,6 +53,7 @@ import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import androidx.media3.session.SizeLimitedBitmapLoader
 import com.meld.android.download.startAutoDownloadOnPlay
+import com.meld.android.playback.ResumeAfterOtherApps
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
@@ -741,6 +742,13 @@ class MusicService :
         scrobbleManager = ScrobbleManager(serviceScope)
         listeningHistory = AndroidListeningHistory(player, serviceScope, getKoin().get<PlayHistoryRepository>()::recordLocalPlay)
         startAutoDownloadOnPlay(player, serviceScope, getKoin().get())
+        ResumeAfterOtherApps.start(this, serviceScope) {
+            val local =
+                !castManager.state.value.isConnected &&
+                    !AndroidDeviceConnect.manager.remote.isFollowing &&
+                    !AndroidListenTogetherManager.isGuestPlaybackLocked
+            if (local && player.currentSong.value != null) player.resume()
+        }
         syncPlayback =
             AndroidDeviceConnectPlayback(
                 player = player,
@@ -969,6 +977,7 @@ class MusicService :
     }
 
     internal fun onPlaybackCommand() {
+        ResumeAfterOtherApps.cancel()
         playbackCommandEvents.update { it + 1 }
         playbackBenchmark.cancel()
         pauseOnMute.cancelResume()

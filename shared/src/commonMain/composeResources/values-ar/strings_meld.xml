@@ -211,4 +211,6 @@
     <string name="meld_background_playback_description">يتيح استمرار الموسيقى والشاشة مطفأة. هواتف HONOR وHuawei وغيرها توقف التطبيقات في الخلفية ما لم يُسمح لها هنا وفي البطارية أو تشغيل التطبيقات.</string>
     <string name="meld_background_playback_allowed">مسموح</string>
     <string name="meld_background_playback_restricted">مقيّد</string>
+    <string name="meld_resume_after_other_apps">الاستئناف بعد التطبيقات الأخرى</string>
+    <string name="meld_resume_after_other_apps_description">عندما يوقف فيديو في تطبيق آخر، مثل Facebook، الموسيقى، تُستأنف الأغنية من حيث توقفت فور أن يهدأ ذلك التطبيق.</string>
 </resources>

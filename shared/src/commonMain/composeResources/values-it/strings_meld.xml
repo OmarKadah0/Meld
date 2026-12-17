@@ -196,4 +196,6 @@
     <string name="meld_background_playback_description">Permette alla musica di continuare a schermo spento. HONOR, Huawei e altri telefoni fermano le app in background se non sono autorizzate qui e anche in Batteria o Avvio app.</string>
     <string name="meld_background_playback_allowed">Consentito</string>
     <string name="meld_background_playback_restricted">Limitato</string>
+    <string name="meld_resume_after_other_apps">Riprendi dopo altre app</string>
+    <string name="meld_resume_after_other_apps_description">Quando un video in un'altra app, come Facebook, ferma la musica, il brano riprende da dove si era fermato appena quell'app torna in silenzio.</string>
 </resources>

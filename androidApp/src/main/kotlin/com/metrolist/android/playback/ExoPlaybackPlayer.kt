@@ -1,6 +1,7 @@
 package com.metrolist.android.playback
 
 import com.meld.android.audio.VoiceEffects
+import com.meld.android.playback.ResumeAfterOtherApps
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
@@ -731,6 +732,7 @@ class ExoPlaybackPlayer(
                 reason: Int,
             ) {
                 if (source !== exo || controllerClock != null) return
+                ResumeAfterOtherApps.onPlayWhenReadyChanged(playWhenReady, reason)
                 syncNextPlayback()
                 _wantsPlayback.value = playWhenReady
                 recordPlaybackState("Android playback intent changed.", mapOf("playWhenReadyReason" to reason.toString()))

@@ -174,6 +174,7 @@ import com.metrolist.shared.constants.MeldVolumeBoostDbKey
 import com.metrolist.shared.constants.MeldBalanceKey
 import com.metrolist.shared.constants.MeldMonoKey
 import com.metrolist.shared.constants.MeldHighRefreshRateKey
+import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
 import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
@@ -441,6 +442,9 @@ class Settings(
 
     // Omar Music: run at the screen's highest refresh rate (Android).
     var meldHighRefreshRate by preference(MeldHighRefreshRateKey, true)
+
+    // Omar Music: resume once another app that took the sound is done with it (Android).
+    var meldResumeAfterOtherApps by preference(MeldResumeAfterOtherAppsKey, true)
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)

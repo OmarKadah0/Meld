@@ -215,4 +215,6 @@
     <string name="meld_background_playback_description">Lets music go on with the screen off. HONOR, Huawei and some other phones stop background apps unless they are allowed here, and also under Battery or App launch.</string>
     <string name="meld_background_playback_allowed">Allowed</string>
     <string name="meld_background_playback_restricted">Restricted</string>
+    <string name="meld_resume_after_other_apps">Resume after other apps</string>
+    <string name="meld_resume_after_other_apps_description">When a video in another app, such as Facebook, stops the music, the song continues from where it stopped once that app is quiet again.</string>
 </resources>

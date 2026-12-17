@@ -191,4 +191,6 @@
     <string name="meld_background_playback_description">स्क्रीन बंद होने पर भी संगीत चलने देता है। HONOR, Huawei और कुछ दूसरे फ़ोन बैकग्राउंड ऐप रोक देते हैं, जब तक उन्हें यहाँ और बैटरी या ऐप लॉन्च में अनुमति न दी जाए।</string>
     <string name="meld_background_playback_allowed">अनुमति है</string>
     <string name="meld_background_playback_restricted">प्रतिबंधित</string>
+    <string name="meld_resume_after_other_apps">दूसरे ऐप के बाद फिर से चलाएँ</string>
+    <string name="meld_resume_after_other_apps_description">जब किसी दूसरे ऐप, जैसे Facebook, का वीडियो संगीत रोक दे, तो उस ऐप के शांत होते ही गाना वहीं से आगे चलता है जहाँ रुका था।</string>
 </resources>
