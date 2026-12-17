@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import coil3.BitmapImage
 import coil3.SingletonImageLoader
@@ -223,18 +224,22 @@ private fun generatedColorScheme(
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
     )
 
+/**
+ * Pure black for OLED screens. Omar Music: the page itself is black, but containers keep a faint, hue-tinted step
+ * each (cards, chips, sheets, menus), so they still stand apart from the page instead of melting into it.
+ */
 fun ColorScheme.pureBlack() =
     copy(
         surface = Color.Black,
         background = Color.Black,
         surfaceDim = Color.Black,
-        surfaceBright = Color.Black,
+        surfaceBright = lerp(Color.Black, surfaceBright, 0.6f),
         surfaceContainerLowest = Color.Black,
-        surfaceContainerLow = Color.Black,
-        surfaceContainer = Color.Black,
-        surfaceContainerHigh = Color.Black,
-        surfaceContainerHighest = Color.Black,
-        surfaceVariant = Color.Black,
+        surfaceContainerLow = lerp(Color.Black, surfaceContainerLow, 0.35f),
+        surfaceContainer = lerp(Color.Black, surfaceContainer, 0.45f),
+        surfaceContainerHigh = lerp(Color.Black, surfaceContainerHigh, 0.55f),
+        surfaceContainerHighest = lerp(Color.Black, surfaceContainerHighest, 0.65f),
+        surfaceVariant = lerp(Color.Black, surfaceVariant, 0.6f),
     )
 
 expect class ThemeColorExtractor() {

@@ -7,6 +7,7 @@
 
 package com.metrolist.shared.ui.components
 
+import com.meld.ui.pressBounce
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -1073,7 +1074,7 @@ fun GridCard(
 ) {
     val isArtist = artistId != null
     Column(
-        Modifier.fillMaxWidth(),
+        Modifier.fillMaxWidth().pressBounce(),
         horizontalAlignment = if (isArtist) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
@@ -1140,7 +1141,7 @@ fun ListCard(
     isPlaying: Boolean = false,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(48.dp),
+        Modifier.fillMaxWidth().height(48.dp).pressBounce(LIST_PRESSED_SCALE),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(
@@ -1247,3 +1248,6 @@ fun Artwork(
 @Composable
 fun carouselArtworkShape(item: YTItem): Shape =
     if (item is ArtistItem) artistArtworkShape(item.id) else RoundedCornerShape(CarouselItemCornerRadius)
+
+// Omar Music: a whole row sinks less than a card does.
+private const val LIST_PRESSED_SCALE = 0.97f

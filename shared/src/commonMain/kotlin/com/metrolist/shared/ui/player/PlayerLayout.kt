@@ -7,6 +7,7 @@
 
 package com.metrolist.shared.ui.player
 
+import com.meld.ui.playingArtworkScale
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -1272,6 +1273,9 @@ internal fun LandscapePlayerContent(
                                                     height = artworkSize,
                                                 )
                                             }
+                                        ).playingArtworkScale(
+                                            isPlaying = isPlaying,
+                                            enabled = !usesFullscreenThumbnail && !usesCanvasThumbnail && !showVideoSurface,
                                         ).clipToBounds().artworkSeekGestures(
                                             seekEnabled = !isListenTogetherGuest,
                                             stepMs = artworkSeekStepMs,
