@@ -1645,7 +1645,7 @@ fun PlayerScreen(
                     }
 
                     // Omar Music: an Islamic pattern behind the player while a recitation plays.
-                    if (isPlayerContentVisible && !isInPipMode && !isFullscreen) QuranPlayerPattern(currentSong)
+                    if (isPlayerContentVisible && !isInPipMode && !isFullscreen) QuranPlayerPattern()
 
                     SharedTransitionLayout(
                         modifier =

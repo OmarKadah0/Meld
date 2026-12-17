@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
 import kotlin.math.ceil
 
@@ -126,9 +125,8 @@ fun ColorScheme.quran(
  * stars, the rub el hizb that marks the Quran's sections, drawn in thin gold lines. It fades in and out with the item.
  */
 @Composable
-fun QuranPlayerPattern(song: SongItem?) {
-    val recitation = remember(song?.id, song?.title) { song != null && Quran.isQuran(song) }
-    val visible = recitation && Settings.shared.meldQuranTheme
+fun QuranPlayerPattern() {
+    val visible = rememberQuranThemeActive()
     val alpha by animateFloatAsState(if (visible) 1f else 0f, tween(700), label = "quranPattern")
     if (alpha == 0f) return
     val star = remember { Path() }
