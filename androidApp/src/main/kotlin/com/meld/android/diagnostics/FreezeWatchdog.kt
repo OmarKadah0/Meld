@@ -13,7 +13,8 @@ import com.metrolist.shared.crash.CrashReport
  * Omar Music: catches the app hanging. A background thread posts a heartbeat to the main thread every second;
  * when none has run for [FREEZE_MS], it saves what the main thread is doing as a report and opens the crash screen,
  * which runs in its own process and so still works while the app is stuck. From there the report can be shared.
- * The report is not marked as a crash, so the next start is a normal one.
+ * The report is not marked as a crash, so the next start is a normal one. Time the whole process spends paused
+ * (Android freezes apps in the background) does not count: only silence the watchdog itself was awake to see.
  */
 object FreezeWatchdog {
     @Volatile private var lastBeat = SystemClock.uptimeMillis()
@@ -25,13 +26,23 @@ object FreezeWatchdog {
         Thread(
             {
                 var reported = false
+                // How long the main thread has been silent while this thread was itself running on time.
+                var stuckFor = 0L
                 while (true) {
                     main.post(beat)
+                    val before = SystemClock.uptimeMillis()
                     Thread.sleep(CHECK_MS)
-                    val stuckFor = SystemClock.uptimeMillis() - lastBeat
-                    if (stuckFor < FREEZE_MS) {
+                    val now = SystemClock.uptimeMillis()
+                    when {
+                        // The whole process was paused, as Android's freezer does to apps in the background:
+                        // the main thread was not stuck, it just had no chance to run either.
+                        now - before > CHECK_MS + PAUSE_SLACK_MS -> stuckFor = 0L
+                        now - lastBeat < CHECK_MS + PAUSE_SLACK_MS -> stuckFor = 0L
+                        else -> stuckFor += now - before
+                    }
+                    if (stuckFor == 0L) {
                         reported = false
-                    } else if (!reported) {
+                    } else if (stuckFor >= FREEZE_MS && !reported) {
                         reported = true
                         runCatching { report(appContext, stuckFor) }
                     }
@@ -67,4 +78,5 @@ object FreezeWatchdog {
 
     private const val CHECK_MS = 1_000L
     private const val FREEZE_MS = 8_000L
+    private const val PAUSE_SLACK_MS = 2_000L
 }
