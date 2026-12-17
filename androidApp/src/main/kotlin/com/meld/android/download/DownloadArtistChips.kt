@@ -12,12 +12,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.filter_all
+import com.metrolist.shared.generated.resources.unknown_artist
 import com.metrolist.shared.model.SongItem
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * Omar Music: one chip per artist in the downloads, the artists with the most songs first, to show a single
- * artist's songs. Artists with one song are left out, they would only make the row long.
+ * artist's songs. Artists with one song, and songs whose artist is unknown, are left out.
  */
 @Composable
 internal fun DownloadArtistChips(
@@ -26,10 +27,11 @@ internal fun DownloadArtistChips(
     onSelect: (String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val unknown = stringResource(Res.string.unknown_artist)
     val artists =
-        remember(songs) {
+        remember(songs, unknown) {
             songs
-                .mapNotNull { song -> song.artists.firstOrNull()?.name?.takeIf(String::isNotBlank) }
+                .mapNotNull { song -> song.artists.firstOrNull()?.name?.takeIf { it.isNotBlank() && it != unknown } }
                 .groupingBy { it }
                 .eachCount()
                 .filterValues { it > 1 }

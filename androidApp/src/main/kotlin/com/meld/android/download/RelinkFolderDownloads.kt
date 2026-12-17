@@ -242,6 +242,7 @@ internal suspend fun relinkFolderDownloads(
             }
         }
         giveDownloadsTheirArtists(database)
+        fillMissingArtists(context, database)
         FolderRelinkResult(files.size, alreadyLinked, fromLibrary, foundOnline, asFiles, waiting)
     }
 
