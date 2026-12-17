@@ -12,6 +12,7 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.meld.android.display.followHighRefreshRate
+import com.meld.android.glass.followGlassTilt
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -243,6 +244,7 @@ class MainActivity : ComponentActivity() {
                 prepareIncomingPlayback()
                 showContent()
                 lifecycleScope.launch { followHighRefreshRate() }
+                lifecycleScope.launch { followGlassTilt() }
             }
         }
     }

@@ -2,6 +2,9 @@ package com.meld.glass
 
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -16,6 +19,7 @@ import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
+import com.kyant.backdrop.highlight.HighlightStyle
 import com.kyant.backdrop.isRenderEffectSupported
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.RoundedRectangularShape
@@ -27,6 +31,16 @@ import com.metrolist.shared.settings.Settings
  * plain colour.
  */
 val LocalGlassBackdrop = staticCompositionLocalOf<LayerBackdrop?> { null }
+
+/**
+ * Where the light falls on the glass rim, in degrees. The platform turns it with the phone's tilt, so the rim's
+ * shine slides across the glass as the phone moves; it rests at the library's 45° otherwise.
+ */
+object GlassLight {
+    const val RESTING_ANGLE = 45f
+
+    var angle by mutableFloatStateOf(RESTING_ANGLE)
+}
 
 /** The glass look as the settings describe it, read once per surface per composition. */
 data class GlassStyle(
@@ -82,7 +96,8 @@ fun Modifier.glassSurface(
             // The lens shader only knows rounded rectangles; any other shape is blurred without it.
             if (bends && shape().bendable()) lens(refractionHeightPx, refractionAmountPx)
         },
-        highlight = if (style.lite) null else ({ Highlight.Default }),
+        // Read inside the lambda, so a tilt of the phone only redraws the rim, not the whole surface.
+        highlight = if (style.lite) null else ({ Highlight(style = HighlightStyle.Default(angle = GlassLight.angle)) }),
         shadow = { Shadow.Default },
         onDrawSurface = { drawRect(tint) },
     )

@@ -89,7 +89,31 @@ fun Modifier.popWhenActivated(active: Boolean): Modifier =
         }
     }
 
+/**
+ * Omar Music: the element rises into place, fading in and growing slightly, the first time it is composed, so
+ * cards arrive with motion instead of appearing at once. In scrolling lists a card that comes back into view arrives
+ * again.
+ */
+fun Modifier.appearAnimation(): Modifier =
+    composed {
+        val progress = remember { Animatable(0f) }
+        LaunchedEffect(Unit) {
+            progress.animateTo(1f, spring(dampingRatio = APPEAR_DAMPING, stiffness = Spring.StiffnessLow))
+        }
+        graphicsLayer {
+            val value = progress.value
+            alpha = value.coerceIn(0f, 1f)
+            translationY = (1f - value) * APPEAR_RISE_DP * density
+            val scale = APPEAR_START_SCALE + (1f - APPEAR_START_SCALE) * value
+            scaleX = scale
+            scaleY = scale
+        }
+    }
+
 private const val PRESSED_SCALE = 0.94f
+private const val APPEAR_DAMPING = 0.75f
+private const val APPEAR_RISE_DP = 28f
+private const val APPEAR_START_SCALE = 0.92f
 private const val POP_START_SCALE = 0.55f
 private const val POP_DAMPING = 0.3f
 private const val BOUNCE_DAMPING = 0.45f

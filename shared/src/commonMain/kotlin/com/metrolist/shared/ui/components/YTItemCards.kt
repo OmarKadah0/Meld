@@ -7,6 +7,7 @@
 
 package com.metrolist.shared.ui.components
 
+import com.meld.ui.appearAnimation
 import com.meld.ui.pressBounce
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -277,6 +278,7 @@ fun SongListItem(
         modifier =
             modifier
                 .fillMaxWidth()
+                .pressBounce(LIST_PRESSED_SCALE)
                 .heightIn(min = 56.dp)
                 .alpha(if (enabled) 1f else 0.38f)
                 .clip(if (isCurrent) CircleShape else gridCellShape())
@@ -791,6 +793,7 @@ fun YTListItem(
         modifier =
             modifier
                 .fillMaxWidth()
+                .pressBounce(LIST_PRESSED_SCALE)
                 .heightIn(min = 48.dp)
                 .alpha(if (itemEnabled) 1f else 0.38f)
                 .clip(if (currentSong) CircleShape else gridCellShape())
@@ -1074,7 +1077,7 @@ fun GridCard(
 ) {
     val isArtist = artistId != null
     Column(
-        Modifier.fillMaxWidth().pressBounce(),
+        Modifier.fillMaxWidth().appearAnimation().pressBounce(),
         horizontalAlignment = if (isArtist) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
@@ -1141,7 +1144,7 @@ fun ListCard(
     isPlaying: Boolean = false,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(48.dp).pressBounce(LIST_PRESSED_SCALE),
+        Modifier.fillMaxWidth().height(48.dp).appearAnimation().pressBounce(LIST_PRESSED_SCALE),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(
