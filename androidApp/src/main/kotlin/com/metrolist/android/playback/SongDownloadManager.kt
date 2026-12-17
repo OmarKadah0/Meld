@@ -5,6 +5,7 @@
 
 package com.metrolist.android.playback
 
+import com.meld.android.download.withoutDuplicateDownloads
 import android.Manifest
 import android.app.Notification
 import android.app.PendingIntent
@@ -399,6 +400,8 @@ class SongDownloadManager(
         syncRevision: Long? = null,
     ): Int {
         queueRestored.await()
+        // Omar Music: never download the same track twice under another id.
+        val songs = withoutDuplicateDownloads(database, songs)
         if (songs.isEmpty()) return 0
         val added =
             synchronized(queueLock) {
