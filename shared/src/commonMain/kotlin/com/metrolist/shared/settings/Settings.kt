@@ -161,22 +161,26 @@ import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MeldAutoDownloadOnPlayKey
+import com.metrolist.shared.constants.MeldBalanceKey
+import com.metrolist.shared.constants.MeldBoostPerOutputKey
+import com.metrolist.shared.constants.MeldBoostPerOutputLevelsKey
+import com.metrolist.shared.constants.MeldDeepDarkKey
+import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
 import com.metrolist.shared.constants.MeldGlassBlurKey
 import com.metrolist.shared.constants.MeldGlassEnabledKey
 import com.metrolist.shared.constants.MeldGlassLiteKey
 import com.metrolist.shared.constants.MeldGlassRefractionKey
 import com.metrolist.shared.constants.MeldGlassTintKey
+import com.metrolist.shared.constants.MeldHighRefreshRateKey
 import com.metrolist.shared.constants.MeldKaraokeEnabledKey
 import com.metrolist.shared.constants.MeldKaraokeStrengthKey
+import com.metrolist.shared.constants.MeldMonoKey
+import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
 import com.metrolist.shared.constants.MeldReverbAmountKey
 import com.metrolist.shared.constants.MeldReverbRoomKey
-import com.metrolist.shared.constants.MeldVolumeBoostDbKey
-import com.metrolist.shared.constants.MeldBalanceKey
-import com.metrolist.shared.constants.MeldMonoKey
-import com.metrolist.shared.constants.MeldHighRefreshRateKey
-import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
-import com.metrolist.shared.constants.MeldDeepDarkKey
-import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
+import com.metrolist.shared.constants.MeldShakeToSkipKey
+import com.metrolist.shared.constants.MeldSmartShuffleKey
+import com.metrolist.shared.constants.MeldSmoothResumeKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
 import com.metrolist.shared.constants.MeldSpotifyLikesAccountKey
@@ -185,6 +189,7 @@ import com.metrolist.shared.constants.MeldSpotifyLikesPullKey
 import com.metrolist.shared.constants.MeldSpotifyLikesPushKey
 import com.metrolist.shared.constants.MeldSpotifyLikesSyncedAtKey
 import com.metrolist.shared.constants.MeldSpotifyOnHomeKey
+import com.metrolist.shared.constants.MeldVolumeBoostDbKey
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
@@ -449,6 +454,19 @@ class Settings(
 
     // Omar Music: a deeper, near-black dark theme (Android).
     var meldDeepDark by preference(MeldDeepDarkKey, true)
+
+    // Omar Music: a shuffle that keeps an artist's songs apart.
+    var meldSmartShuffle by preference(MeldSmartShuffleKey, true)
+
+    // Omar Music: fade the sound in when playback resumes (Android).
+    var meldSmoothResume by preference(MeldSmoothResumeKey, true)
+
+    // Omar Music: shake the phone to skip to the next song (Android).
+    var meldShakeToSkip by preference(MeldShakeToSkipKey, false)
+
+    // Omar Music: a volume boost of its own for each output, such as the speaker or a pair of headphones (Android).
+    var meldBoostPerOutput by preference(MeldBoostPerOutputKey, true)
+    var meldBoostPerOutputLevels by preference(MeldBoostPerOutputLevelsKey, "")
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)

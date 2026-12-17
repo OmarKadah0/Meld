@@ -1,6 +1,8 @@
 package com.metrolist.shared.playback
 
+import com.meld.playback.spreadShuffled
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -423,7 +425,8 @@ class MusicQueue {
             prefix +
             if (isShuffled) {
                 val (recommendations, explicit) = upcoming.partition { it.song.queueSourceTitle.isRecommendationGeneratedQueueSource() }
-                explicit.shuffled() + recommendations
+                (if (Settings.shared.meldSmartShuffle) explicit.spreadShuffled { it.song.artists.firstOrNull()?.name } else explicit.shuffled()) +
+                    recommendations
             } else {
                 upcoming
             }

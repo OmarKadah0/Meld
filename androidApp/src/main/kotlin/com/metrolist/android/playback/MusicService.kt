@@ -53,7 +53,9 @@ import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import androidx.media3.session.SizeLimitedBitmapLoader
 import com.meld.android.download.startAutoDownloadOnPlay
+import com.meld.android.audio.BoostPerOutput
 import com.meld.android.playback.ResumeAfterOtherApps
+import com.meld.android.playback.ShakeToSkip
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
@@ -749,6 +751,8 @@ class MusicService :
                     !AndroidListenTogetherManager.isGuestPlaybackLocked
             if (local && player.currentSong.value != null) player.resume()
         }
+        ShakeToSkip.start(this, serviceScope, player.isPlaying) { media3Player?.seekToNext() }
+        BoostPerOutput.start(this, serviceScope)
         syncPlayback =
             AndroidDeviceConnectPlayback(
                 player = player,

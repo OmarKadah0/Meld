@@ -213,4 +213,12 @@
     <string name="meld_mode_slowed_reverb">Lento + reverberación</string>
     <string name="meld_mode_nightcore">Nightcore</string>
     <string name="meld_mode_concert">Sala de conciertos</string>
+    <string name="meld_smart_shuffle">Aleatorio inteligente</string>
+    <string name="meld_smart_shuffle_description">Reparte las canciones de cada artista por la cola para que el mismo artista casi nunca suene dos veces seguidas</string>
+    <string name="meld_smooth_resume">Reanudación suave</string>
+    <string name="meld_smooth_resume_description">Sube la música poco a poco al reanudar la reproducción</string>
+    <string name="meld_shake_to_skip">Agitar para saltar</string>
+    <string name="meld_shake_to_skip_description">Agita el teléfono con fuerza para pasar a la siguiente canción</string>
+    <string name="meld_boost_per_output">Amplificación por salida</string>
+    <string name="meld_boost_per_output_description">Guarda una amplificación de volumen distinta para el altavoz y para cada par de auriculares. Los auriculares nuevos empiezan sin amplificación</string>
 </resources>

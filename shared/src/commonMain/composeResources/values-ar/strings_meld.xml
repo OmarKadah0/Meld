@@ -228,4 +228,12 @@
     <string name="meld_mode_slowed_reverb">بطيء + صدى</string>
     <string name="meld_mode_nightcore">نايتكور</string>
     <string name="meld_mode_concert">قاعة حفلات</string>
+    <string name="meld_smart_shuffle">تشغيل عشوائي ذكي</string>
+    <string name="meld_smart_shuffle_description">يوزّع أغاني كل فنان على قائمة الانتظار حتى لا يتكرر الفنان نفسه مرتين متتاليتين إلا نادرًا</string>
+    <string name="meld_smooth_resume">استئناف سلس</string>
+    <string name="meld_smooth_resume_description">يرفع صوت الموسيقى تدريجيًا عند استئناف التشغيل</string>
+    <string name="meld_shake_to_skip">هزّ للتخطي</string>
+    <string name="meld_shake_to_skip_description">هزّ الهاتف بقوة للانتقال إلى الأغنية التالية</string>
+    <string name="meld_boost_per_output">تعزيز لكل مخرج صوت</string>
+    <string name="meld_boost_per_output_description">يحتفظ بتعزيز صوت مستقل للسماعة الخارجية ولكل سماعة رأس. تبدأ سماعات الرأس الجديدة بدون تعزيز</string>
 </resources>

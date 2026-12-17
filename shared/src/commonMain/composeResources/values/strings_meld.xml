@@ -232,4 +232,12 @@
     <string name="meld_mode_slowed_reverb">Slowed + reverb</string>
     <string name="meld_mode_nightcore">Nightcore</string>
     <string name="meld_mode_concert">Concert hall</string>
+    <string name="meld_smart_shuffle">Smart shuffle</string>
+    <string name="meld_smart_shuffle_description">Spread each artist's songs across the queue so the same artist rarely plays twice in a row</string>
+    <string name="meld_smooth_resume">Smooth resume</string>
+    <string name="meld_smooth_resume_description">Fade the music in when playback resumes</string>
+    <string name="meld_shake_to_skip">Shake to skip</string>
+    <string name="meld_shake_to_skip_description">Shake the phone firmly to skip to the next song</string>
+    <string name="meld_boost_per_output">Boost for each output</string>
+    <string name="meld_boost_per_output_description">Keep a separate volume boost for the speaker and for each pair of headphones. New headphones start without a boost</string>
 </resources>

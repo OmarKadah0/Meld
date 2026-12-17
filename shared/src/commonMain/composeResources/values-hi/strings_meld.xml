@@ -208,4 +208,12 @@
     <string name="meld_mode_slowed_reverb">धीमा + रिवर्ब</string>
     <string name="meld_mode_nightcore">नाइटकोर</string>
     <string name="meld_mode_concert">कॉन्सर्ट हॉल</string>
+    <string name="meld_smart_shuffle">स्मार्ट शफ़ल</string>
+    <string name="meld_smart_shuffle_description">हर कलाकार के गाने कतार में फैला देता है ताकि एक ही कलाकार लगातार दो बार कम ही बजे</string>
+    <string name="meld_smooth_resume">धीरे से फिर शुरू करें</string>
+    <string name="meld_smooth_resume_description">प्लेबैक फिर शुरू होने पर संगीत धीरे-धीरे तेज़ होता है</string>
+    <string name="meld_shake_to_skip">हिलाकर अगला गाना</string>
+    <string name="meld_shake_to_skip_description">अगले गाने पर जाने के लिए फ़ोन को ज़ोर से हिलाएँ</string>
+    <string name="meld_boost_per_output">हर आउटपुट के लिए बूस्ट</string>
+    <string name="meld_boost_per_output_description">स्पीकर और हर हेडफ़ोन के लिए अलग वॉल्यूम बूस्ट रखें। नए हेडफ़ोन बिना बूस्ट के शुरू होते हैं</string>
 </resources>

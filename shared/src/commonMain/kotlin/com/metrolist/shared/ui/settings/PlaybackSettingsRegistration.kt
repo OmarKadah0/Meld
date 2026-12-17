@@ -381,6 +381,24 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.meld_mono_description),
                     checked = settings.meldMono,
                 ) { settings.meldMono = it }
+                switch(
+                    id = "meldBoostPerOutput",
+                    title = stringResource(Res.string.meld_boost_per_output),
+                    description = stringResource(Res.string.meld_boost_per_output_description),
+                    checked = settings.meldBoostPerOutput,
+                ) { settings.meldBoostPerOutput = it }
+                switch(
+                    id = "meldSmoothResume",
+                    title = stringResource(Res.string.meld_smooth_resume),
+                    description = stringResource(Res.string.meld_smooth_resume_description),
+                    checked = settings.meldSmoothResume,
+                ) { settings.meldSmoothResume = it }
+                switch(
+                    id = "meldShakeToSkip",
+                    title = stringResource(Res.string.meld_shake_to_skip),
+                    description = stringResource(Res.string.meld_shake_to_skip_description),
+                    checked = settings.meldShakeToSkip,
+                ) { settings.meldShakeToSkip = it }
             }
         }
         group("queue", stringResource(Res.string.queue)) {
@@ -390,6 +408,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 description = stringResource(Res.string.legacy_shuffle_desc),
                 checked = settings.useLegacyShuffle,
             ) { settings.useLegacyShuffle = it }
+            switch(
+                id = "meldSmartShuffle",
+                title = stringResource(Res.string.meld_smart_shuffle),
+                description = stringResource(Res.string.meld_smart_shuffle_description),
+                checked = settings.meldSmartShuffle,
+            ) { settings.meldSmartShuffle = it }
             switch(
                 id = "persistentQueue",
                 title = stringResource(Res.string.persistent_queue),

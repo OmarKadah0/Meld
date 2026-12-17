@@ -2,6 +2,7 @@ package com.metrolist.android.playback
 
 import com.meld.android.audio.VoiceEffects
 import com.meld.android.playback.ResumeAfterOtherApps
+import com.meld.android.playback.SmoothResume
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
@@ -379,6 +380,7 @@ class ExoPlaybackPlayer(
     private val context = context.applicationContext
     private val powerManager = this.context.getSystemService(PowerManager::class.java)
     private val scope = CoroutineScope(Dispatchers.Main.immediate + SupervisorJob())
+    private val smoothResume = SmoothResume(scope) { applyPlaybackGains() }
     private val playbackReporters = linkedSetOf<YouTubePlaybackReporter>()
     private var playbackReporter =
         YouTubePlaybackReporter.create(scope, GlobalYouTubeRepository.instance).also(playbackReporters::add)
@@ -1143,6 +1145,7 @@ class ExoPlaybackPlayer(
         logCommand("pause")
         exo.pause()
         if (nextStarted) nextPlayer?.pause()
+        smoothResume.cancel()
         maybeRecoverAudioOutput(userAction = AudioOutputUserAction.PAUSE)
     }
 
@@ -1154,6 +1157,7 @@ class ExoPlaybackPlayer(
             recordSeek(exo, 0L, PlaybackSeekSource("queue_restore", mapOf("reason" to "resume_ended")))
             exo.seekToDefaultPosition()
         }
+        smoothResume.beforeResume(alreadyPlaying = exo.playWhenReady) { exo.isPlaying }
         exo.play()
         exo.playerError?.let(::reportPlaybackFailure)
         syncNextPlayback()
@@ -1162,6 +1166,7 @@ class ExoPlaybackPlayer(
 
     override fun stop() {
         onPlaybackCommand()
+        smoothResume.cancel()
         outputRecoveryState = outputRecoveryState.cancelUserRecovery()
         controllerClock = null
         displayVolumeState.value = _volume.value
@@ -2180,7 +2185,7 @@ class ExoPlaybackPlayer(
         exo.volume =
             playbackOutputGain(
                 effectivePlaybackVolume(_volume.value, audioOutputEnabled),
-                sleepTimerGain,
+                sleepTimerGain * smoothResume.gain,
                 transitionGain,
                 currentResource.normalizationGain().coerceAtMost(1f),
             )
@@ -2188,7 +2193,7 @@ class ExoPlaybackPlayer(
             player.volume =
                 playbackOutputGain(
                     effectivePlaybackVolume(_volume.value, audioOutputEnabled),
-                    sleepTimerGain,
+                    sleepTimerGain * smoothResume.gain,
                     nextTransitionGain,
                     nextResource.normalizationGain().coerceAtMost(1f),
                 )

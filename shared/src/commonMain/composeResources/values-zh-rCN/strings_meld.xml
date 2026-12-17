@@ -203,4 +203,12 @@
     <string name="meld_mode_slowed_reverb">慢速 + 混响</string>
     <string name="meld_mode_nightcore">Nightcore</string>
     <string name="meld_mode_concert">音乐厅</string>
+    <string name="meld_smart_shuffle">智能随机播放</string>
+    <string name="meld_smart_shuffle_description">将每位艺人的歌曲分散在队列中，避免同一艺人连续播放</string>
+    <string name="meld_smooth_resume">平滑恢复</string>
+    <string name="meld_smooth_resume_description">恢复播放时音乐渐入</string>
+    <string name="meld_shake_to_skip">摇一摇切歌</string>
+    <string name="meld_shake_to_skip_description">用力摇动手机切换到下一首歌曲</string>
+    <string name="meld_boost_per_output">按输出设备增强</string>
+    <string name="meld_boost_per_output_description">为扬声器和每副耳机分别保存音量增强。新耳机初始不增强</string>
 </resources>

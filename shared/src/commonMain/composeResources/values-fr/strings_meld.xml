@@ -213,4 +213,12 @@
     <string name="meld_mode_slowed_reverb">Ralenti + réverbération</string>
     <string name="meld_mode_nightcore">Nightcore</string>
     <string name="meld_mode_concert">Salle de concert</string>
+    <string name="meld_smart_shuffle">Lecture aléatoire intelligente</string>
+    <string name="meld_smart_shuffle_description">Répartit les titres de chaque artiste dans la file pour que le même artiste passe rarement deux fois de suite</string>
+    <string name="meld_smooth_resume">Reprise en douceur</string>
+    <string name="meld_smooth_resume_description">Monte progressivement le son à la reprise de la lecture</string>
+    <string name="meld_shake_to_skip">Secouer pour passer</string>
+    <string name="meld_shake_to_skip_description">Secouez fermement le téléphone pour passer au titre suivant</string>
+    <string name="meld_boost_per_output">Amplification par sortie</string>
+    <string name="meld_boost_per_output_description">Garde une amplification du volume distincte pour le haut-parleur et pour chaque casque. Un nouveau casque démarre sans amplification</string>
 </resources>
