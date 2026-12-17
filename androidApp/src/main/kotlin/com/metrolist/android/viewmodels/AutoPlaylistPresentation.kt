@@ -43,6 +43,9 @@ internal data class AutoPlaylistPresentationInput(
     val listeningTimes: Map<String, Long> = emptyMap(),
     val downloadFilter: DownloadPlaylistFilterState = DownloadPlaylistFilterState(),
     val cachedCustomOrder: List<String> = emptyList(),
+    // Omar Music: downloads whose lyrics contain the query, and the one artist to show.
+    val lyricsMatches: Set<String> = emptySet(),
+    val artistFilter: String? = null,
     val artistAliases: Map<String, String> =
         if ((type == "cached" || type == "downloaded") && collectionSort == CollectionSort.ARTIST) {
             ArtistNameAliases.aliases
@@ -74,7 +77,14 @@ internal suspend fun prepareAutoPlaylistSongs(
             when (type) {
                 "downloaded", "cached" -> {
                     val entries = collectionEntries.associateBy(CachedAudioEntity::songId)
-                    val filtered = if (type == "downloaded") downloadFilter.apply(songs) else songs
+                    val filtered =
+                        if (type == "downloaded") {
+                            downloadFilter.apply(songs).let { list ->
+                                artistFilter?.let { artist -> list.filter { song -> song.artists.any { it.name == artist } } } ?: list
+                            }
+                        } else {
+                            songs
+                        }
                     val effectiveSort =
                         if (type == "cached") {
                             collectionSort
@@ -87,6 +97,7 @@ internal suspend fun prepareAutoPlaylistSongs(
                         collectionDirection,
                         customOrder = if (type == "cached") cachedCustomOrder else emptyList(),
                         artistAliases = artistAliases,
+                        alsoMatching = lyricsMatches,
                     ) { song ->
                         entries[song.id]?.let { entry ->
                             CollectionMeta(

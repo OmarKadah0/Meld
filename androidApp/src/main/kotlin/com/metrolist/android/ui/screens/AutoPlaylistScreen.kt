@@ -10,6 +10,7 @@
 
 package com.metrolist.android.ui.screens
 
+import com.meld.android.download.DownloadArtistChips
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -194,6 +195,7 @@ import com.valentinilk.shimmer.shimmer
 import io.ktor.utils.io.jvm.javaio.toByteReadChannel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -260,6 +262,18 @@ fun AutoPlaylistScreen(
     var showExportDialog by remember { mutableStateOf(false) }
     var collectionEntries by remember { mutableStateOf<List<CachedAudioEntity>>(emptyList()) }
     var collectionQuery by remember { mutableStateOf("") }
+    // Omar Music: downloads whose saved lyrics contain the query, and the artist chosen from the chips.
+    var lyricsMatches by remember { mutableStateOf(emptySet<String>()) }
+    var artistFilter by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(collectionQuery) {
+        val words = collectionQuery.trim()
+        if (words.length < LYRICS_SEARCH_MIN_CHARS) {
+            lyricsMatches = emptySet()
+            return@LaunchedEffect
+        }
+        delay(LYRICS_SEARCH_DEBOUNCE_MS)
+        lyricsMatches = withContext(Dispatchers.IO) { database.dao().lyricsIdsContaining(words).toSet() }
+    }
     var collectionDirection by remember(currentType) {
         mutableStateOf(
             Settings.shared
@@ -437,6 +451,8 @@ fun AutoPlaylistScreen(
             likedSongRecency = if (isLikedCollection) likedSongRecency else emptyList(),
             downloadFilter = downloadFilterState,
             cachedCustomOrder = if (currentType == "cached") savedCachedOrder else emptyList(),
+            lyricsMatches = lyricsMatches,
+            artistFilter = if (currentType == "downloaded") artistFilter else null,
         ).withSongSorting(
             locked = Settings.shared.playlistEditLock,
             listeningTimes = { listeningTimes },
@@ -1101,6 +1117,14 @@ fun AutoPlaylistScreen(
                                             Settings.shared.playlistEditLock = !enabled
                                         },
                                     )
+                                    if (currentType == "downloaded") {
+                                        DownloadArtistChips(
+                                            songs = songs,
+                                            selected = artistFilter,
+                                            onSelect = { artistFilter = it },
+                                            modifier = Modifier.padding(bottom = 8.dp),
+                                        )
+                                    }
                                 }
                             }
 
@@ -1339,3 +1363,7 @@ private fun Context.contentLength(uri: Uri): Long? =
     contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { cursor ->
         if (cursor.moveToFirst() && !cursor.isNull(0)) cursor.getLong(0).takeIf { it >= 0L } else null
     }
+
+// Omar Music: lyrics are searched from three letters on, once typing pauses.
+private const val LYRICS_SEARCH_MIN_CHARS = 3
+private const val LYRICS_SEARCH_DEBOUNCE_MS = 250L

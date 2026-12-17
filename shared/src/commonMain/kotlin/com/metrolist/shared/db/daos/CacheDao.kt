@@ -42,6 +42,10 @@ interface CacheDao {
     @Query("SELECT id FROM lyrics WHERE id IN (:ids)")
     suspend fun cachedLyricsIds(ids: List<String>): List<String>
 
+    // Omar Music: songs whose saved lyrics contain the words, for searching by a line of a song.
+    @Query("SELECT id FROM lyrics WHERE lyrics LIKE '%' || :words || '%' LIMIT 500")
+    suspend fun lyricsIdsContaining(words: String): List<String>
+
     @Transaction
     suspend fun cacheLyricsIfUnchanged(
         lyrics: LyricsEntity,

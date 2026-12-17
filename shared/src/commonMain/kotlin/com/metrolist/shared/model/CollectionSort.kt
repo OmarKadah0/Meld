@@ -68,6 +68,8 @@ fun List<SongItem>.presentCollection(
     direction: SortDirection = sort.defaultDirection,
     customOrder: List<String> = emptyList(),
     artistAliases: Map<String, String> = if (sort == CollectionSort.ARTIST) ArtistNameAliases.aliases else emptyMap(),
+    // Omar Music: songs the query matched some other way, such as by their lyrics.
+    alsoMatching: Set<String> = emptySet(),
     meta: (SongItem) -> CollectionMeta?,
 ): List<SongItem> {
     val normalized = query.trim().normalizeForSearch()
@@ -76,7 +78,7 @@ fun List<SongItem>.presentCollection(
             this
         } else {
             filter { song ->
-                song.matchesNormalizedSongQuery(normalized)
+                song.id in alsoMatching || song.matchesNormalizedSongQuery(normalized)
             }
         }
     if (sort == CollectionSort.MANUAL) {
@@ -101,12 +103,16 @@ fun List<SongItem>.presentCollection(
             }
 
             CollectionSort.ARTIST -> {
-                filtered.sortedBy { song ->
+                // Omar Music: each artist's songs stay together, newest first within the artist, so a new download
+                // goes to the top of its artist rather than of the whole list. The direction orders the artists only.
+                val artistKey = { song: SongItem ->
                     song.artists
                         .firstOrNull()
                         ?.let { ArtistNameAliases.resolve(artistAliases, it.id, it.name).lowercase() }
                         .orEmpty()
                 }
+                val byArtist = if (direction == SortDirection.DESCENDING) compareByDescending(artistKey) else compareBy(artistKey)
+                return filtered.sortedWith(byArtist.thenByDescending { meta(it)?.timestamp ?: 0L })
             }
 
             CollectionSort.SIZE -> {

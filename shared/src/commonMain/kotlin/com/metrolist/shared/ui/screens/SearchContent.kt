@@ -96,6 +96,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.meld.spotify.ui.SearchExtras
 import com.meld.spotify.ui.spotifySearchExtras
+import com.metrolist.shared.generated.resources.lyrics
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.clearing_search_history
 import com.metrolist.shared.generated.resources.explicit
@@ -1068,6 +1069,7 @@ private fun SearchResultsList(
                                 SearchFilter.PROFILE -> text.filterProfiles
                                 // A product name, the same in every language.
                                 SearchFilter.YOUTUBE -> filter.label
+                                SearchFilter.LYRICS -> stringResource(Res.string.lyrics)
                             }
                         },
                         allLabel = text.filterAll,

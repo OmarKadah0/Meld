@@ -392,6 +392,9 @@ enum class SearchFilter(
 
     // Omar Music: regular youtube.com search, answered by com.meld.youtube rather than YouTube Music.
     YOUTUBE("EgIQAQ%3D%3D", "YouTube"),
+
+    // Omar Music: songs found by a line of their lyrics, answered by com.meld.youtube.
+    LYRICS("EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D", "Lyrics"),
     ALBUM("EgWKAQIYAWoKEAkQChAFEAMQBA%3D%3D", "Albums"),
     ARTIST("EgWKAQIgAWoKEAkQChAFEAMQBA%3D%3D", "Artists"),
     FEATURED_PLAYLIST("EgeKAQQoADgBagwQDhAKEAMQBRAJEAQ%3D", "Playlists"),

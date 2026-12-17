@@ -1,5 +1,6 @@
 package com.metrolist.shared.api
 
+import com.meld.youtube.searchByLyrics
 import com.meld.youtube.searchYouTubeWeb
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.InnerTubeHttpException
@@ -1897,6 +1898,21 @@ class YouTubeRepository(
         if (filter == SearchFilter.YOUTUBE) {
             return if (continuation == null) searchYouTubeWeb(innerTube, query) else SearchResultPage(emptyList())
         }
+        if (filter == SearchFilter.LYRICS) {
+            if (continuation != null) return SearchResultPage(emptyList())
+            return searchByLyrics(
+                words = query,
+                database = databaseProvider(),
+                musicSongs = { words ->
+                    searchOperations
+                        .searchFiltered(words, SearchFilter.SONG, null, false)
+                        ?.items
+                        .orEmpty()
+                        .filterIsInstance<SongItem>()
+                },
+                webVideos = { words -> searchYouTubeWeb(innerTube, words).items.filterIsInstance<SongItem>() },
+            )
+        }
         val wasConnected = PlaybackNetworkStateStore.current.connected
         val remote =
             if (wasConnected) {
@@ -1923,7 +1939,7 @@ class YouTubeRepository(
                     SearchFilter.ALBUM -> it is AlbumItem
                     SearchFilter.ARTIST -> it is ArtistItem
                     SearchFilter.FEATURED_PLAYLIST, SearchFilter.COMMUNITY_PLAYLIST -> it is PlaylistItem
-                    SearchFilter.PODCAST, SearchFilter.PROFILE, SearchFilter.YOUTUBE -> false
+                    SearchFilter.PODCAST, SearchFilter.PROFILE, SearchFilter.YOUTUBE, SearchFilter.LYRICS -> false
                 }
             }
         return SearchResultPage(local, onlineSearchFailed = wasConnected, onlineSearchError = remote?.onlineSearchError)
