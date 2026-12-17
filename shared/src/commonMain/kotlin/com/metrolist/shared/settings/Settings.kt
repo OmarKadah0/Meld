@@ -184,6 +184,8 @@ import com.metrolist.shared.constants.MeldMobileAudioQualityKey
 import com.metrolist.shared.constants.MeldMobileSmallArtworkKey
 import com.metrolist.shared.constants.MeldMobileVideoKey
 import com.metrolist.shared.constants.MeldMonoKey
+import com.metrolist.shared.constants.MeldQuranSeparateKey
+import com.metrolist.shared.constants.MeldQuranThemeKey
 import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
 import com.metrolist.shared.constants.MeldReverbAmountKey
 import com.metrolist.shared.constants.MeldReverbRoomKey
@@ -490,6 +492,10 @@ class Settings(
     var meldDataUsageWifi by preference(MeldDataUsageWifiKey, 0L)
     var meldDataUsageLastTotal by preference(MeldDataUsageLastTotalKey, -1L)
     var meldDataUsageBoot by preference(MeldDataUsageBootKey, 0L)
+
+    // Omar Music: recitations of the Quran kept apart from songs, and an Islamic look while one plays.
+    var meldQuranSeparate by preference(MeldQuranSeparateKey, true)
+    var meldQuranTheme by preference(MeldQuranThemeKey, true)
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)

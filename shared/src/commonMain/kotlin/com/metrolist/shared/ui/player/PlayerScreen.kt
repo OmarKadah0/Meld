@@ -166,6 +166,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.meld.quran.QuranPlayerPattern
 import com.metrolist.shared.api.artwork.CanvasContentSource
 import com.metrolist.shared.api.lyrics.LyricsUtils
 import com.metrolist.shared.cast.CastState
@@ -1642,6 +1643,9 @@ fun PlayerScreen(
                             }
                         }
                     }
+
+                    // Omar Music: an Islamic pattern behind the player while a recitation plays.
+                    if (isPlayerContentVisible && !isInPipMode && !isFullscreen) QuranPlayerPattern(currentSong)
 
                     SharedTransitionLayout(
                         modifier =

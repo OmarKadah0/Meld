@@ -1,5 +1,6 @@
 package com.metrolist.android.viewmodels
 
+import com.meld.quran.Quran
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.collectionPlayCounts
 import com.metrolist.shared.db.entities.CachedAudioEntity
@@ -46,6 +47,8 @@ internal data class AutoPlaylistPresentationInput(
     // Omar Music: downloads whose lyrics contain the query, and the one artist to show.
     val lyricsMatches: Set<String> = emptySet(),
     val artistFilter: String? = null,
+    // Omar Music: recitations only (true) or songs only (false); a search looks through both.
+    val quranFilter: Boolean? = null,
     val artistAliases: Map<String, String> =
         if ((type == "cached" || type == "downloaded") && collectionSort == CollectionSort.ARTIST) {
             ArtistNameAliases.aliases
@@ -81,6 +84,8 @@ internal suspend fun prepareAutoPlaylistSongs(
                         if (type == "downloaded") {
                             downloadFilter.apply(songs).let { list ->
                                 artistFilter?.let { artist -> list.filter { song -> song.artists.any { it.name == artist } } } ?: list
+                            }.let { list ->
+                                quranFilter?.takeIf { query.isBlank() }?.let { quran -> list.filter { Quran.isQuran(it) == quran } } ?: list
                             }
                         } else {
                             songs

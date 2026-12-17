@@ -60,6 +60,7 @@ import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.meld.quran.QuranMode
 import com.metrolist.android.App
 import com.metrolist.android.MainActivity
 import com.meld.android.local.localFileResource
@@ -753,6 +754,7 @@ class MusicService :
         }
         ShakeToSkip.start(this, serviceScope, player.isPlaying) { media3Player?.seekToNext() }
         BoostPerOutput.start(this, serviceScope)
+        serviceScope.launch { player.currentSong.collect { QuranMode.update(it) } }
         syncPlayback =
             AndroidDeviceConnectPlayback(
                 player = player,

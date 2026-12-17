@@ -2,6 +2,7 @@ package com.metrolist.android.playback
 
 import android.content.Context
 import androidx.media3.common.Player
+import com.meld.quran.QuranSeparation
 import com.meld.spotify.playback.spotifySourcePending
 import com.metrolist.android.R
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
@@ -556,7 +557,7 @@ internal class AndroidQueueCoordinator(
     }
 
     private fun appendPlaylistSongs(songs: List<SongItem>) {
-        player.appendPlaylistSongs(songs)
+        player.appendPlaylistSongs(QuranSeparation.likeCurrent(songs, player.currentSong.value))
         queuedSongIds.addAll(songs.map(SongItem::id))
         onSave()
     }
@@ -937,7 +938,7 @@ internal class AndroidQueueCoordinator(
 
         transitions.cancelNextTrackPreload()
         generatedIndices.asReversed().forEach(player::removeQueueItem)
-        player.addToQueue(additions)
+        player.addToQueue(QuranSeparation.likeCurrent(additions, player.currentSong.value))
         recommendationHistory.remember(additions)
         queuedSongIds.clear()
         queuedSongIds.addAll(player.songQueue.value.map(SongItem::id))
@@ -1213,7 +1214,7 @@ internal class AndroidQueueCoordinator(
             }
 
         transitions.cancelNextTrackPreload()
-        player.addToQueue(toQueue + toSuggest)
+        player.addToQueue(QuranSeparation.likeCurrent(toQueue + toSuggest, player.currentSong.value))
         recommendationHistory.remember(rawAdditions)
         queuedSongIds.clear()
         queuedSongIds.addAll(player.songQueue.value.map(SongItem::id))

@@ -262,4 +262,9 @@
     <string name="meld_sound_effects_page_description">Normalization, volume booster, karaoke and reverb</string>
     <string name="meld_glass_display_page">Glass and display</string>
     <string name="meld_glass_display_page_description">Glass material, refresh rate and deep dark</string>
+    <string name="meld_quran">Holy Quran</string>
+    <string name="meld_quran_separate">Keep the Quran apart from songs</string>
+    <string name="meld_quran_separate_description">Recitations and songs never play in one queue, and reciters are shown apart from singers in the downloads</string>
+    <string name="meld_quran_theme">Islamic look while the Quran plays</string>
+    <string name="meld_quran_theme_description">Green and gold colors, with a pattern of eight-pointed stars behind the player</string>
 </resources>

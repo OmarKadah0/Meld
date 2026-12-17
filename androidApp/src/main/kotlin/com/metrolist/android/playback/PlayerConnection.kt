@@ -9,6 +9,7 @@ import android.os.IBinder
 import android.widget.Toast
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.media3.common.Player
+import com.meld.quran.QuranSeparation
 import com.metrolist.android.R
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.deviceconnect.toDeviceConnectRepeatMode
@@ -1014,7 +1015,7 @@ class PlayerConnection(
         if (playableSongs.isEmpty()) return
         playQueue(
             playableSongs,
-            playableSongs.indices.random(),
+            QuranSeparation.shuffleStart(playableSongs),
             queueTitle,
             finite,
             shuffleModeEnabled = true,
@@ -1034,6 +1035,10 @@ class PlayerConnection(
         songsOnly: Boolean = false,
         startVideo: Boolean = false,
     ) {
+        // Omar Music: a recitation and songs do not share a queue.
+        QuranSeparation.separate(songs, startIndex)?.let { (kept, index) ->
+            return playQueue(kept, index, queueTitle, finite, shuffleModeEnabled, playlistPage, songsOnly, startVideo)
+        }
         Settings.shared.pendingContinuePlayback = false
         if (songs.any { it.isUnavailable }) {
             val queue = MusicQueue().apply { setQueue(songs, startIndex) }

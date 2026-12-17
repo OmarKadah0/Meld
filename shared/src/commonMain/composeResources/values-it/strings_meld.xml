@@ -243,4 +243,9 @@
     <string name="meld_sound_effects_page_description">Normalizzazione, amplificazione del volume, karaoke e riverbero</string>
     <string name="meld_glass_display_page">Vetro e display</string>
     <string name="meld_glass_display_page_description">Materiale vetro, frequenza di aggiornamento e scuro profondo</string>
+    <string name="meld_quran">Sacro Corano</string>
+    <string name="meld_quran_separate">Tieni il Corano separato dai brani</string>
+    <string name="meld_quran_separate_description">Recitazioni e brani non vengono mai riprodotti nella stessa coda, e nei download i recitatori sono separati dai cantanti</string>
+    <string name="meld_quran_theme">Aspetto islamico durante il Corano</string>
+    <string name="meld_quran_theme_description">Colori verde e oro, con un motivo di stelle a otto punte dietro il lettore</string>
 </resources>

@@ -5,6 +5,8 @@
 
 package com.metrolist.android.ui.theme
 
+import com.meld.quran.quran
+import com.meld.quran.rememberQuranThemeActive
 import com.meld.ui.deepDark
 import android.app.UiModeManager
 import android.content.Context
@@ -152,9 +154,13 @@ fun MetrolistTheme(
         }
 
     val deepDark = Settings.shared.meldDeepDark
+    val quranTheme = rememberQuranThemeActive()
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, deepDark) {
-            if (darkTheme && pureBlack) {
+        remember(baseColorScheme, pureBlack, darkTheme, deepDark, quranTheme) {
+            if (quranTheme) {
+                val black = darkTheme && pureBlack
+                (if (black) baseColorScheme.pureBlack() else baseColorScheme).quran(darkTheme, pureBlack = black)
+            } else if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
             } else if (darkTheme && deepDark) {
                 baseColorScheme.deepDark()
@@ -171,7 +177,8 @@ fun MetrolistTheme(
         onDispose { }
     }
 
-    CompositionLocalProvider(LocalPlayerDarkThemeColorScheme provides playerDarkColorScheme) {
+    val playerColors = remember(playerDarkColorScheme, quranTheme) { if (quranTheme) playerDarkColorScheme.quran(true) else playerDarkColorScheme }
+    CompositionLocalProvider(LocalPlayerDarkThemeColorScheme provides playerColors) {
         MaterialExpressiveTheme(
             colorScheme = animatedColorScheme,
             typography = getAppTypography(),

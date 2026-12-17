@@ -233,4 +233,9 @@
     <string name="meld_sound_effects_page_description">音量标准化、音量增强、卡拉 OK 和混响</string>
     <string name="meld_glass_display_page">玻璃与显示</string>
     <string name="meld_glass_display_page_description">玻璃材质、刷新率和深邃暗色</string>
+    <string name="meld_quran">古兰经</string>
+    <string name="meld_quran_separate">将古兰经与歌曲分开</string>
+    <string name="meld_quran_separate_description">诵读与歌曲不会在同一队列中播放，下载中的诵读者与歌手分开显示</string>
+    <string name="meld_quran_theme">播放古兰经时使用伊斯兰风格</string>
+    <string name="meld_quran_theme_description">绿色与金色配色，播放器背后带有八角星图案</string>
 </resources>

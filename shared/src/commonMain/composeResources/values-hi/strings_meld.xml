@@ -238,4 +238,9 @@
     <string name="meld_sound_effects_page_description">नॉर्मलाइज़ेशन, वॉल्यूम बूस्टर, कराओके और रिवर्ब</string>
     <string name="meld_glass_display_page">ग्लास और डिस्प्ले</string>
     <string name="meld_glass_display_page_description">ग्लास मटीरियल, रिफ़्रेश रेट और गहरा डार्क</string>
+    <string name="meld_quran">पवित्र क़ुरआन</string>
+    <string name="meld_quran_separate">क़ुरआन को गानों से अलग रखें</string>
+    <string name="meld_quran_separate_description">तिलावत और गाने कभी एक कतार में नहीं बजते, और डाउनलोड में क़ारी गायकों से अलग दिखते हैं</string>
+    <string name="meld_quran_theme">क़ुरआन चलते समय इस्लामी रूप</string>
+    <string name="meld_quran_theme_description">हरे और सुनहरे रंग, प्लेयर के पीछे आठ कोनों वाले सितारों का पैटर्न</string>
 </resources>

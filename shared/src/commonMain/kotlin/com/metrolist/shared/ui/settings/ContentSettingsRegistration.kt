@@ -243,6 +243,23 @@ internal fun SettingsUiRegistryBuilder.registerContentSettings(host: SharedSetti
                 }
             }
         }
+        // Omar Music: recitations of the Quran apart from songs, and the look of the app while one plays.
+        if (host.platform == SettingsPlatform.ANDROID) {
+            group("meldQuran", stringResource(Res.string.meld_quran)) {
+                switch(
+                    id = "meldQuranSeparate",
+                    title = stringResource(Res.string.meld_quran_separate),
+                    description = stringResource(Res.string.meld_quran_separate_description),
+                    checked = settings.meldQuranSeparate,
+                ) { settings.meldQuranSeparate = it }
+                switch(
+                    id = "meldQuranTheme",
+                    title = stringResource(Res.string.meld_quran_theme),
+                    description = stringResource(Res.string.meld_quran_theme_description),
+                    checked = settings.meldQuranTheme,
+                ) { settings.meldQuranTheme = it }
+            }
+        }
         val songShareLinkChoices =
             listOf(
                 SettingsChoice(SongShareLink.YOUTUBE_MUSIC.name, stringResource(Res.string.youtube_music)),

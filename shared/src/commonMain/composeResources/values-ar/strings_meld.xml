@@ -258,4 +258,9 @@
     <string name="meld_sound_effects_page_description">توحيد مستوى الصوت ومعزّز الصوت والكاريوكي والصدى</string>
     <string name="meld_glass_display_page">الزجاج والعرض</string>
     <string name="meld_glass_display_page_description">مادة الزجاج ومعدل التحديث والداكن العميق</string>
+    <string name="meld_quran">القرآن الكريم</string>
+    <string name="meld_quran_separate">فصل القرآن عن الأغاني</string>
+    <string name="meld_quran_separate_description">لا تُشغَّل التلاوات والأغاني في قائمة انتظار واحدة أبدًا، ويظهر القرّاء منفصلين عن المطربين في التنزيلات</string>
+    <string name="meld_quran_theme">طابع إسلامي أثناء تشغيل القرآن</string>
+    <string name="meld_quran_theme_description">ألوان خضراء وذهبية مع نقش نجوم ثمانية خلف المشغّل</string>
 </resources>
