@@ -99,12 +99,9 @@ internal object ResumeAfterOtherApps {
         )
     }
 
+    // The system reports only playback that is active, so any entry left is someone playing.
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun List<AudioPlaybackConfiguration>.anyOtherSound(): Boolean =
-        any { config ->
-            val active = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || config.isActive
-            active && config.audioAttributes.usage !in IGNORED_USAGES
-        }
+    private fun List<AudioPlaybackConfiguration>.anyOtherSound(): Boolean = any { it.audioAttributes.usage !in IGNORED_USAGES }
 
     private fun AudioManager.hasHeadphones(): Boolean =
         getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type in HEADPHONE_TYPES }
