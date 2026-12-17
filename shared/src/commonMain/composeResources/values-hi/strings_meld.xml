@@ -203,4 +203,9 @@
     <string name="meld_duplicates_deleted">%1$d कॉपी हटाई गईं।</string>
     <string name="meld_deep_dark">गहरी डार्क थीम</string>
     <string name="meld_deep_dark_description">डार्क मोड में पेज को लगभग काला रखता है ताकि आर्टवर्क उभरे, और कार्ड व मेन्यू फिर भी ऊपर दिखें।</string>
+    <string name="meld_sound_modes">साउंड मोड</string>
+    <string name="meld_mode_normal">सामान्य</string>
+    <string name="meld_mode_slowed_reverb">धीमा + रिवर्ब</string>
+    <string name="meld_mode_nightcore">नाइटकोर</string>
+    <string name="meld_mode_concert">कॉन्सर्ट हॉल</string>
 </resources>

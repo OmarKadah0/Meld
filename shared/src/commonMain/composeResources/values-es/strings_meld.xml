@@ -208,4 +208,9 @@
     <string name="meld_duplicates_deleted">Se eliminaron %1$d copias.</string>
     <string name="meld_deep_dark">Tema oscuro profundo</string>
     <string name="meld_deep_dark_description">En modo oscuro deja la página casi negra para que las portadas resalten, con tarjetas y menús aún elevados.</string>
+    <string name="meld_sound_modes">Modos de sonido</string>
+    <string name="meld_mode_normal">Normal</string>
+    <string name="meld_mode_slowed_reverb">Lento + reverberación</string>
+    <string name="meld_mode_nightcore">Nightcore</string>
+    <string name="meld_mode_concert">Sala de conciertos</string>
 </resources>

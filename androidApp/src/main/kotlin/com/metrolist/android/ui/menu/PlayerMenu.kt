@@ -7,6 +7,7 @@
 
 package com.metrolist.android.ui.menu
 
+import com.meld.audio.SoundModeChips
 import com.meld.audio.VolumeBoostSlider
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -234,7 +235,14 @@ fun PlayerMenu(
                             varispeed = Settings.shared.varispeed,
                             rememberProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
                             initialAutoEqSearch = searchAutoEq,
-                            extraContent = { VolumeBoostSlider() },
+                            extraContent = {
+                                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    if (!isInListenTogetherRoom) {
+                                        SoundModeChips(playbackSpeed, playbackPitch, onPlaybackSpeedChange, onPlaybackPitchChange)
+                                    }
+                                    VolumeBoostSlider()
+                                }
+                            },
                         ) { onBack ->
                             TempoPitchControls(
                                 speed = playbackSpeed,

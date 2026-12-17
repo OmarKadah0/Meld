@@ -208,4 +208,9 @@
     <string name="meld_duplicates_deleted">%1$d copie eliminate.</string>
     <string name="meld_deep_dark">Tema scuro profondo</string>
     <string name="meld_deep_dark_description">In modalità scura mantiene la pagina quasi nera, così le copertine risaltano, con schede e menu ancora in rilievo.</string>
+    <string name="meld_sound_modes">Modalità audio</string>
+    <string name="meld_mode_normal">Normale</string>
+    <string name="meld_mode_slowed_reverb">Rallentato + riverbero</string>
+    <string name="meld_mode_nightcore">Nightcore</string>
+    <string name="meld_mode_concert">Sala da concerto</string>
 </resources>

@@ -198,4 +198,9 @@
     <string name="meld_duplicates_deleted">已删除 %1$d 个副本。</string>
     <string name="meld_deep_dark">深邃深色主题</string>
     <string name="meld_deep_dark_description">在深色模式下让页面接近黑色，使封面更突出，卡片和菜单仍保持层次。</string>
+    <string name="meld_sound_modes">音效模式</string>
+    <string name="meld_mode_normal">正常</string>
+    <string name="meld_mode_slowed_reverb">慢速 + 混响</string>
+    <string name="meld_mode_nightcore">Nightcore</string>
+    <string name="meld_mode_concert">音乐厅</string>
 </resources>

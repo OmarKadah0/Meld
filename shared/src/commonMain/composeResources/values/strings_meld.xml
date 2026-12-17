@@ -227,4 +227,9 @@
     <string name="meld_duplicates_deleted">Deleted %1$d copies.</string>
     <string name="meld_deep_dark">Deep dark theme</string>
     <string name="meld_deep_dark_description">In dark mode, keeps the page close to black so artwork stands out, with cards and menus still lifted above it.</string>
+    <string name="meld_sound_modes">Sound modes</string>
+    <string name="meld_mode_normal">Normal</string>
+    <string name="meld_mode_slowed_reverb">Slowed + reverb</string>
+    <string name="meld_mode_nightcore">Nightcore</string>
+    <string name="meld_mode_concert">Concert hall</string>
 </resources>
