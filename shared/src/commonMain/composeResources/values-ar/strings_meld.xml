@@ -263,4 +263,21 @@
     <string name="meld_quran_separate_description">لا تُشغَّل التلاوات والأغاني في قائمة انتظار واحدة أبدًا، ويظهر القرّاء منفصلين عن المطربين في التنزيلات</string>
     <string name="meld_quran_theme">طابع إسلامي أثناء تشغيل القرآن</string>
     <string name="meld_quran_theme_description">ألوان خضراء وذهبية مع نقش نجوم ثمانية خلف المشغّل</string>
+    <string name="meld_ab_repeat">تكرار مقطع</string>
+    <string name="meld_ab_repeat_description">كرّر جزءًا لتتعلّمه أو تحفظه</string>
+    <string name="meld_ab_set_start">حدّد البداية</string>
+    <string name="meld_ab_set_end">حدّد النهاية</string>
+    <string name="meld_ab_times">عدد المرات</string>
+    <string name="meld_ab_forever">بلا توقف</string>
+    <string name="meld_ab_play">كرّر</string>
+    <string name="meld_ab_stop">إيقاف التكرار</string>
+    <string name="meld_ab_round">المرة %1$d من %2$d</string>
+    <string name="meld_ab_round_endless">المرة %1$d</string>
+    <string name="meld_resume_long_items">استكمال التسجيلات الطويلة</string>
+    <string name="meld_resume_long_items_description">تكمل التلاوات والبودكاست والمزجات الأطول من 15 دقيقة من حيث توقفت</string>
+    <string name="meld_kahf_reminder">تذكير الجمعة بسورة الكهف</string>
+    <string name="meld_kahf_reminder_description">إشعار صباح يوم الجمعة. اضغط عليه للاستماع</string>
+    <string name="meld_kahf_notification_title">جمعة مباركة</string>
+    <string name="meld_kahf_notification_text">حان وقت الاستماع إلى سورة الكهف</string>
+    <string name="meld_reminders_channel">التذكيرات</string>
 </resources>

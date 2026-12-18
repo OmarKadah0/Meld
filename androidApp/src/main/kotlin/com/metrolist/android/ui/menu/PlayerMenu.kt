@@ -7,6 +7,8 @@
 
 package com.metrolist.android.ui.menu
 
+import com.meld.android.playback.AbRepeat
+import com.meld.android.playback.AbRepeatDialog
 import com.meld.audio.SoundModeChips
 import com.meld.audio.VolumeBoostSlider
 import android.widget.Toast
@@ -77,6 +79,8 @@ import com.metrolist.shared.generated.resources.disliked_song
 import com.metrolist.shared.generated.resources.download_not_found
 import com.metrolist.shared.generated.resources.equalizer
 import com.metrolist.shared.generated.resources.listen_together
+import com.metrolist.shared.generated.resources.meld_ab_repeat
+import com.metrolist.shared.generated.resources.meld_ab_repeat_description
 import com.metrolist.shared.generated.resources.music_video_quality_auto
 import com.metrolist.shared.generated.resources.music_video_quality_resolution
 import com.metrolist.shared.generated.resources.music_video_resolution
@@ -198,6 +202,19 @@ fun PlayerMenu(
     var showEqualizer by remember { mutableStateOf(false) }
     val playerSession = LocalPlayerSession.current
     var showSleepTimer by remember { mutableStateOf(false) }
+    var showAbRepeat by remember { mutableStateOf(false) }
+    val abLoop by AbRepeat.loop.collectAsState()
+    if (showAbRepeat) {
+        AbRepeatDialog(
+            songId = currentSong?.id,
+            position = { playerConnection?.currentPosition?.value ?: 0L },
+            onSeek = { playerConnection?.seekTo(it) },
+            onDismiss = {
+                showAbRepeat = false
+                onDismiss()
+            },
+        )
+    }
     if (playerSession != null) {
         PopupVisibility(visible = showSleepTimer) {
             val timerState by playerSession.sleepTimerState.collectAsState()
@@ -602,6 +619,15 @@ fun PlayerMenu(
                                                 }
                                             }),
                                             tempoPitchMenuAction(Settings.shared.varispeed) { showPlaybackSpeed = true },
+                                            currentSong?.takeUnless { isGuest }?.let {
+                                                PlayerMenuAction(
+                                                    icon = MetrolistIcons.Outlined.RepeatOne,
+                                                    title = stringResource(Res.string.meld_ab_repeat),
+                                                    description = stringResource(Res.string.meld_ab_repeat_description),
+                                                    selected = abLoop?.songId == it.id,
+                                                    onClick = { showAbRepeat = true },
+                                                )
+                                            },
                                             playerSession?.takeUnless { isGuest }?.let {
                                                 PlayerMenuAction(
                                                     icon = MetrolistIcons.Outlined.Bedtime,

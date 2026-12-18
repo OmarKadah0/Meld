@@ -34,6 +34,7 @@ import coil3.SingletonImageLoader
 import com.meld.android.download.relinkFolderDownloads
 import com.meld.android.meldModule
 import com.meld.android.network.MeteredNetworkWatch
+import com.meld.android.quran.KahfReminder
 import com.metrolist.android.backup.BackupRestoreManager
 import com.metrolist.android.carlights.CarLights
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
@@ -521,6 +522,7 @@ class App :
         get<CoroutineScope>().launch(Dispatchers.IO) {
             if (get<SongDownloadManager>().hasRunnableDownloads()) DownloadService.start(this@App)
         }
+        KahfReminder.schedule(this)
         MeteredNetworkWatch.start(this, get()) {
             get<CoroutineScope>().launch(Dispatchers.IO) {
                 if (get<SongDownloadManager>().hasRunnableDownloads()) DownloadService.start(this@App)

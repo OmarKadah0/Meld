@@ -178,6 +178,8 @@ import com.metrolist.shared.constants.MeldGlassLiteKey
 import com.metrolist.shared.constants.MeldGlassRefractionKey
 import com.metrolist.shared.constants.MeldGlassTintKey
 import com.metrolist.shared.constants.MeldHighRefreshRateKey
+import com.metrolist.shared.constants.MeldKahfReminderKey
+import com.metrolist.shared.constants.MeldKahfReminderLastKey
 import com.metrolist.shared.constants.MeldKaraokeEnabledKey
 import com.metrolist.shared.constants.MeldKaraokeStrengthKey
 import com.metrolist.shared.constants.MeldMobileAudioQualityKey
@@ -187,6 +189,8 @@ import com.metrolist.shared.constants.MeldMonoKey
 import com.metrolist.shared.constants.MeldQuranSeparateKey
 import com.metrolist.shared.constants.MeldQuranThemeKey
 import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
+import com.metrolist.shared.constants.MeldResumeLongItemsKey
+import com.metrolist.shared.constants.MeldResumePositionsKey
 import com.metrolist.shared.constants.MeldReverbAmountKey
 import com.metrolist.shared.constants.MeldReverbRoomKey
 import com.metrolist.shared.constants.MeldShakeToSkipKey
@@ -496,6 +500,14 @@ class Settings(
     // Omar Music: recitations of the Quran kept apart from songs, and an Islamic look while one plays.
     var meldQuranSeparate by preference(MeldQuranSeparateKey, true)
     var meldQuranTheme by preference(MeldQuranThemeKey, true)
+
+    // Omar Music: a reminder on Friday to listen to Surat Al-Kahf, and the day it was last shown (Android).
+    var meldKahfReminder by preference(MeldKahfReminderKey, true)
+    var meldKahfReminderLast by preference(MeldKahfReminderLastKey, "")
+
+    // Omar Music: long recordings carry on where they were left, and where that was (Android).
+    var meldResumeLongItems by preference(MeldResumeLongItemsKey, true)
+    var meldResumePositions by preference(MeldResumePositionsKey, "")
 
     // Omar Music: the glass material of floating surfaces.
     var meldGlassEnabled by preference(MeldGlassEnabledKey, true)

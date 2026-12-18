@@ -248,4 +248,21 @@
     <string name="meld_quran_separate_description">Recitazioni e brani non vengono mai riprodotti nella stessa coda, e nei download i recitatori sono separati dai cantanti</string>
     <string name="meld_quran_theme">Aspetto islamico durante il Corano</string>
     <string name="meld_quran_theme_description">Colori verde e oro, con un motivo di stelle a otto punte dietro il lettore</string>
+    <string name="meld_ab_repeat">Ripetizione A-B</string>
+    <string name="meld_ab_repeat_description">Ripeti una parte per impararla o memorizzarla</string>
+    <string name="meld_ab_set_start">Imposta inizio</string>
+    <string name="meld_ab_set_end">Imposta fine</string>
+    <string name="meld_ab_times">Volte</string>
+    <string name="meld_ab_forever">Senza fine</string>
+    <string name="meld_ab_play">Ripeti</string>
+    <string name="meld_ab_stop">Interrompi ripetizione</string>
+    <string name="meld_ab_round">Giro %1$d di %2$d</string>
+    <string name="meld_ab_round_endless">Giro %1$d</string>
+    <string name="meld_resume_long_items">Riprendi le registrazioni lunghe</string>
+    <string name="meld_resume_long_items_description">Recitazioni, podcast e mix più lunghi di 15 minuti riprendono da dove ti eri fermato</string>
+    <string name="meld_kahf_reminder">Promemoria del venerdì per la Sura Al-Kahf</string>
+    <string name="meld_kahf_reminder_description">Una notifica il venerdì mattina. Toccala per ascoltare</string>
+    <string name="meld_kahf_notification_title">Jumu'ah Mubarak</string>
+    <string name="meld_kahf_notification_text">È il momento di ascoltare la Sura Al-Kahf</string>
+    <string name="meld_reminders_channel">Promemoria</string>
 </resources>

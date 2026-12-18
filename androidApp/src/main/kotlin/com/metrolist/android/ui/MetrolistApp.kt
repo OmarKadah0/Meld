@@ -161,6 +161,7 @@ import androidx.navigationevent.compose.NavigationEventDispatcherOwnerHostDefaul
 import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.meld.android.quran.KahfReminder
 import com.meld.android.spotify.spotifyEntries
 import com.meld.spotify.ui.SpotifyPlaylistPickerHost
 import com.metrolist.android.App
@@ -1223,6 +1224,11 @@ fun MetrolistApp(
 
                     LaunchedEffect(incomingIntent) {
                         val intent = incomingIntent ?: return@LaunchedEffect
+                        if (intent.action == KahfReminder.ACTION_PLAY) {
+                            onIncomingIntentConsumed(intent)
+                            KahfReminder.play(database, playerConnection)
+                            return@LaunchedEffect
+                        }
                         if (intent.action == MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) {
                             playerConnection.playFromSearch(
                                 voiceSearchRequest(intent.getStringExtra(SearchManager.QUERY).orEmpty(), intent.extras),

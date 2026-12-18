@@ -258,6 +258,12 @@ internal fun SettingsUiRegistryBuilder.registerContentSettings(host: SharedSetti
                     description = stringResource(Res.string.meld_quran_theme_description),
                     checked = settings.meldQuranTheme,
                 ) { settings.meldQuranTheme = it }
+                switch(
+                    id = "meldKahfReminder",
+                    title = stringResource(Res.string.meld_kahf_reminder),
+                    description = stringResource(Res.string.meld_kahf_reminder_description),
+                    checked = settings.meldKahfReminder,
+                ) { settings.meldKahfReminder = it }
             }
         }
         val songShareLinkChoices =

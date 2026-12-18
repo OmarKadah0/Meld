@@ -267,4 +267,21 @@
     <string name="meld_quran_separate_description">Recitations and songs never play in one queue, and reciters are shown apart from singers in the downloads</string>
     <string name="meld_quran_theme">Islamic look while the Quran plays</string>
     <string name="meld_quran_theme_description">Green and gold colors, with a pattern of eight-pointed stars behind the player</string>
+    <string name="meld_ab_repeat">A-B repeat</string>
+    <string name="meld_ab_repeat_description">Repeat a part to learn it or memorize it</string>
+    <string name="meld_ab_set_start">Set start</string>
+    <string name="meld_ab_set_end">Set end</string>
+    <string name="meld_ab_times">Times</string>
+    <string name="meld_ab_forever">Endless</string>
+    <string name="meld_ab_play">Repeat</string>
+    <string name="meld_ab_stop">Stop repeating</string>
+    <string name="meld_ab_round">Round %1$d of %2$d</string>
+    <string name="meld_ab_round_endless">Round %1$d</string>
+    <string name="meld_resume_long_items">Resume long recordings</string>
+    <string name="meld_resume_long_items_description">Recitations, podcasts and mixes longer than 15 minutes carry on where you stopped</string>
+    <string name="meld_kahf_reminder">Friday reminder for Surat Al-Kahf</string>
+    <string name="meld_kahf_reminder_description">A notification on Friday morning. Tap it to listen</string>
+    <string name="meld_kahf_notification_title">Jumu'ah Mubarak</string>
+    <string name="meld_kahf_notification_text">Time to listen to Surat Al-Kahf</string>
+    <string name="meld_reminders_channel">Reminders</string>
 </resources>

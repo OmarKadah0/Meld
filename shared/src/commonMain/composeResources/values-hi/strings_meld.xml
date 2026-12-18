@@ -243,4 +243,21 @@
     <string name="meld_quran_separate_description">तिलावत और गाने कभी एक कतार में नहीं बजते, और डाउनलोड में क़ारी गायकों से अलग दिखते हैं</string>
     <string name="meld_quran_theme">क़ुरआन चलते समय इस्लामी रूप</string>
     <string name="meld_quran_theme_description">हरे और सुनहरे रंग, प्लेयर के पीछे आठ कोनों वाले सितारों का पैटर्न</string>
+    <string name="meld_ab_repeat">A-B दोहराव</string>
+    <string name="meld_ab_repeat_description">किसी हिस्से को सीखने या याद करने के लिए दोहराएँ</string>
+    <string name="meld_ab_set_start">शुरुआत तय करें</string>
+    <string name="meld_ab_set_end">अंत तय करें</string>
+    <string name="meld_ab_times">बार</string>
+    <string name="meld_ab_forever">अनगिनत</string>
+    <string name="meld_ab_play">दोहराएँ</string>
+    <string name="meld_ab_stop">दोहराना बंद करें</string>
+    <string name="meld_ab_round">%2$d में से %1$d बार</string>
+    <string name="meld_ab_round_endless">%1$d बार</string>
+    <string name="meld_resume_long_items">लंबी रिकॉर्डिंग वहीं से चलाएँ</string>
+    <string name="meld_resume_long_items_description">15 मिनट से लंबी तिलावत, पॉडकास्ट और मिक्स वहीं से चलते हैं जहाँ आपने रोका था</string>
+    <string name="meld_kahf_reminder">सूरह अल-कहफ़ के लिए जुमे की याद</string>
+    <string name="meld_kahf_reminder_description">जुमे की सुबह एक सूचना। सुनने के लिए उस पर टैप करें</string>
+    <string name="meld_kahf_notification_title">जुमा मुबारक</string>
+    <string name="meld_kahf_notification_text">सूरह अल-कहफ़ सुनने का समय</string>
+    <string name="meld_reminders_channel">रिमाइंडर</string>
 </resources>

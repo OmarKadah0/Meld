@@ -414,6 +414,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 description = stringResource(Res.string.meld_smart_shuffle_description),
                 checked = settings.meldSmartShuffle,
             ) { settings.meldSmartShuffle = it }
+            if (host.platform == SettingsPlatform.ANDROID) {
+                switch(
+                    id = "meldResumeLongItems",
+                    title = stringResource(Res.string.meld_resume_long_items),
+                    description = stringResource(Res.string.meld_resume_long_items_description),
+                    checked = settings.meldResumeLongItems,
+                ) { settings.meldResumeLongItems = it }
+            }
             switch(
                 id = "persistentQueue",
                 title = stringResource(Res.string.persistent_queue),

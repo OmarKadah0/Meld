@@ -54,7 +54,9 @@ import androidx.media3.session.SessionResult
 import androidx.media3.session.SizeLimitedBitmapLoader
 import com.meld.android.download.startAutoDownloadOnPlay
 import com.meld.android.audio.BoostPerOutput
+import com.meld.android.playback.AbRepeat
 import com.meld.android.playback.ResumeAfterOtherApps
+import com.meld.android.playback.ResumeLongItems
 import com.meld.android.playback.ShakeToSkip
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.FutureCallback
@@ -755,6 +757,8 @@ class MusicService :
         ShakeToSkip.start(this, serviceScope, player.isPlaying) { media3Player?.seekToNext() }
         BoostPerOutput.start(this, serviceScope)
         serviceScope.launch { player.currentSong.collect { QuranMode.update(it) } }
+        ResumeLongItems.start(serviceScope, player)
+        AbRepeat.run(serviceScope, player)
         syncPlayback =
             AndroidDeviceConnectPlayback(
                 player = player,

@@ -25,6 +25,13 @@ object Quran {
         return texts.any { text -> MARKERS.any { text.containsWords(it) } || RECITERS.any { text.containsWords(it) } }
     }
 
+    /** Whether [song] is a recitation of Surat Al-Kahf. */
+    fun isAlKahf(song: SongItem): Boolean {
+        if (!isQuran(song)) return false
+        val title = normalize(song.title)
+        return KAHF.any { title.containsWords(it) }
+    }
+
     /** Whether an artist is a reciter: a known one, or a name that says so. */
     fun isReciter(artist: String): Boolean {
         val text = normalize(artist)
@@ -49,6 +56,8 @@ object Quran {
         }
         return out.toString().split(' ').filter(String::isNotEmpty).joinToString(" ")
     }
+
+    private val KAHF = listOf("الكهف", "كهف", "kahf", "al kahf", "alkahf", "kahfi").map(::normalize)
 
     // Words that only a recitation uses, already normalized.
     private val MARKERS =

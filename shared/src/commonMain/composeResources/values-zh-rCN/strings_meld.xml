@@ -238,4 +238,21 @@
     <string name="meld_quran_separate_description">诵读与歌曲不会在同一队列中播放，下载中的诵读者与歌手分开显示</string>
     <string name="meld_quran_theme">播放古兰经时使用伊斯兰风格</string>
     <string name="meld_quran_theme_description">绿色与金色配色，播放器背后带有八角星图案</string>
+    <string name="meld_ab_repeat">A-B 重复</string>
+    <string name="meld_ab_repeat_description">重复一段内容以学习或背诵</string>
+    <string name="meld_ab_set_start">设为开始</string>
+    <string name="meld_ab_set_end">设为结束</string>
+    <string name="meld_ab_times">次数</string>
+    <string name="meld_ab_forever">无限</string>
+    <string name="meld_ab_play">重复</string>
+    <string name="meld_ab_stop">停止重复</string>
+    <string name="meld_ab_round">第 %1$d 遍，共 %2$d 遍</string>
+    <string name="meld_ab_round_endless">第 %1$d 遍</string>
+    <string name="meld_resume_long_items">继续播放长录音</string>
+    <string name="meld_resume_long_items_description">超过 15 分钟的诵读、播客和混音会从上次停止的位置继续</string>
+    <string name="meld_kahf_reminder">周五山洞章提醒</string>
+    <string name="meld_kahf_reminder_description">周五上午发送通知，点按即可收听</string>
+    <string name="meld_kahf_notification_title">主麻吉庆</string>
+    <string name="meld_kahf_notification_text">该聆听山洞章了</string>
+    <string name="meld_reminders_channel">提醒</string>
 </resources>
