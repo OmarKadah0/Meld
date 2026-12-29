@@ -87,9 +87,6 @@ private data class Deletion(
     val failure: SpotifyError? = null,
 )
 
-/** Episodes, local files and removed tracks have no [SpotifyTrackItem.track]; Spotify marks the rest it cannot play. */
-val SpotifyTrackItem.playableTrack: SpotifyTrack? get() = track?.takeIf { it.playable != false }
-
 /**
  * A playlist, the liked songs, an album or an artist's top tracks. Without a [playback] the list
  * can still be browsed and [canPlay] is false. It lives as long as [scope], which is the screen's:
@@ -249,11 +246,11 @@ class SpotifyTracksViewModel(
 
     fun dismissFollowFailure() = follow.update { it.copy(failure = null) }
 
-    /** Every playable track of the list, loading the pages not shown yet first; throws a [SpotifyError]. */
-    suspend fun allTracks(): List<SpotifyTrack> = collection.tracks.loadAll().mapNotNull { it.playableTrack }
+    /** Every track of the list, loading the pages not shown yet first; throws a [SpotifyError]. */
+    suspend fun allTracks(): List<SpotifyTrack> = collection.tracks.loadAll().mapNotNull { it.track }
 
     /** Downloads every track of the list, loading the pages not shown yet first. */
-    fun downloadAll() = download { collection.tracks.loadAll().mapNotNull { it.playableTrack } }
+    fun downloadAll() = download { collection.tracks.loadAll().mapNotNull { it.track } }
 
     fun download(track: SpotifyTrack) = download { listOf(track) }
 
@@ -300,7 +297,7 @@ class SpotifyTracksViewModel(
     }
 
     /**
-     * Plays the loaded tracks from the entry at [itemIndex] (the first playable one when null); the
+     * Plays the loaded tracks from the entry at [itemIndex] (the first track when null); the
      * pages not loaded yet follow through `more`, so nothing waits for the whole list.
      */
     fun play(
@@ -309,10 +306,10 @@ class SpotifyTracksViewModel(
     ) {
         val pager = collection.tracks
         val items = pager.state.value.items
-        if (itemIndex != null && items.getOrNull(itemIndex)?.playableTrack == null) return
-        val tracks = items.mapNotNull { it.playableTrack }
+        if (itemIndex != null && items.getOrNull(itemIndex)?.track == null) return
+        val tracks = items.mapNotNull { it.track }
         if (tracks.isEmpty()) return
-        val start = items.take(itemIndex ?: 0).count { it.playableTrack != null }
+        val start = items.take(itemIndex ?: 0).count { it.track != null }
         val more = moreOf(pager, items)
         withLocalSongs { local -> playback?.play(tracks, start, title, then = local, source = queueSourceOf(type, id), more = more) }
     }
@@ -346,8 +343,8 @@ class SpotifyTracksViewModel(
         item: SpotifyTrackItem,
         title: String? = null,
     ) {
-        val start = item.playableTrack ?: return
-        val tracks = shown.mapNotNull { it.playableTrack }
+        val start = item.track ?: return
+        val tracks = shown.mapNotNull { it.track }
         playback?.play(tracks, tracks.indexOf(start).coerceAtLeast(0), title)
     }
 
@@ -366,7 +363,7 @@ class SpotifyTracksViewModel(
                     collection.tracks
                         .loadAll()
                         .arranged("", order)
-                        .mapNotNull { it.playableTrack }
+                        .mapNotNull { it.track }
                 if (tracks.isNotEmpty()) playback.play(tracks, 0, title, then = localSongs?.invoke().orEmpty())
             } catch (error: SpotifyError) {
                 // Already in the pager's state, where the list shows it with a retry.
@@ -380,7 +377,7 @@ class SpotifyTracksViewModel(
         preparingShuffle.value = true
         scope.launch {
             try {
-                val tracks = collection.tracks.loadAll().mapNotNull { it.playableTrack }
+                val tracks = collection.tracks.loadAll().mapNotNull { it.track }
                 if (tracks.isNotEmpty()) {
                     playback.play(tracks, tracks.indices.random(), title, shuffle = true, then = localSongs?.invoke().orEmpty(), source = queueSourceOf(type, id))
                 }
@@ -397,7 +394,7 @@ class SpotifyTracksViewModel(
         val playback = playback ?: return
         scope.launch {
             try {
-                val tracks = collection.tracks.loadAll().mapNotNull { it.playableTrack }
+                val tracks = collection.tracks.loadAll().mapNotNull { it.track }
                 if (tracks.isEmpty()) return@launch
                 if (next) playback.playNext(tracks) else playback.addToQueue(tracks)
                 SpotifyNotices.show(if (next) SpotifyNotice.PLAYING_NEXT else SpotifyNotice.QUEUED)
@@ -435,7 +432,7 @@ internal fun moreOf(
             // Continues after the last entry handed over, wherever an edit of the playlist has left it.
             val from = items.indexOfFirst { it === last }.takeIf { it >= 0 }?.plus(1) ?: taken.coerceAtMost(items.size)
             if (from < items.size) {
-                val tracks = items.drop(from).mapNotNull { it.playableTrack }
+                val tracks = items.drop(from).mapNotNull { it.track }
                 taken = items.size
                 last = items.last()
                 // A page of episodes or removed tracks is not the end of the list.

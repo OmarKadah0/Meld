@@ -53,7 +53,6 @@
     <string name="meld_spotify_loaded_of_total">Cargadas %1$d de %2$d.</string>
     <string name="meld_spotify_item_unavailable">Elemento no disponible</string>
     <string name="meld_spotify_item_unavailable_description">Episodio, archivo local o canción eliminada</string>
-    <string name="meld_spotify_track_unavailable">No disponible en Spotify</string>
     <string name="meld_spotify_popular">Populares</string>
     <string name="meld_spotify_preparing_shuffle">Cargando todas las canciones para la reproducción aleatoria…</string>
     <string name="meld_spotify_likes">Canciones que te gustan</string>

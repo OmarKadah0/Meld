@@ -84,7 +84,7 @@ class SpotifyInAuto(
         if (!songId.startsWith(TRACK)) return false
         val pager = collection.tracks
         val items = pager.state.value.items
-        val tracks = items.mapNotNull { it.playableTrack }
+        val tracks = items.mapNotNull { it.track }
         val start = tracks.indexOfFirst { it.id == songId.removePrefix(TRACK) }
         // Not among the tracks any more: the list changed under the car. Taken, so the app does not play the stand-in.
         if (start >= 0) playback.play(tracks, start, collection.info.value?.title, source = queueSource(listId), more = moreOf(pager, items))
@@ -100,7 +100,7 @@ class SpotifyInAuto(
         val playback = playback ?: return false
         if (!songId.startsWith(TRACK)) return false
         collection.tracks.state.value.items
-            .firstNotNullOfOrNull { item -> item.playableTrack?.takeIf { it.id == songId.removePrefix(TRACK) } }
+            .firstNotNullOfOrNull { item -> item.track?.takeIf { it.id == songId.removePrefix(TRACK) } }
             ?.let { playback.addToQueue(listOf(it)) }
         return true
     }
@@ -119,13 +119,13 @@ class SpotifyInAuto(
             else -> null
         }
 
-    /** As many pages as it takes for [MAX_TRACKS] playable tracks, not the whole list. */
+    /** As many pages as it takes for [MAX_TRACKS] tracks, not the whole list. */
     private suspend fun firstTracks(collection: SpotifyCollection): List<SpotifyTrack> {
         while (true) {
             val state = collection.tracks.state.value
-            val playable = state.items.mapNotNull { it.playableTrack }
-            if (playable.size >= MAX_TRACKS || state.complete) return playable.take(MAX_TRACKS)
-            if (!collection.tracks.next()) return collection.tracks.state.value.items.mapNotNull { it.playableTrack }.take(MAX_TRACKS)
+            val tracks = state.items.mapNotNull { it.track }
+            if (tracks.size >= MAX_TRACKS || state.complete) return tracks.take(MAX_TRACKS)
+            if (!collection.tracks.next()) return collection.tracks.state.value.items.mapNotNull { it.track }.take(MAX_TRACKS)
         }
     }
 

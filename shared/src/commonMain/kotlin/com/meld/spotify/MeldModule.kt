@@ -6,7 +6,6 @@ import com.metrolist.shared.generated.resources.meld_mix_unplayed_likes
 import com.metrolist.shared.generated.resources.meld_mix_of_artist
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.db.historySongStatistics
-import com.meld.spotify.library.playableTrack
 import com.meld.spotify.library.SpotifyCollectionType
 import com.meld.spotify.library.SpotifyMixTitles
 import com.meld.spotify.library.PlayedSong
@@ -204,7 +203,7 @@ fun meldModule(
                 likedTracks = { atMost ->
                     val liked = get<SpotifyLibraryStore>().collection(SpotifyCollectionType.LIKED, "").tracks
                     while (liked.state.value.items.size < atMost && !liked.state.value.complete && liked.next()) Unit
-                    liked.state.value.items.mapNotNull { it.playableTrack }.take(atMost)
+                    liked.state.value.items.mapNotNull { it.track }.take(atMost)
                 },
                 // Played here: the track was matched to a song, and that song is in the listening history.
                 playedHere = { tracks ->

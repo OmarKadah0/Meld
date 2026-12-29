@@ -5,7 +5,6 @@ import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.SpotifyError
 import com.meld.spotify.library.SpotifyCollectionType
 import com.meld.spotify.library.SpotifyLibraryStore
-import com.meld.spotify.library.playableTrack
 import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -82,7 +81,7 @@ class SpotifyKeptDownloads(
                         .collection(type, key.substringAfter(':'))
                         .tracks
                         .loadAll()
-                        .mapNotNull { it.playableTrack }
+                        .mapNotNull { it.track }
                 val result = downloads.download(tracks)
                 if (result.queued > 0) logger("Kept list $type: ${result.queued} new downloads")
             } catch (error: SpotifyError) {

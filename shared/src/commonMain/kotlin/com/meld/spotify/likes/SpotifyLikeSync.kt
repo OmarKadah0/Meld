@@ -519,12 +519,12 @@ class SpotifyLikeSync(
         for (batch in todo.chunked(IMPORT_BATCH)) {
             currentCoroutineContext().ensureActive()
             if (!canPull()) return false
-            val playable = batch.mapNotNull { (_, track) -> track?.takeIf { it.playable != false } }
-            val resolved = playable.map { it.id }.zip(resolver.resolveAll(playable)).toMap()
+            val found = batch.mapNotNull { it.value }
+            val resolved = found.map { it.id }.zip(resolver.resolveAll(found)).toMap()
             val failures = resolved.values.count { it is SpotifyResolution.Failed }
             if (failures > 0) failed = true
             // YouTube cannot be reached: the rest waits for the next run.
-            if (failures == playable.size && playable.isNotEmpty()) return false
+            if (failures == found.size && found.isNotEmpty()) return false
             val songs = mutableListOf<SongItem>()
             val rows = mutableListOf<SpotifyLikedTrackEntity>()
             batch.forEach { (id, _) ->

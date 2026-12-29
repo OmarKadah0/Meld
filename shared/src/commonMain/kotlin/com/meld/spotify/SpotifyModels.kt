@@ -55,12 +55,13 @@ data class SpotifyTrack(
     val durationMs: Long,
     val explicit: Boolean,
     val isrc: String? = null,
+    /** Whether Spotify itself plays the track here. Its audio comes from YouTube, so this never keeps a track from playing. */
     val playable: Boolean? = null,
 )
 
 /**
  * An entry of a playlist or of the liked songs. [track] is null for anything that is not a
- * playable Spotify track (episode, local file, removed item); the entry is kept so positions
+ * Spotify track (episode, local file, removed item); the entry is kept so positions
  * and [uid]s stay aligned with Spotify's.
  */
 data class SpotifyTrackItem(

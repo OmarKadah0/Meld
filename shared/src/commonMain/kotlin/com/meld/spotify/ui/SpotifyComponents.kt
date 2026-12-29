@@ -44,7 +44,6 @@ import com.meld.spotify.SpotifyError
 import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.SpotifyTrackItem
 import com.meld.spotify.library.SpotifyPagerState
-import com.meld.spotify.library.playableTrack
 import com.meld.spotify.library.url
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_to_queue
@@ -69,7 +68,6 @@ import com.metrolist.shared.generated.resources.meld_spotify_liked
 import com.metrolist.shared.generated.resources.meld_spotify_loaded_of_total
 import com.metrolist.shared.generated.resources.meld_spotify_not_connected
 import com.metrolist.shared.generated.resources.meld_spotify_open_settings
-import com.metrolist.shared.generated.resources.meld_spotify_track_unavailable
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.remove_from_playlist
@@ -224,8 +222,8 @@ internal fun SpotifyListStatus(
 }
 
 /**
- * A Spotify track as a row of upstream's grouped lists. Entries that cannot be played stay
- * visible but disabled. The menu is Meld's own and holds the actions that are not null: [onPlayNext]
+ * A Spotify track as a row of upstream's grouped lists. Entries that are no track (episodes,
+ * local files, removed songs) stay visible but disabled. The menu is Meld's own and holds the actions that are not null: [onPlayNext]
  * and [onAddToQueue] where something can play Spotify tracks, [onDownload] where the app has downloads, [onRemove] in a playlist the user may
  * edit, where an entry that cannot be played can still be removed. [leading] is the reorder handle.
  */
@@ -256,7 +254,6 @@ internal fun SpotifyTrackRow(
     leading: (@Composable () -> Unit)? = null,
 ) {
     val track = item.track
-    val playable = item.playableTrack
     val trackActions =
         listOfNotNull(
             onPlayNext?.let { Res.string.play_next to it },
@@ -269,7 +266,7 @@ internal fun SpotifyTrackRow(
             onOpenArtist?.takeIf { !track?.artists?.firstOrNull()?.id.isNullOrBlank() }?.let { Res.string.view_artist to it },
             onOpenAlbum?.takeIf { !track?.album?.id.isNullOrBlank() }?.let { Res.string.view_album to it },
             onCopyLink?.let { Res.string.menu_copy_link to it },
-        ).takeIf { playable != null }.orEmpty()
+        ).takeIf { track != null }.orEmpty()
     val hasMenu = trackActions.isNotEmpty() || onRemove != null
     var menuOpen by remember { mutableStateOf(false) }
     GroupedListItem(index = index, count = count, modifier = modifier) {
@@ -278,10 +275,10 @@ internal fun SpotifyTrackRow(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
-                    .alpha(if (playable != null) 1f else 0.38f)
+                    .alpha(if (track != null) 1f else 0.38f)
                     .clip(RoundedCornerShape(8.dp))
                     .combinedClickable(
-                        enabled = playable != null && onClick != null,
+                        enabled = track != null && onClick != null,
                         onClick = { onClick?.invoke() },
                         onLongClick = if (hasMenu) ({ menuOpen = true }) else null,
                     )
@@ -322,10 +319,6 @@ internal fun SpotifyTrackRow(
                             when {
                                 track == null -> {
                                     stringResource(Res.string.meld_spotify_item_unavailable_description)
-                                }
-
-                                playable == null -> {
-                                    stringResource(Res.string.meld_spotify_track_unavailable)
                                 }
 
                                 // Looked up and not there: playing it would skip it.
@@ -375,7 +368,7 @@ internal fun SpotifyTrackRow(
                                 text = { Text(stringResource(label)) },
                                 onClick = {
                                     menuOpen = false
-                                    playable?.let(action)
+                                    track?.let(action)
                                 },
                             )
                         }

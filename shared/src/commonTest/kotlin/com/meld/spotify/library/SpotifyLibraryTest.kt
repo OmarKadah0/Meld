@@ -464,18 +464,18 @@ class SpotifyLibraryTest {
             val screen = fixture.tracksScreen()
 
             screen.play(itemIndex = 1)
-            screen.play(itemIndex = 2)
             assertEquals(-1, fixture.playback.startIndex)
 
             screen.play(itemIndex = 3, title = "Mix")
-            assertEquals(listOf("t0", "t3"), fixture.playback.tracks.ids)
-            assertEquals(1, fixture.playback.startIndex)
+            // What Spotify does not play here is still looked for on YouTube.
+            assertEquals(listOf("t0", "t2", "t3"), fixture.playback.tracks.ids)
+            assertEquals(2, fixture.playback.startIndex)
 
             val more = fixture.playback.more!!
             library.failAt = 8
             assertFailsWith<SpotifyError> { more() }
             library.failAt = null
-            // The page of unplayable entries is skipped rather than taken for the end.
+            // The page of entries that are no track is skipped rather than taken for the end.
             assertEquals(listOf("t8", "t9"), more()?.ids)
             assertNull(more())
             assertEquals(10, screen.state.value.tracks.items.size)
@@ -722,8 +722,8 @@ class SpotifyInLibraryTest {
     @Test
     fun theCarGetsTheLikedSongsAndThePlaylistsAsFoldersOfTracks() =
         runTest {
-            // 300 tracks in pages of 50, one of them not playable: the car shows a hundred, and three pages hold them.
-            val library = FakeLibrary(pageSize = 50).apply { tracks = (1..300).map { entry(track(it, playable = if (it == 2) false else null)) } }
+            // 300 tracks in pages of 50, one of them removed: the car shows a hundred, and three pages hold them.
+            val library = FakeLibrary(pageSize = 50).apply { tracks = (1..300).map { entry(if (it == 2) null else track(it)) } }
             val fixture = Fixture(this, library)
             val auto = SpotifyInAuto(fixture.store, fixture.playback, fixture.connection)
             assertTrue(auto.available)

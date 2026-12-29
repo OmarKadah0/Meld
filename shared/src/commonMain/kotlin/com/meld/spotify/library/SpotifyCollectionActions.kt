@@ -28,7 +28,7 @@ suspend fun SpotifyLibraryStore.queueSourceContent(
 ): SpotifySourceContent {
     val type = SpotifyCollectionType.entries.firstOrNull { source.startsWith("${it.name}:") } ?: return SpotifySourceContent(emptyList())
     val id = source.substringAfter(':')
-    val tracks = collection(type, id).tracks.loadAll().mapNotNull { it.playableTrack }
+    val tracks = collection(type, id).tracks.loadAll().mapNotNull { it.track }
     return SpotifySourceContent(tracks, if (type == SpotifyCollectionType.PLAYLIST) localSongs(id) else emptyList())
 }
 
@@ -88,7 +88,7 @@ class SpotifyCollectionActions(
                         .collection(type, id)
                         .tracks
                         .loadAll()
-                        .mapNotNull { it.playableTrack }
+                        .mapNotNull { it.track }
                 if (tracks.isNotEmpty()) action(tracks) else SpotifyNotices.show(SpotifyNotice.NOTHING_TO_PLAY)
             } catch (error: SpotifyError) {
                 // Also kept in the pager's state: the list shows it with a retry when it is opened.

@@ -24,10 +24,7 @@ private fun album(
     released: String?,
 ) = SpotifyAlbum(id, "spotify:album:$id", "Album $id", releaseDate = released)
 
-private fun track(
-    id: String,
-    playable: Boolean? = null,
-) = SpotifyTrack(id, "spotify:track:$id", "Track $id", emptyList(), null, 180_000, false, playable = playable)
+private fun track(id: String) = SpotifyTrack(id, "spotify:track:$id", "Track $id", emptyList(), null, 180_000, false)
 
 private class Spotify {
     val pages = HashMap<String, SpotifyArtistOverview>()
@@ -192,7 +189,7 @@ class SpotifyFromListeningTest {
             spotify.likes = List(19) { track("l$it") }
             assertTrue(spotify.rows.shelves().isEmpty())
 
-            spotify.likes = List(120) { track("l$it", playable = if (it == 3) false else null) }.filter { it.playable != false }
+            spotify.likes = List(120) { track("l$it") }
             spotify.heardHere = (0 until 120 step 2).mapTo(hashSetOf()) { "l$it" }
             val card = spotify.rows.shelves().single().also { assertEquals(SpotifyHomeShelf.MIXES, it.key) }.entries.single()
             assertEquals(SpotifyLibraryEntryKind.MIX, card.kind)

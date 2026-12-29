@@ -50,7 +50,6 @@
     <string name="meld_spotify_loaded_of_total">%2$d में से %1$d लोड हुए।</string>
     <string name="meld_spotify_item_unavailable">आइटम उपलब्ध नहीं है</string>
     <string name="meld_spotify_item_unavailable_description">एपिसोड, लोकल फ़ाइल या हटाया गया गाना</string>
-    <string name="meld_spotify_track_unavailable">Spotify पर उपलब्ध नहीं है</string>
     <string name="meld_spotify_popular">लोकप्रिय</string>
     <string name="meld_spotify_preparing_shuffle">शफ़ल करने के लिए सभी गाने लोड हो रहे हैं…</string>
     <string name="meld_spotify_likes">पसंद किए गए गाने</string>

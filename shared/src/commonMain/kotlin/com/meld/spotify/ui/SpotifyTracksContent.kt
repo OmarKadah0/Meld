@@ -66,7 +66,6 @@ import com.meld.spotify.library.arranged
 import com.meld.spotify.library.isSpotifyArrangement
 import com.meld.spotify.library.spotifyOrderOf
 import com.meld.spotify.library.withSpotifyOrder
-import com.meld.spotify.library.playableTrack
 import com.meld.spotify.library.toEntry
 import com.meld.spotify.library.toLibraryEntry
 import com.meld.spotify.download.SpotifyKeptDownloads
@@ -318,7 +317,7 @@ internal fun SpotifyTracksContent(
                                 )
                             },
                             actions =
-                                if (canPlay && tracks.items.any { it.playableTrack != null }) {
+                                if (canPlay && tracks.items.any { it.track != null }) {
                                     {
                                         HeaderPlaybackButtons(
                                             onPlayAll = { if (trackOrder.isSpotifys) viewModel.play(title = title) else viewModel.playInOrder(trackOrder, title) },
@@ -378,7 +377,7 @@ internal fun SpotifyTracksContent(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            val canDownloadAll = viewModel.canDownload && tracks.items.any { it.playableTrack != null }
+                            val canDownloadAll = viewModel.canDownload && tracks.items.any { it.track != null }
                             val following = state.following
                             val canArrange = type != SpotifyCollectionType.ARTIST && tracks.items.size > 1
                             run {
@@ -457,7 +456,7 @@ internal fun SpotifyTracksContent(
                                             Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                                         }
                                         DropdownMenu(expanded = overflow, onDismissRequest = { overflow = false }) {
-                                            if (canPlay && tracks.items.any { it.playableTrack != null }) {
+                                            if (canPlay && tracks.items.any { it.track != null }) {
                                                 DropdownMenuItem(
                                                     text = { Text(stringResource(Res.string.play_next)) },
                                                     onClick = {
@@ -474,7 +473,7 @@ internal fun SpotifyTracksContent(
                                                 )
                                             }
                                             // To one of the app's own playlists, which hold YouTube songs: every track is matched first.
-                                            if (toPlaylist != null && tracks.items.any { it.playableTrack != null }) {
+                                            if (toPlaylist != null && tracks.items.any { it.track != null }) {
                                                 DropdownMenuItem(
                                                     text = { Text(stringResource(Res.string.add_to_playlist)) },
                                                     onClick = {
@@ -483,7 +482,7 @@ internal fun SpotifyTracksContent(
                                                     },
                                                 )
                                             }
-                                            if (picker != null && tracks.items.any { it.playableTrack != null }) {
+                                            if (picker != null && tracks.items.any { it.track != null }) {
                                                 DropdownMenuItem(
                                                     text = { Text(stringResource(Res.string.meld_spotify_add_to_playlist)) },
                                                     onClick = {

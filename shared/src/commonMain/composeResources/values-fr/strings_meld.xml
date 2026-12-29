@@ -53,7 +53,6 @@
     <string name="meld_spotify_loaded_of_total">%1$d sur %2$d chargés.</string>
     <string name="meld_spotify_item_unavailable">Élément indisponible</string>
     <string name="meld_spotify_item_unavailable_description">Épisode, fichier local ou titre supprimé</string>
-    <string name="meld_spotify_track_unavailable">Indisponible sur Spotify</string>
     <string name="meld_spotify_popular">Populaires</string>
     <string name="meld_spotify_preparing_shuffle">Chargement de tous les titres pour la lecture aléatoire…</string>
     <string name="meld_spotify_likes">Titres favoris</string>
