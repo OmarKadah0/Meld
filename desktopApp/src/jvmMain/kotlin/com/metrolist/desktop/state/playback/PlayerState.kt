@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import com.meld.spotify.playback.spotifySourcePending
+import com.meld.youtube.canonicalMediaId
 import com.metrolist.desktop.deviceconnect.DesktopDeviceConnect
 import com.metrolist.desktop.playback.PlaybackErrorReporter
 import com.metrolist.desktop.state.app.AppState
@@ -269,7 +270,7 @@ internal fun shouldSwitchToCounterpartAudio(
 internal fun originalAudioResource(
     songId: String,
     resource: PlaybackResource?,
-): PlaybackResource? = resource?.takeIf { it.videoId == songId && it.musicVideoId == null }
+): PlaybackResource? = resource?.takeIf { it.videoId == songId && it.canonicalMediaId == songId }
 
 internal fun shouldResolveOriginalAudio(
     songId: String,
@@ -752,7 +753,7 @@ object PlayerState {
                                 snapshot.playback.queue,
                                 player.currentSong.value?.id,
                                 player.playbackReady && player.loadFailure.value == null,
-                                player.currentPlaybackResource.value?.let { it.musicVideoId ?: it.videoId } ?: player.currentSong.value?.id,
+                                player.currentPlaybackResource.value?.canonicalMediaId ?: player.currentSong.value?.id,
                             ),
                         )
                     }
@@ -2824,7 +2825,7 @@ object PlayerState {
                     state.queue,
                     player.currentSong.value?.id,
                     player.playbackReady,
-                    player.currentPlaybackResource.value?.let { it.musicVideoId ?: it.videoId } ?: player.currentSong.value?.id,
+                    player.currentPlaybackResource.value?.canonicalMediaId ?: player.currentSong.value?.id,
                 )
         val trackChanged =
             !reuseInitialTrack &&
@@ -2853,7 +2854,7 @@ object PlayerState {
             syncSession.setReady(false)
             return@withContext
         }
-        val loadedResourceId = player.currentPlaybackResource.value?.let { it.musicVideoId ?: it.videoId }
+        val loadedResourceId = player.currentPlaybackResource.value?.canonicalMediaId
         val needsTrackLoad =
             trackChanged || player.currentSong.value?.id != track.id ||
                 (loadedResourceId != null && loadedResourceId != track.id) || !syncSession.ready
@@ -3386,7 +3387,7 @@ object PlayerState {
             }
         }
         return result.resource
-            ?.takeUnless { keepsCanonicalMedia() && (it.musicVideoId ?: it.videoId) != videoId }
+            ?.takeUnless { keepsCanonicalMedia() && it.canonicalMediaId != videoId }
             ?.copy(videoId = videoId)
     }
 

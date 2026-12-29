@@ -1,5 +1,6 @@
 package com.metrolist.shared.youtube.di
 
+import com.meld.youtube.PlayableSubstitutes
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.cipher.RemotePlayerConfigStore
 import com.metrolist.innertubex.cipher.YouTubeCipherService
@@ -72,14 +73,16 @@ val sharedModule =
         }
 
         single<StreamResolver> {
-            DefaultStreamResolver(
-                extractor = get(),
-                innerTube = get(),
-                tokenProvider = getOrNull(),
-                clientHealthTracker = get(),
-                playerConfigRefresh = { get<YouTubeCipherService>().refreshAfterStreamRejection() },
-                musicVideoResolver = get(),
-                localAudioSource = getOrNull<LocalAudioSource>(),
+            PlayableSubstitutes(
+                DefaultStreamResolver(
+                    extractor = get(),
+                    innerTube = get(),
+                    tokenProvider = getOrNull(),
+                    clientHealthTracker = get(),
+                    playerConfigRefresh = { get<YouTubeCipherService>().refreshAfterStreamRejection() },
+                    musicVideoResolver = get(),
+                    localAudioSource = getOrNull<LocalAudioSource>(),
+                ),
             )
         }
 

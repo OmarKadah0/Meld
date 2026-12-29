@@ -6,6 +6,8 @@
 
 When enabled, automatic advance requires active playback intent, network availability and an eligible failure. Repeat-one, pause, offline state and network/timeout errors stop instead. `PlaybackFailureAutoSkip.kt` limits consecutive skips to three; 30 seconds of healthy media progress rearms the budget.
 
+A song YouTube refuses (blocked in the country, taken down, age-restricted) plays another copy instead of failing. `com.meld.youtube.PlayableSubstitutes` wraps the stream resolver on every platform, searches YouTube for the same song and tries up to three copies within 20 seconds. The queue keeps the original song; the resource carries the copy's ID in `musicVideoId`, so its audio is cached under that ID, and `canonicalMediaId` tells such a copy from a music video. Clients that only ask to sign in, network failures, uploads, podcasts, live streams and a DevTools client override get no copy. A copy is remembered for an hour and a search without a result for five minutes, or until the network changes. Tapping a greyed-out row searches the same way and plays what it finds.
+
 Room guests and Device Connect followers do not change the host queue after a local failure. Failed preloads and renewals preserve the current song. Android publishes a terminal media-session error only when playback stops so an allowed advance retains its notification.
 
 Android and desktop begin bounded SABR recovery when the producer fails, while buffered audio can still play. Replacements warm up muted and follow the current position before handoff. SABR can continue with pending attestation while media arrives within InnerTubeX's protection retry limits. A terminal attestation failure excludes that profile through the same recovery policy.

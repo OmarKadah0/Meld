@@ -235,7 +235,7 @@ class SpotifyTrackResolver(
         val query = track.toMatchQuery()
         val best =
             try {
-                findSong(query, includeIsrc, ::searchWithRetry)
+                findSong(query, includeIsrc, search = ::searchWithRetry)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

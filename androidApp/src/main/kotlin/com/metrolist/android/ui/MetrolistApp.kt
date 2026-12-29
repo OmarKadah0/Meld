@@ -754,7 +754,7 @@ fun MetrolistApp(
             }.collectAsStateWithLifecycle(initialValue = emptySet())
         val snackbarHostState = remember { SnackbarHostState() }
         HiddenHomeItemsSnackbar(snackbarHostState)
-        UnavailableSongSnackbar(snackbarHostState)
+        UnavailableSongSnackbar(snackbarHostState, playbackController)
         YouTubeSyncSnackbar(snackbarHostState)
         LyricsTranslationSnackbar(snackbarHostState, playerViewModel.lyricsTranslationFailures)
         listenTogetherManager?.let { manager ->

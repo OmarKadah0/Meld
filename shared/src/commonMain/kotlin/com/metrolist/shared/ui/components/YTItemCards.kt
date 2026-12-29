@@ -349,7 +349,7 @@ fun SongListItem(
                         if (enabled) {
                             onClick()
                         } else if (song.isUnavailable) {
-                            UnavailableSongTaps.tapped()
+                            UnavailableSongTaps.tapped(song)
                         }
                     },
                     onLongClick = if (longClickEnabled) onLongClick ?: onShowMenu else null,
@@ -578,7 +578,7 @@ fun YTGridItem(
                             CollectionPreviews.record(item)
                             onClick()
                         } else if (item.isUnavailable) {
-                            UnavailableSongTaps.tapped()
+                            UnavailableSongTaps.tapped(item)
                         }
                     },
                     onLongClick = onLongClick ?: onMenuClick,
@@ -870,7 +870,7 @@ fun YTListItem(
                             CollectionPreviews.record(item)
                             onClick()
                         } else if (item.isUnavailable) {
-                            UnavailableSongTaps.tapped()
+                            UnavailableSongTaps.tapped(item)
                         }
                     },
                     onLongClick = onLongClick ?: onShowMenu,

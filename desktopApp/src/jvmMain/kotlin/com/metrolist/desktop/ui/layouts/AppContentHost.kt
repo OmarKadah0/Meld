@@ -91,6 +91,7 @@ import com.metrolist.shared.ui.navigation.ContentMaxWidth
 import com.metrolist.shared.ui.navigation.LocalNavigator
 import com.metrolist.shared.ui.navigation.NavigationTransition
 import com.metrolist.shared.ui.navigation.Screen
+import com.metrolist.shared.ui.playback.LocalPlaybackController
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -123,7 +124,7 @@ fun AppContentHost(
         }
     }
     HiddenHomeItemsSnackbar(AppState.snackbarHostState)
-    UnavailableSongSnackbar(AppState.snackbarHostState)
+    UnavailableSongSnackbar(AppState.snackbarHostState, LocalPlaybackController.current)
     ContentUndoHintsSnackbar(AppState.snackbarHostState) { page ->
         PlayerState.closeFullscreenPlayer()
         val settingsPage = page.settingsPage

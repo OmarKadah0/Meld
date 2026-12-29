@@ -2,6 +2,7 @@ package com.metrolist.android.playback
 
 import android.os.SystemClock
 import androidx.media3.common.Player
+import com.meld.youtube.canonicalMediaId
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.deviceconnect.canUseDeviceConnectTrack
 import com.metrolist.android.deviceconnect.requiresDeviceConnectTrackReload
@@ -131,7 +132,7 @@ internal class AndroidDeviceConnectPlayback(
                 val trackChanged =
                     requiresDeviceConnectTrackReload(
                         currentSongId = player.currentSong.value?.id,
-                        currentResourceId = player.currentPlaybackResource.value?.let { it.musicVideoId ?: it.videoId },
+                        currentResourceId = player.currentPlaybackResource.value?.canonicalMediaId,
                         previousQueue = previousQueue,
                         snapshot = snapshot,
                         appliedSessionId = appliedSyncSessionId,
