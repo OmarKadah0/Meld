@@ -2,6 +2,7 @@ package com.meld.youtube
 
 import com.meld.spotify.match.crossScriptSimilarity
 import com.meld.spotify.match.normalizeText
+import com.meld.spotify.match.parseTitle
 import com.meld.spotify.match.similarity
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.model.AlbumItem
@@ -28,14 +29,17 @@ import kotlin.time.Duration.Companion.seconds
 
 /*
  * Arabic typed in Latin letters ("Franco": "7abibi ya 3om", "bent el geran"). YouTube Music guesses some of it and
- * answers the rest with other songs. When none of the first results sounds like the query, it is searched for once more
- * as Google's keyboard would write it in Arabic ("حبيبي يا عم", "بنت الجيران").
+ * answers the rest with songs that only come close: "حبيبي يا عمري" for "7abibi ya 3om". Unless one of the first results
+ * is the query letter for letter, it is searched for once more as Google's keyboard would write it in Arabic ("حبيبي يا عم", "بنت الجيران").
  */
 
 private const val TRANSLITERATION_URL = "https://inputtools.google.com/request"
 private const val LATIN_TO_ARABIC = "ar-t-i0-und"
 private val TIMEOUT = 5.seconds
 private const val SOUNDS_ALIKE = 0.6
+
+// Just under what two scripts score when their consonants are the same.
+private const val SOUNDS_THE_SAME = 0.89
 private const val FIRST_RESULTS = 5
 
 // 2, 3, 5 and 7 stand for ء, ع, خ and ح, and no other language writes them inside a word.
@@ -55,18 +59,20 @@ private fun YTItem.names(): List<String> {
             is AlbumItem -> artists
             else -> emptyList()
         }.joinToString(" ") { it.name }
-    return listOf(title, "$title $artists", "$artists $title").map(::normalizeText).distinct()
+    val bare = parseTitle(title).primary
+    return listOf(normalizeText(title), bare, normalizeText("$bare $artists"), normalizeText("$artists $bare")).distinct()
 }
 
-internal fun soundsLike(
+/** 0..1, how much [query] sounds like the name of [item], with or without its artists. */
+internal fun likeness(
     query: String,
     item: YTItem,
-): Boolean {
+): Double {
     val wanted = normalizeText(query)
-    return item.names().any { maxOf(similarity(wanted, it), crossScriptSimilarity(wanted, it) ?: 0.0) >= SOUNDS_ALIKE }
+    return item.names().maxOf { maxOf(similarity(wanted, it), crossScriptSimilarity(wanted, it) ?: 0.0) }
 }
 
-private fun List<YTItem>.answer(query: String): Boolean = take(FIRST_RESULTS).any { soundsLike(query, it) }
+private fun List<YTItem>.likeness(query: String): Double = take(FIRST_RESULTS).maxOfOrNull { likeness(query, it) } ?: 0.0
 
 private fun hasArabicDigit(query: String): Boolean = ARABIC_DIGIT.containsMatchIn(query.lowercase())
 
@@ -122,11 +128,13 @@ private suspend fun <T> inArabic(
     search: suspend (String) -> T,
     itemsOf: (T) -> List<YTItem>,
 ): T? {
-    if (!mayBeFranco(query, results) || results.answer(query)) return null
+    val likeness = results.likeness(query)
+    if (likeness >= SOUNDS_THE_SAME || !mayBeFranco(query, results)) return null
     val arabic = toArabic(query) ?: return null
     return search(arabic).takeIf { page ->
         val items = itemsOf(page)
-        items.answer(query) || (hasArabicDigit(query) && items.answer(arabic)) || (results.isEmpty() && items.isNotEmpty())
+        val found = maxOf(items.likeness(query), if (hasArabicDigit(query)) items.likeness(arabic) else 0.0)
+        (found >= SOUNDS_ALIKE && found > likeness) || (results.isEmpty() && items.isNotEmpty())
     }
 }
 

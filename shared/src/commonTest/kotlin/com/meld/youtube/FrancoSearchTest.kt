@@ -33,9 +33,12 @@ class FrancoSearchTest {
 
     @Test
     fun aResultIsRecognisedByItsSound() {
-        assertTrue(soundsLike("7abibi ya 3om", song("حبيبي يا عم", "تامر حسني")))
-        assertTrue(soundsLike("osad einy", song("قصاد عيني", "عمرو دياب")))
-        assertTrue(soundsLike("batwanes beek warda", song("بتونس بيك", "وردة")))
-        assertFalse(soundsLike("bent el geran", song("وحياتي خليكي", "عمرو دياب")))
+        assertTrue(likeness("osad einy", song("قصاد عيني", "عمرو دياب")) > 0.6)
+        assertTrue(likeness("batwanes beek warda", song("بتونس بيك", "وردة")) > 0.89)
+        assertTrue(likeness("bent el geran", song("وحياتي خليكي", "عمرو دياب")) < 0.6)
+        // What YouTube Music answers the first with, and what it has when asked in Arabic.
+        val close = likeness("7abibi ya 3om", song("حبيبي يا عمري", "محمد عبده"))
+        val exact = likeness("7abibi ya 3om", song("حبيبي يا عم (بمشاركة عنبة)", "عصام صاصا"))
+        assertTrue(close < 0.89 && exact > 0.89, "$close $exact")
     }
 }

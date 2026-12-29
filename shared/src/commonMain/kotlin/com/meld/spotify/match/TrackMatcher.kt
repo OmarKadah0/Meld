@@ -250,7 +250,7 @@ private fun partSimilarity(
     query: ParsedTitle,
     candidate: ParsedTitle,
 ): Double {
-    val ofCandidate = candidate.parts.takeIf { it.size > 1 }.orEmpty().maxOfOrNull { anySimilarity(query.primary, it) } ?: 0.0
+    val ofCandidate = if (candidate.parts.size > 1) candidate.parts.maxOf { anySimilarity(query.primary, it) } else 0.0
     val ofQuery = if (query.parts.size > 1) anySimilarity(query.parts.first(), candidate.primary) else 0.0
     return max(ofCandidate, ofQuery)
 }

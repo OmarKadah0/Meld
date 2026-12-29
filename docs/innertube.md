@@ -59,7 +59,7 @@ When those checks accept nothing, imports and recognised songs go through `findS
 
 Rows of an unfiltered search start with their type in the content language ("أغنية • عمرو دياب"). `parseSearchRow` cuts it off before the row is parsed, and results are grouped by what a row links to, never by that word.
 
-Arabic typed in Latin letters ("7abibi ya 3om") is searched for as it is typed. When none of the first results sounds like the query, `orFranco` in `com.meld.youtube` has `inputtools.google.com` write it in Arabic letters and searches again; results that answer the query come first. If that service does not answer, the first results stay.
+Arabic typed in Latin letters ("7abibi ya 3om") is searched for as it is typed. Unless one of the first results sounds the same as the query, `orFranco` in `com.meld.youtube` has `inputtools.google.com` write it in Arabic letters and searches again; if that finds something closer, it comes first. If that service does not answer, the first results stay.
 
 Android, desktop and iOS request suggestions after a 300 ms typing debounce and load results on submit. Only an empty field shows the search start page. Nonempty input keeps the suggestions page, with the typed query available as a search action while suggestions are unavailable. Existing suggestions stay visible while their replacement loads or fails. Clearing, submission and edits shorter than two characters discard remote suggestions; cancelled requests cannot publish old suggestions.
 
