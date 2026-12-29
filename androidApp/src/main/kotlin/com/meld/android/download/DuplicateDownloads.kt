@@ -17,11 +17,13 @@ import kotlin.math.abs
  * Two songs are the same when their titles match once the noise in video titles is gone ("(Official Video)",
  * "[Lyrics]", "ft. …", Arabic spelling variants) and their artists match. A download whose artist is unknown counts
  * only when its length is within [SAME_LENGTH_S] of the new song's, so a bare "Intro" does not hide every other
- * "Intro". Duplicates inside one batch, such as an artist's song and its video, are dropped the same way.
+ * "Intro". Duplicates inside one batch, such as an artist's song and its video, and of the songs already [queued]
+ * are dropped the same way.
  */
 internal suspend fun withoutDuplicateDownloads(
     database: MusicDatabase,
     songs: List<SongItem>,
+    queued: List<SongItem> = emptyList(),
 ): List<SongItem> {
     if (songs.isEmpty()) return songs
     val unknown = getString(Res.string.unknown_artist)
@@ -36,16 +38,19 @@ internal suspend fun withoutDuplicateDownloads(
                 durationS = { dao.getSongById(record.songId)?.song?.duration?.toLong()?.takeIf { it > 0 } },
             )
         }
-    val kept = ArrayList<Track>()
-    return songs.filter { song ->
+
+    fun trackOf(song: SongItem): Track {
         val artist = song.artists.firstOrNull()?.name?.takeUnless { it.isBlank() || it == unknown }
-        val track =
-            Track(
-                id = song.id,
-                titles = titleKeys(song.title, artist),
-                artist = artist?.let(::artistKey),
-                durationS = { song.duration?.takeIf { it > 0 } },
-            )
+        return Track(
+            id = song.id,
+            titles = titleKeys(song.title, artist),
+            artist = artist?.let(::artistKey),
+            durationS = { song.duration?.takeIf { it > 0 } },
+        )
+    }
+    val kept = queued.mapTo(ArrayList(), ::trackOf)
+    return songs.filter { song ->
+        val track = trackOf(song)
         val duplicate = (downloaded + kept).any { it.id != song.id && it.sameAs(track) }
         if (!duplicate) kept += track
         !duplicate

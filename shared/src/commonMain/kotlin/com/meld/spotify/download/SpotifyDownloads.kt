@@ -39,7 +39,8 @@ fun SpotifyDownloadResult.notice(): SpotifyNotice =
 
 /**
  * Downloads Spotify tracks through the app's own downloads: each track is matched to the YouTube song
- * that plays for it, exactly as for playback, and those songs are queued. Nothing here stores audio.
+ * that plays for it, exactly as for playback, and those songs are queued as they are found, so the first of a
+ * long list are downloaded while the last are still looked up. Nothing here stores audio.
  */
 class SpotifyDownloads(
     private val resolver: SpotifyTrackResolver,
@@ -52,8 +53,8 @@ class SpotifyDownloads(
         tracks: List<SpotifyTrack>,
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ): SpotifyDownloadResult {
-        val found = resolver.resolveList(tracks, onProgress)
-        val queued = if (found.songs.isEmpty()) 0 else downloads.queue(found.songs)
+        var queued = 0
+        val found = resolver.resolveList(tracks, onFound = { queued += downloads.queue(it) }, onProgress = onProgress)
         return SpotifyDownloadResult(queued = queued, found = found.songs.size, notFound = found.notFound, unreachable = found.unreachable)
     }
 }

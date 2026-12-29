@@ -54,7 +54,7 @@ internal fun rememberSpotifyTrackMenu(
             resolver?.takeIf { canPlay }?.let { resolver ->
                 { track ->
                     scope.launch {
-                        val song = (resolver.resolve(track) as? SpotifyResolution.Matched)?.song
+                        val song = (resolver.resolve(track, urgent = true) as? SpotifyResolution.Matched)?.song
                         if (song != null) player.startRadio(song) else SpotifyNotices.show(SpotifyNotice.NO_MATCH)
                     }
                 }

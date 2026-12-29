@@ -20,6 +20,8 @@ While the song cache is enabled, Android fetches the missing ranges of the curre
 
 Restore download queues before accepting mutations or draining work. Retain completed files when a later transfer or metadata write fails. Preserve existing destinations during replacement and migration. Reconcile missing files without replacing complete remote playlist membership with an offline snapshot.
 
+On Android, `drainInParallel` in `com.meld.android.download` downloads as many songs at a time as **Songs downloaded at once** says, five unless changed. `ParallelDownloads` splits each song into fewer ranges as that number grows, so the transfers never take more than 24 threads of the shared I/O pool. Songs of a Spotify list are queued as they are matched, not after the whole list is looked up.
+
 Android downloads allow up to three resource attempts. HTTP rejections reach the stream resolver so it can exclude failed profiles and refresh rejected attestation. SABR downloads on Android and desktop use playback's attestation-rejection handler and invalidate attestation before returning a rejection to the retry loop. After a web-token rejection, Android retries use automatic client selection so tokenless audio remains reachable.
 
 Android retries cancellation from an individual stream request while the download worker remains active. Exhausted attempts mark the song failed and let the queue continue. Pause and Cancel also interrupt pending stream resolution. The application event log records download starts and failures.

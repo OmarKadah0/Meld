@@ -16,6 +16,8 @@ enum class SpotifyNotice {
     LIKED,
     UNLIKED,
     FAILED,
+    SEARCHING,
+    YOUTUBE_FAILED,
 }
 
 /**

@@ -9,6 +9,7 @@ import com.metrolist.shared.youtube.logging.YtLogger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -286,9 +287,10 @@ class SpotifyQueuePlayback(
                             List(minOf(WINDOW, after.size)) { after.removeFirst() }
                         }
                     }
-                val resolved = resolveCounted(batch)
+                val resolved = if (started) resolveCounted(batch) else resolveTapped(batch)
                 if (resolved == null) {
                     YtLogger.w(TAG, "Feeding stopped: YouTube Music answered for none of ${batch.size} tracks")
+                    if (!started) SpotifyNotices.show(SpotifyNotice.YOUTUBE_FAILED)
                     return
                 }
                 val songs = resolved.map { it.copy(queueSourceTitle = tag) }
@@ -363,10 +365,28 @@ class SpotifyQueuePlayback(
         }
     }
 
+    /** [resolveCounted] for what the listener is waiting to hear: ahead of any other lookup, and saying so when it takes a while. */
+    private suspend fun resolveTapped(batch: List<SpotifyTrack>): List<SongItem>? =
+        coroutineScope {
+            val hint =
+                launch {
+                    delay(SEARCHING_NOTICE_DELAY)
+                    SpotifyNotices.show(SpotifyNotice.SEARCHING)
+                }
+            try {
+                resolveCounted(batch, urgent = true)
+            } finally {
+                hint.cancel()
+            }
+        }
+
     /** The matched songs in order, or null when YouTube answered for none of [batch] and it is pointless to go on. */
-    private suspend fun resolveCounted(batch: List<SpotifyTrack>): List<SongItem>? {
+    private suspend fun resolveCounted(
+        batch: List<SpotifyTrack>,
+        urgent: Boolean = false,
+    ): List<SongItem>? {
         if (batch.isEmpty()) return emptyList()
-        val results = batch.zip(resolver.resolveAll(batch))
+        val results = batch.zip(resolver.resolveAll(batch, urgent, forPlayback = true))
 
         fun tracksWhere(predicate: (SpotifyResolution) -> Boolean) = results.filter { predicate(it.second) }.map { it.first }
         _summary.update { summary ->
@@ -397,6 +417,7 @@ class SpotifyQueuePlayback(
         const val WINDOW = 10
         const val LOW_WATER = 4
         val START_TIMEOUT = 30.seconds
+        val SEARCHING_NOTICE_DELAY = 1.seconds
         val APPEND_TIMEOUT = 5.seconds
         val RETRY_PAUSE = 2.seconds
         val MAX_RETRY_PAUSE = 60.seconds

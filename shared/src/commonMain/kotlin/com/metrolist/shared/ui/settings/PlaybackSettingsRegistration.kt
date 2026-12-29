@@ -20,6 +20,7 @@ import com.meld.audio.snapVolumeBoostPercent
 import com.meld.audio.volumeBoostDb
 import com.meld.audio.volumeBoostPercent
 import com.meld.device.rememberBackgroundPlaybackAccess
+import com.meld.download.ParallelDownloads
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
@@ -494,6 +495,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.meld_auto_download_on_play_description),
                     checked = settings.meldAutoDownloadOnPlay,
                 ) { settings.meldAutoDownloadOnPlay = it }
+                choice(
+                    id = "meldParallelDownloads",
+                    title = stringResource(Res.string.meld_parallel_downloads),
+                    description = stringResource(Res.string.meld_parallel_downloads_description),
+                    valueLabel = settings.meldParallelDownloads.toString(),
+                    choices = ParallelDownloads.CHOICES.map { SettingsChoice(it.toString(), it.toString()) },
+                    selectedChoiceId = settings.meldParallelDownloads.toString(),
+                ) { settings.meldParallelDownloads = it.toInt() }
             }
             switch(
                 id = "autoDownloadOnLike",

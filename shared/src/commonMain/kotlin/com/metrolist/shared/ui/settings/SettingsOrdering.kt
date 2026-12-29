@@ -102,6 +102,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "autoLoadMore",
                         "classicRecommendations",
                         "autoDownloadOnPlay",
+                        "meldParallelDownloads",
                         "autoDownloadOnLike",
                         "autoDownloadSavedCollections",
                         "autoDownloadPlaylistAdditions",

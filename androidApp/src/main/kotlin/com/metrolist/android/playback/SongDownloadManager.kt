@@ -439,7 +439,7 @@ class SongDownloadManager(
     ): Int {
         queueRestored.await()
         // Omar Music: never download the same track twice under another id.
-        val songs = withoutDuplicateDownloads(database, songs)
+        val songs = withoutDuplicateDownloads(database, songs, queued = readQueue().filter { it.state.isRunnable }.map { it.song })
         if (songs.isEmpty()) return 0
         val added =
             synchronized(queueLock) {
@@ -543,17 +543,17 @@ class SongDownloadManager(
         val requests = queuedRequests().filter { it.inCurrentBatch }
         val completedCount = requests.count { it.state == DownloadQueueState.COMPLETED }
         val failedCount = requests.count { it.state == DownloadQueueState.FAILED }
-        val running = requests.firstOrNull { it.state == DownloadQueueState.RUNNING }
-        val activeTask = running?.let { activeDownloads[it.song.id] }
+        val running = requests.filter { it.state == DownloadQueueState.RUNNING }
+        val activeTasks = running.mapNotNull { activeDownloads[it.song.id] }
         val paused = isDownloadQueuePaused(requests)
         val currentPercent =
-            activeTask?.totalBytes?.takeIf { it > 0L }?.let {
-                ((activeTask.downloadedBytes * 100) / it).coerceIn(0L, 100L).toInt()
-            } ?: 0
+            activeTasks.sumOf { task ->
+                task.totalBytes?.takeIf { it > 0L }?.let { ((task.downloadedBytes * 100) / it).coerceIn(0L, 100L).toInt() } ?: 0
+            }
         val processedProgress = (completedCount + failedCount) * 100 + currentPercent
         val maxProgress = (requests.size * 100).coerceAtLeast(100)
-        val indeterminate = running != null && activeTask?.totalBytes == null
-        val downloadingTitle = running?.song?.title?.takeIf { it.isNotBlank() }
+        val indeterminate = running.isNotEmpty() && activeTasks.all { it.totalBytes == null }
+        val downloadingTitle = running.firstOrNull()?.song?.title?.takeIf { it.isNotBlank() }
         val action = if (paused) ACTION_RESUME_ALL else ACTION_PAUSE_ALL
         val actionText = if (paused) R.string.download_resume_all else R.string.download_pause_all
         val actionIcon = if (paused) R.drawable.ic_notification_play else R.drawable.ic_notification_pause

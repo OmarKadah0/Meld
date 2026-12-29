@@ -24,6 +24,7 @@ import coil3.decode.BlackholeDecoder
 import coil3.imageLoader
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
+import com.meld.download.ParallelDownloads
 import com.metrolist.innertubex.extraction.AudioQuality
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.CachedAudioEntity
@@ -1370,7 +1371,7 @@ class AudioCacheManager(
 
         coroutineScope {
             val nextStart = AtomicLong(0L)
-            List(PARALLEL_RANGE_DOWNLOADS) {
+            List(ParallelDownloads.connectionsPerSong) {
                 async(Dispatchers.IO) {
                     while (true) {
                         val start = nextStart.getAndAdd(chunkSize)
@@ -1868,7 +1869,6 @@ class AudioCacheManager(
         private const val SHARED_DOWNLOAD_RELATIVE_DIR = "Meld/Downloads"
         private const val DOWNLOAD_BUFFER_BYTES = 64 * 1024
         private const val MIN_RANGE_CHUNK_BYTES = 1024 * 1024L
-        private const val PARALLEL_RANGE_DOWNLOADS = 4
         private const val MAX_RANGE_ATTEMPTS = 3
         private const val PROGRESS_STEP_BYTES = 256 * 1024L
         private const val MIN_AUDIO_BYTES = 1024L

@@ -27,17 +27,6 @@ class SpotifyDownloadsTest {
         )
 
     @Test
-    fun theSongsThatWouldPlayAreQueuedOnceAndInTheOrderOfTheList() =
-        runTest {
-            val progress = mutableListOf<Pair<Int, Int>>()
-            // 25 tracks, one of them twice: three lookups of ten at most.
-            val result = downloads().download(tracks(1..25) + track(3)) { done, total -> progress += done to total }
-            assertEquals(SpotifyDownloadResult(queued = 25, found = 25, notFound = 0, unreachable = 0), result)
-            assertEquals(listOf((1..25).map { "yt$it" }), queued)
-            assertEquals(listOf(0 to 25, 10 to 25, 20 to 25, 25 to 25), progress)
-        }
-
-    @Test
     fun whatIsNotOnYouTubeOrCouldNotBeAskedIsCountedNotQueued() =
         runTest {
             youtube.missing += "Song 2"

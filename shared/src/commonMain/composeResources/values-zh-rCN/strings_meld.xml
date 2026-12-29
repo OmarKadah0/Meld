@@ -107,6 +107,8 @@
     <string name="meld_spotify_notice_liked">已添加到 Spotify 的“已点赞的歌曲”</string>
     <string name="meld_spotify_notice_unliked">已从 Spotify 的“已点赞的歌曲”中移除</string>
     <string name="meld_spotify_notice_failed">无法连接到 Spotify，请重试</string>
+    <string name="meld_spotify_notice_searching">正在 YouTube 上查找歌曲…</string>
+    <string name="meld_spotify_notice_youtube_failed">YouTube 没有响应，请重试</string>
     <plurals name="meld_spotify_songs_count">
         <item quantity="other">%1$d 首歌曲</item>
     </plurals>
@@ -238,6 +240,8 @@
     <string name="meld_video_audio_only">仅音频</string>
     <string name="meld_downloads_wifi_only">仅在 Wi-Fi 下下载</string>
     <string name="meld_downloads_wifi_only_description">下载会等待 Wi-Fi。使用移动数据播放的歌曲不会自动保存</string>
+    <string name="meld_parallel_downloads">同时下载的歌曲数</string>
+    <string name="meld_parallel_downloads_description">同时下载多少首歌曲。网络良好时数量越多越快，但过多时 YouTube 可能会限速或拒绝</string>
     <string name="meld_mobile_small_artwork">移动数据下使用较小封面</string>
     <string name="meld_mobile_small_artwork_description">封面以较小尺寸加载</string>
     <string name="meld_sound_effects_page">声音与效果</string>

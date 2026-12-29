@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.meld.android.download.drainInParallel
 import com.meld.network.DataSaver
 import com.metrolist.android.App
 import kotlinx.coroutines.CoroutineScope
@@ -15,7 +16,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.core.context.GlobalContext
 import timber.log.Timber
@@ -77,6 +77,7 @@ class DownloadService : Service() {
 
     override fun onDestroy() {
         serviceScope.cancel()
+        draining = false
         super.onDestroy()
     }
 
@@ -88,14 +89,14 @@ class DownloadService : Service() {
                 return
             }
             drainRequested = false
+            draining = true
             drainJob =
                 serviceScope.launch {
                     (application as App).startup.await()
                     manager.resetInterruptedDownloads()
                     var completedStartId = 0
                     do {
-                        while (isActive && DataSaver.downloadsAllowed() && manager.processNext()) {
-                        }
+                        manager.drainInParallel()
                     } while (
                         synchronized(drainLock) {
                             if (drainRequested) {
@@ -103,6 +104,7 @@ class DownloadService : Service() {
                                 true
                             } else {
                                 drainJob = null
+                                draining = false
                                 completedStartId = latestStartId
                                 false
                             }
@@ -122,14 +124,18 @@ class DownloadService : Service() {
     companion object {
         private const val TAG = "DownloadService"
 
+        // A running drain takes what is queued meanwhile by itself.
+        @Volatile
+        private var draining = false
+
         fun start(context: Context): Boolean =
             try {
                 ContextCompat.startForegroundService(context, Intent(context, DownloadService::class.java))
                 true
             } catch (e: RuntimeException) {
                 Timber.tag(TAG).w(e, "foreground download service start deferred")
-                GlobalContext.get().get<SongDownloadManager>().onServiceUnavailable()
-                false
+                // Omar Music: songs added from the background must not pause the downloads already running.
+                draining.also { if (!it) GlobalContext.get().get<SongDownloadManager>().onServiceUnavailable() }
             }
 
         fun stop(context: Context) {

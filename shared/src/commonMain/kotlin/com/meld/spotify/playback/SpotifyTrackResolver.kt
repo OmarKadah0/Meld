@@ -11,6 +11,7 @@ import com.meld.spotify.match.SearchStep
 import com.meld.spotify.match.TrackMatcher
 import com.meld.spotify.match.buildSearchPlan
 import com.meld.spotify.match.findSong
+import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.youtube.logging.YtLogger
 import kotlinx.coroutines.CancellationException
@@ -18,7 +19,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -30,6 +30,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.seconds
 
@@ -77,10 +78,25 @@ class SpotifyTrackResolver(
     private val flights = mutableMapOf<String, Flight>()
     private val flightsLock = Mutex()
 
-    suspend fun resolve(track: SpotifyTrack): SpotifyResolution = resolveAll(listOf(track)).single()
+    suspend fun resolve(
+        track: SpotifyTrack,
+        urgent: Boolean = false,
+    ): SpotifyResolution = resolveAll(listOf(track), urgent = urgent).single()
 
-    /** Results are in the order of [tracks]. Stored matches cost one query and one YouTube request in total. */
-    suspend fun resolveAll(tracks: List<SpotifyTrack>): List<SpotifyResolution> =
+    /**
+     * Results are in the order of [tracks]. Stored matches cost one query and one YouTube request in total.
+     *
+     * [urgent] is for what the listener is waiting for: its searches do not stand in line behind those of a long
+     * list being downloaded or imported. With [forPlayback] a stored match also answers while YouTube cannot be
+     * asked about it, by the names Spotify has, so that a downloaded song plays offline. [onEach] is told each
+     * result, in order, as it comes.
+     */
+    suspend fun resolveAll(
+        tracks: List<SpotifyTrack>,
+        urgent: Boolean = false,
+        forPlayback: Boolean = false,
+        onEach: (SpotifyResolution) -> Unit = {},
+    ): List<SpotifyResolution> =
         coroutineScope {
             val rows =
                 dao
@@ -90,9 +106,15 @@ class SpotifyTrackResolver(
             val songs = loadSongs(rows.values.mapNotNull { it.youtubeId })
             tracks
                 .map { track ->
-                    val stored = rows[track.id]?.let { fromStored(it, songs) }
-                    async { stored ?: searchShared(track) }
-                }.awaitAll()
+                    val row = rows[track.id]
+                    val stored =
+                        if (songs == null && forPlayback && row?.youtubeId != null) {
+                            SpotifyResolution.Matched(row.toSong(row.youtubeId), row.confidence == MatchConfidence.LOW)
+                        } else {
+                            row?.let { fromStored(it, songs.orEmpty()) }
+                        }
+                    async { stored ?: if (urgent) searchAndStore(track, urgent = true) else searchShared(track) }
+                }.map { result -> result.await().also(onEach) }
         }
 
     /** Null when the row cannot answer and YouTube has to be searched. */
@@ -113,10 +135,14 @@ class SpotifyTrackResolver(
         }
     }
 
-    private suspend fun loadSongs(ids: List<String>): Map<String, SongItem> {
+    /** The songs YouTube has for [ids]; null when it could not be asked. */
+    private suspend fun loadSongs(ids: List<String>): Map<String, SongItem>? {
         if (ids.isEmpty()) return emptyMap()
 
-        suspend fun load() = asOwnRequest { songsById(ids.distinct()) }.filterNot { it.isUnavailable }.associateBy { it.id }
+        suspend fun load(): Map<String, SongItem> {
+            val songs = asOwnRequest { withTimeout(REQUEST_TIMEOUT) { songsById(ids.distinct()) } }
+            return songs.filterNot { it.isUnavailable }.associateBy { it.id }
+        }
         return try {
             load()
         } catch (e: CancellationException) {
@@ -129,10 +155,10 @@ class SpotifyTrackResolver(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                emptyMap()
+                null
             }
         } catch (_: Exception) {
-            emptyMap()
+            null
         }
     }
 
@@ -142,7 +168,7 @@ class SpotifyTrackResolver(
      */
     suspend fun complete(song: SongItem): SongItem {
         if (song.duration != null && song.artists.isNotEmpty()) return song
-        val known = loadSongs(listOf(song.id))[song.id] ?: return song
+        val known = loadSongs(listOf(song.id))?.get(song.id) ?: return song
         return song.copy(
             duration = song.duration ?: known.duration,
             artists = song.artists.ifEmpty { known.artists },
@@ -157,7 +183,7 @@ class SpotifyTrackResolver(
     suspend fun candidates(track: SpotifyTrack): List<SongItem> {
         val found = LinkedHashMap<String, SongItem>()
         for (step in buildSearchPlan(track.toMatchQuery(), includeIsrc)) {
-            searchWithRetry(step).filterNot { it.isUnavailable }.forEach { found.getOrPut(it.id) { it } }
+            searchWithRetry(step, urgent = true).filterNot { it.isUnavailable }.forEach { found.getOrPut(it.id) { it } }
         }
         return found.values.take(MAX_CANDIDATES)
     }
@@ -194,7 +220,7 @@ class SpotifyTrackResolver(
     fun links(): Flow<Map<String, String?>> = dao.links(TrackMatcher.VERSION).map { rows -> rows.associate { it.spotifyId to it.youtubeId } }
 
     /** The YouTube song with this video id, for a link the user gave; null when YouTube has none or cannot be asked. */
-    suspend fun songById(videoId: String): SongItem? = loadSongs(listOf(videoId))[videoId]
+    suspend fun songById(videoId: String): SongItem? = loadSongs(listOf(videoId))?.get(videoId)
 
     /** Drops the user's choice for [track]; the next lookup searches again. */
     suspend fun forgetChoice(track: SpotifyTrack) {
@@ -231,11 +257,14 @@ class SpotifyTrackResolver(
         }
     }
 
-    private suspend fun searchAndStore(track: SpotifyTrack): SpotifyResolution {
+    private suspend fun searchAndStore(
+        track: SpotifyTrack,
+        urgent: Boolean = false,
+    ): SpotifyResolution {
         val query = track.toMatchQuery()
         val best =
             try {
-                findSong(query, includeIsrc, search = ::searchWithRetry)
+                findSong(query, includeIsrc) { searchWithRetry(it, urgent) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -266,15 +295,23 @@ class SpotifyTrackResolver(
             ?: SpotifyResolution.NoMatch
     }
 
-    private suspend fun searchWithRetry(step: SearchStep): List<SongItem> =
-        try {
-            searches.withPermit { asOwnRequest { search(step) } }
+    private suspend fun searchWithRetry(
+        step: SearchStep,
+        urgent: Boolean,
+    ): List<SongItem> {
+        // A request that hangs would otherwise hold its place in line for as long as the connection lets it.
+        suspend fun ask() = asOwnRequest { withTimeout(REQUEST_TIMEOUT) { search(step) } }
+
+        suspend fun askInTurn() = if (urgent) ask() else searches.withPermit { ask() }
+        return try {
+            askInTurn()
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             delay(RETRY_DELAY)
-            searches.withPermit { asOwnRequest { search(step) } }
+            askInTurn()
         }
+    }
 
     private companion object {
         const val TAG = "MeldSpotifyMatch"
@@ -282,6 +319,7 @@ class SpotifyTrackResolver(
         // A song missing from YouTube today may be uploaded later.
         val NO_MATCH_TTL_MS = 7.days.inWholeMilliseconds
         val RETRY_DELAY = 1.seconds
+        val REQUEST_TIMEOUT = 15.seconds
         const val MAX_CANDIDATES = 30
     }
 }
@@ -316,6 +354,17 @@ internal fun SpotifyMatchEntity.toTrack() =
         durationMs = durationMs ?: 0,
         explicit = explicit == true,
         isrc = isrc,
+    )
+
+/** The song the match plays, [id] on YouTube, as far as the match table knows it. */
+private fun SpotifyMatchEntity.toSong(id: String) =
+    SongItem(
+        id = id,
+        title = title,
+        thumbnail = "https://i.ytimg.com/vi/$id/hqdefault.jpg",
+        artists = artists.map { ArtistTiny(null, it) },
+        album = null,
+        duration = durationMs?.let { it / 1000 },
     )
 
 internal fun SpotifyTrack.toMatchQuery(): MatchQuery =

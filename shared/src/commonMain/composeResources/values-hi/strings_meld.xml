@@ -110,6 +110,8 @@
     <string name="meld_spotify_notice_liked">Spotify के पसंद किए गए गानों में जोड़ा गया</string>
     <string name="meld_spotify_notice_unliked">Spotify के पसंद किए गए गानों से हटाया गया</string>
     <string name="meld_spotify_notice_failed">Spotify से संपर्क नहीं हो पाया, फिर से कोशिश करें</string>
+    <string name="meld_spotify_notice_searching">YouTube पर गाना ढूंढा जा रहा है…</string>
+    <string name="meld_spotify_notice_youtube_failed">YouTube से जवाब नहीं मिला, फिर से कोशिश करें</string>
     <plurals name="meld_spotify_songs_count">
         <item quantity="one">%1$d गाना</item>
         <item quantity="other">%1$d गाने</item>
@@ -244,6 +246,8 @@
     <string name="meld_video_audio_only">सिर्फ़ ऑडियो</string>
     <string name="meld_downloads_wifi_only">सिर्फ़ Wi-Fi पर डाउनलोड करें</string>
     <string name="meld_downloads_wifi_only_description">डाउनलोड Wi-Fi का इंतज़ार करते हैं। मोबाइल डेटा पर बजाए गए गाने अपने-आप सहेजे नहीं जाते</string>
+    <string name="meld_parallel_downloads">एक साथ डाउनलोड होने वाले गाने</string>
+    <string name="meld_parallel_downloads_description">एक ही समय में कितने गाने डाउनलोड हों। तेज़ कनेक्शन पर ज़्यादा गाने जल्दी डाउनलोड होते हैं, लेकिन बहुत ज़्यादा होने पर YouTube गति घटा सकता है या मना कर सकता है</string>
     <string name="meld_mobile_small_artwork">मोबाइल डेटा पर छोटे कवर</string>
     <string name="meld_mobile_small_artwork_description">कवर छोटे आकार में लोड होते हैं</string>
     <string name="meld_sound_effects_page">ध्वनि और इफ़ेक्ट</string>

@@ -193,6 +193,7 @@ import com.metrolist.shared.constants.MeldMobileAudioQualityKey
 import com.metrolist.shared.constants.MeldMobileSmallArtworkKey
 import com.metrolist.shared.constants.MeldMobileVideoKey
 import com.metrolist.shared.constants.MeldMonoKey
+import com.metrolist.shared.constants.MeldParallelDownloadsKey
 import com.metrolist.shared.constants.MeldQuranSeparateKey
 import com.metrolist.shared.constants.MeldQuranThemeKey
 import com.metrolist.shared.constants.MeldResumeAfterOtherAppsKey
@@ -465,6 +466,9 @@ class Settings(
 
     // Omar Music: keep every song that is listened to on the device.
     var meldAutoDownloadOnPlay by preference(MeldAutoDownloadOnPlayKey, true)
+
+    // Omar Music: how many songs are downloaded at the same time (Android).
+    var meldParallelDownloads by preference(MeldParallelDownloadsKey, 5)
 
     // Omar Music: voice effects on the played audio (Android).
     var meldKaraokeEnabled by preference(MeldKaraokeEnabledKey, false)

@@ -115,6 +115,8 @@
     <string name="meld_spotify_notice_liked">Added to Liked Songs on Spotify</string>
     <string name="meld_spotify_notice_unliked">Removed from Liked Songs on Spotify</string>
     <string name="meld_spotify_notice_failed">Spotify could not be reached, try again</string>
+    <string name="meld_spotify_notice_searching">Looking for the song on YouTube…</string>
+    <string name="meld_spotify_notice_youtube_failed">YouTube did not answer, try again</string>
     <plurals name="meld_spotify_songs_count">
         <item quantity="one">%1$d song</item>
         <item quantity="other">%1$d songs</item>
@@ -273,6 +275,8 @@
     <string name="meld_video_audio_only">Audio only</string>
     <string name="meld_downloads_wifi_only">Download on Wi-Fi only</string>
     <string name="meld_downloads_wifi_only_description">Downloads wait for Wi-Fi. Songs played on mobile data are not kept automatically</string>
+    <string name="meld_parallel_downloads">Songs downloaded at once</string>
+    <string name="meld_parallel_downloads_description">How many songs download at the same time. More is faster on a strong connection, but YouTube may slow down or refuse too many</string>
     <string name="meld_mobile_small_artwork">Smaller artwork on mobile data</string>
     <string name="meld_mobile_small_artwork_description">Covers load at a lower size</string>
     <string name="meld_sound_effects_page">Sound and effects</string>

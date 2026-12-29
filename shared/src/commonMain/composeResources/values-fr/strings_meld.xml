@@ -113,6 +113,8 @@
     <string name="meld_spotify_notice_liked">Ajouté aux Titres likés sur Spotify</string>
     <string name="meld_spotify_notice_unliked">Retiré des Titres likés sur Spotify</string>
     <string name="meld_spotify_notice_failed">Impossible de joindre Spotify, réessayez</string>
+    <string name="meld_spotify_notice_searching">Recherche du titre sur YouTube…</string>
+    <string name="meld_spotify_notice_youtube_failed">YouTube est injoignable, réessayez</string>
     <plurals name="meld_spotify_songs_count">
         <item quantity="one">%1$d titre</item>
         <item quantity="many">%1$d titres</item>
@@ -250,6 +252,8 @@
     <string name="meld_video_audio_only">Audio seulement</string>
     <string name="meld_downloads_wifi_only">Télécharger en Wi-Fi uniquement</string>
     <string name="meld_downloads_wifi_only_description">Les téléchargements attendent le Wi-Fi. Les titres écoutés en données mobiles ne sont pas gardés automatiquement</string>
+    <string name="meld_parallel_downloads">Titres téléchargés à la fois</string>
+    <string name="meld_parallel_downloads_description">Nombre de titres téléchargés en même temps. Un nombre élevé accélère les téléchargements avec une bonne connexion, mais YouTube peut ralentir ou refuser trop de demandes</string>
     <string name="meld_mobile_small_artwork">Pochettes plus petites en données mobiles</string>
     <string name="meld_mobile_small_artwork_description">Les pochettes sont chargées en plus petite taille</string>
     <string name="meld_sound_effects_page">Son et effets</string>

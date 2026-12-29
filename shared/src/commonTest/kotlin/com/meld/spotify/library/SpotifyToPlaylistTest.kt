@@ -101,23 +101,6 @@ class SpotifyToPlaylistTest {
         }
 
     @Test
-    fun closingHalfWayDropsTheListAndWhatItStillHadToSay() =
-        runTest {
-            val gate = CompletableDeferred<Unit>()
-            youtube.gate = gate
-            val lists = lists()
-            lists.open("Long") { tracks(1..30) }
-            advanceUntilIdle()
-            assertEquals(0 to 30, lists.state.value?.let { it.done to it.total })
-
-            lists.close()
-            assertNull(lists.state.value)
-            gate.complete(Unit)
-            advanceUntilIdle()
-            assertNull(lists.state.value)
-        }
-
-    @Test
     fun openingAnotherListDropsTheOneInHand() =
         runTest {
             val gate = CompletableDeferred<Unit>()

@@ -113,6 +113,8 @@
     <string name="meld_spotify_notice_liked">Añadida a Canciones que te gustan en Spotify</string>
     <string name="meld_spotify_notice_unliked">Quitada de Canciones que te gustan en Spotify</string>
     <string name="meld_spotify_notice_failed">No se ha podido conectar con Spotify, inténtalo de nuevo</string>
+    <string name="meld_spotify_notice_searching">Buscando la canción en YouTube…</string>
+    <string name="meld_spotify_notice_youtube_failed">YouTube no ha respondido, inténtalo de nuevo</string>
     <plurals name="meld_spotify_songs_count">
         <item quantity="one">%1$d canción</item>
         <item quantity="many">%1$d canciones</item>
@@ -250,6 +252,8 @@
     <string name="meld_video_audio_only">Solo audio</string>
     <string name="meld_downloads_wifi_only">Descargar solo con Wi-Fi</string>
     <string name="meld_downloads_wifi_only_description">Las descargas esperan al Wi-Fi. Las canciones reproducidas con datos móviles no se guardan automáticamente</string>
+    <string name="meld_parallel_downloads">Canciones descargadas a la vez</string>
+    <string name="meld_parallel_downloads_description">Cuántas canciones se descargan al mismo tiempo. Más es más rápido con una buena conexión, pero YouTube puede ralentizar o rechazar demasiadas solicitudes</string>
     <string name="meld_mobile_small_artwork">Portadas más pequeñas con datos móviles</string>
     <string name="meld_mobile_small_artwork_description">Las portadas se cargan a menor tamaño</string>
     <string name="meld_sound_effects_page">Sonido y efectos</string>

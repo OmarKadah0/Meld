@@ -122,6 +122,8 @@
     <string name="meld_spotify_notice_liked">تمت الإضافة إلى الأغاني المفضلة على Spotify</string>
     <string name="meld_spotify_notice_unliked">تمت الإزالة من الأغاني المفضلة على Spotify</string>
     <string name="meld_spotify_notice_failed">تعذّر الوصول إلى Spotify، أعد المحاولة</string>
+    <string name="meld_spotify_notice_searching">جارٍ البحث عن الأغنية على YouTube…</string>
+    <string name="meld_spotify_notice_youtube_failed">لم يستجب YouTube، أعد المحاولة</string>
     <plurals name="meld_spotify_songs_count">
         <item quantity="zero">%1$d أغنية</item>
         <item quantity="one">%1$d أغنية</item>
@@ -268,6 +270,8 @@
     <string name="meld_video_audio_only">صوت فقط</string>
     <string name="meld_downloads_wifi_only">التنزيل عبر Wi-Fi فقط</string>
     <string name="meld_downloads_wifi_only_description">تنتظر التنزيلات اتصال Wi-Fi. لا تُحفظ تلقائيًا الأغاني المشغّلة على بيانات الجوال</string>
+    <string name="meld_parallel_downloads">عدد الأغاني التي تُنزَّل معًا</string>
+    <string name="meld_parallel_downloads_description">كم أغنية تُنزَّل في الوقت نفسه. العدد الأكبر أسرع على اتصال قوي، لكن YouTube قد يبطئ التنزيل أو يرفضه إذا زاد العدد كثيرًا</string>
     <string name="meld_mobile_small_artwork">أغلفة أصغر على بيانات الجوال</string>
     <string name="meld_mobile_small_artwork_description">تُحمَّل الأغلفة بحجم أصغر</string>
     <string name="meld_sound_effects_page">الصوت والمؤثرات</string>
