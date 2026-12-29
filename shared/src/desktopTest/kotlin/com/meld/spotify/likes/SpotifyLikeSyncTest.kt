@@ -652,6 +652,19 @@ class SpotifyLikeSyncTest {
         }
 
     @Test
+    fun aRequestYouTubesClientDropsDoesNotEndTheImport() =
+        withApp { sync ->
+            // In the first seconds of every start upstream changes its YouTube session and ends the requests under
+            // way with a cancellation. That used to end the import, and with it the sync, until the app was started
+            // again, when the same happened: a library that never finished coming in, and its order never worked out.
+            spotify.like(1..4)
+            youtube.dropped = 3
+            assertTrue(sync.pull(), "the import goes on")
+            assertEquals(setOf("yt1", "yt2", "yt3", "yt4"), songs.keys)
+            assertEquals(0, likes.pendingLikedTrackCount())
+        }
+
+    @Test
     fun cachedLikedSongsFollowALikeAndUnlikeWithoutBeingReadAgain() =
         withApp { sync ->
             val local = local as FakeLocal
@@ -823,7 +836,8 @@ class SpotifyLikeSyncTest {
                 // To Spotify only.
                 app.settings.meldSpotifyLikesPull = false
                 spotify.like(20)
-                sync.syncNow()
+                // Waited for: a "sync now" asked while another is running is dropped, and the one below must not be.
+                sync.sync()
                 SongLikeState.toggleLike(ytSong("yt8", "Song 8"))
                 awaitUntil { spotify.added == listOf(uri(7), uri(8)) }
                 assertFalse(SongLikeState.isLiked("yt20"))
@@ -942,6 +956,49 @@ class SpotifyLikeSyncTest {
                 assertTrue(again.sync.pull(force = true))
                 assertEquals(told, again.settings.meldSpotifyLikesFirstImportAt)
                 assertTrue(again.likeOrder.spotifyInUse)
+            } finally {
+                again.close()
+            }
+        }
+
+    @Test
+    fun aTrackThatCannotBeLookedUpDoesNotHoldUpTheOrderOfTheOthers() =
+        withFile { file ->
+            val day = 24L * 60 * 60 * 1000
+            val local = FakeLocal()
+            // Liked on YouTube Music before Meld came, nobody knows when; number 3 is liked on Spotify too.
+            listOf(3, 90, 91).forEach(local::like)
+            val onSpotify: List<SpotifyTrackItem>
+            val first = App(file, this, local = local)
+            try {
+                first.sync.adopt(first.connection.state.value)
+                first.spotify.like(1..14)
+                first.spotify.likeAt(380 * day, 15)
+                // The lookup of one track fails, every time.
+                first.youtube.failing += "Song 7"
+                first.sync.pull(force = true)
+                assertEquals(1, first.likes.pendingLikedTrackCount())
+                assertEquals(LikeOrigin.OWN, first.likeOrder.origins["yt3"], "told without waiting for the track that is left")
+                assertTrue(first.likeOrder.spotifyInUse)
+                onSpotify = first.spotify.liked.toList()
+            } finally {
+                first.close()
+            }
+
+            // The note of the day the library came in is lost, and the track still cannot be looked up.
+            val again = App(file, this, stored = MapSettings(), local = local)
+            try {
+                again.spotify.liked += onSpotify
+                again.youtube.failing += "Song 7"
+                again.sync.adopt(again.connection.state.value)
+                again.sync.pull(force = true)
+                assertEquals(1, again.likes.pendingLikedTrackCount())
+                assertTrue(again.settings.meldSpotifyLikesFirstImportAt > 0)
+                assertTrue(again.likeOrder.spotifyInUse)
+                // The library by Spotify's dates, then what was liked on YouTube before it and has no date.
+                val shown = orderLikes(local.order(), again.likeOrder)
+                assertEquals((15 downTo 1).filter { it != 7 }.map { "yt$it" } + listOf("yt91", "yt90"), shown)
+                assertTrue("waiting=1" in again.sync.orderReport("test"))
             } finally {
                 again.close()
             }

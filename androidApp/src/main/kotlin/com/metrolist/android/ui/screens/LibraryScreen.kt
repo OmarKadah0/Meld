@@ -19,7 +19,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +30,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -43,9 +41,6 @@ import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedTextField
@@ -90,13 +85,13 @@ import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.extensions.isInternetConnected
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.playback.LocalPlayerConnection
-import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
 import com.metrolist.android.ui.component.SwipeGestureHandler
 import com.metrolist.android.ui.component.tabContentTopPadding
 import com.metrolist.android.ui.components.handleItemClick
 import com.metrolist.android.ui.menu.AlbumMenu
 import com.metrolist.android.ui.menu.ArtistMenu
 import com.metrolist.android.ui.menu.CollectionExportDialog
+import com.metrolist.android.ui.menu.MediaMenuBottomSheet
 import com.metrolist.android.ui.menu.PlaylistMenu
 import com.metrolist.android.ui.menu.PodcastMenu
 import com.metrolist.android.ui.menu.SongMenu
@@ -137,6 +132,7 @@ import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.PodcastItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
+import com.metrolist.shared.playback.fromPlaylist
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.HiddenLibraryItem
 import com.metrolist.shared.settings.HiddenLibraryItems
@@ -152,6 +148,7 @@ import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.FabMenuPopup
 import com.metrolist.shared.ui.components.LibraryItemContainer
+import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlaylistDeleteConfirmation
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.RefreshIndicator
@@ -159,6 +156,8 @@ import com.metrolist.shared.ui.components.ScrollingAddButton
 import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.components.rememberScrollingFabState
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.menu.MediaMenuModel
+import com.metrolist.shared.ui.menu.MediaMenuSheetContent
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.menu.loadMediaItemSongs
 import com.metrolist.shared.ui.menu.toggleAlbumInLibrary
@@ -262,6 +261,14 @@ fun LibraryScreen(
                     LibraryFilterType.PODCASTS -> {
                         LibraryFilter.PODCASTS
                     }
+
+                    LibraryFilterType.DOWNLOADED -> {
+                        LibraryFilter.DOWNLOADED
+                    }
+
+                    LibraryFilterType.LIKED -> {
+                        LibraryFilter.LIKED
+                    }
                 },
             )
         }
@@ -323,6 +330,7 @@ fun LibraryScreen(
                 .playlistSongs(item.id)
                 .first()
                 .map { it.song.toSongItem() }
+                .fromPlaylist(item.id)
         }
         return loadMediaItemSongs(item)
     }
@@ -474,6 +482,8 @@ fun LibraryScreen(
                 LibraryFilter.ARTISTS -> LibraryFilterType.ARTISTS
                 LibraryFilter.ALBUMS -> LibraryFilterType.ALBUMS
                 LibraryFilter.PODCASTS -> LibraryFilterType.PODCASTS
+                LibraryFilter.DOWNLOADED -> LibraryFilterType.DOWNLOADED
+                LibraryFilter.LIKED -> LibraryFilterType.LIKED
             }
     }
 
@@ -522,6 +532,9 @@ fun LibraryScreen(
                     text = libraryContentText(),
                     items = uiState.items,
                     albumItems = uiState.albums,
+                    downloadedItems = uiState.downloadedSongs,
+                    downloadedAlbums = uiState.downloadedAlbums,
+                    downloadedCollectionSongIds = uiState.downloadedCollectionSongIds,
                     autoPlaylists = autoPlaylists,
                     hiddenItemKeys = hiddenItemKeys,
                     isLoading = uiState.isLoading,
@@ -769,20 +782,23 @@ fun LibraryScreen(
             }
 
             else -> {
-                AdaptiveModalBottomSheet(onDismissRequest = { menuItem = null }) {
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 24.dp)) {
-                        ListItem(
-                            leadingContent = { Icon(MetrolistIcons.Filled.VisibilityOff, contentDescription = null) },
-                            modifier =
-                                Modifier
-                                    .tvFocusHighlight(RoundedCornerShape(12.dp))
-                                    .clickable {
+                val model =
+                    MediaMenuModel(
+                        title = hiddenItem.title,
+                        subtitle = hiddenItem.author ?: hiddenItem.subtitle,
+                        thumbnail = hiddenItem.thumbnail,
+                        actionGroups =
+                            listOf(
+                                listOf(
+                                    PlayerMenuAction(MetrolistIcons.Filled.VisibilityOff, stringResource(Res.string.hide_from_library)) {
                                         hideFromLibrary()
                                         menuItem = null
-                                    }.padding(horizontal = 4.dp),
-                            elevation = ListItemDefaults.elevation(elevation = 0.dp),
-                        ) { Text(stringResource(Res.string.hide_from_library)) }
-                    }
+                                    },
+                                ),
+                            ),
+                    )
+                MediaMenuBottomSheet(model = model, onDismissRequest = { menuItem = null }) {
+                    MediaMenuSheetContent(model)
                 }
             }
         }

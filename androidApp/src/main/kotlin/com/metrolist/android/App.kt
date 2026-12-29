@@ -35,6 +35,7 @@ import com.meld.android.download.relinkFolderDownloads
 import com.meld.android.meldModule
 import com.meld.android.network.MeteredNetworkWatch
 import com.meld.android.quran.KahfReminder
+import com.meld.migration.repairLegacySpotifySongs
 import com.metrolist.android.backup.BackupRestoreManager
 import com.metrolist.android.carlights.CarLights
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
@@ -48,6 +49,7 @@ import com.metrolist.android.playback.DownloadService
 import com.metrolist.android.playback.MusicService
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.playback.SongDownloadManager
+import com.metrolist.android.playback.SoundProof
 import com.metrolist.android.playlistimport.AndroidPlaylistImportNotifier
 import com.metrolist.android.quicksettings.MusicRecognizerTileService
 import com.metrolist.android.recognition.MusicRecognitionService
@@ -355,6 +357,9 @@ class App :
         get<CoroutineScope>().launch {
             BlockedContent.refreshAiSlopBlocklist()
         }
+        get<CoroutineScope>().launch(Dispatchers.IO) {
+            SoundProof.observe(cacheDir)
+        }
 
         AppUpdateManager.ensureNotificationChannel(this)
         val nm = NotificationManagerCompat.from(this)
@@ -448,6 +453,8 @@ class App :
     private fun startDatabaseDependentServices() {
         get<CoroutineScope>().launch(Dispatchers.IO) {
             SongLikeState.recoverDatabaseLikes(get<MusicDatabase>())
+            // Meld: the songs the pre-KMP app left under a Spotify name become YouTube songs.
+            repairLegacySpotifySongs(get<MusicDatabase>())
         }
         get<CoroutineScope>().launch(Dispatchers.IO) { SentryManager.reportPlaybackClientStats() }
         get<CoroutineScope>().launch {
@@ -498,7 +505,7 @@ class App :
         }
         get<CoroutineScope>().launch {
             val now = System.currentTimeMillis()
-            if (PlaybackNetworkStateStore.current.connected &&
+            if (Settings.shared.autoDownloadPlaylistAdditions && PlaybackNetworkStateStore.current.connected &&
                 startupMaintenanceDue(Settings.shared.androidLastTrackedPlaylistSync, now, TRACKED_PLAYLIST_SYNC_INTERVAL_MS)
             ) {
                 if (get<SongDownloadManager>().syncTrackedPlaylists()) Settings.shared.androidLastTrackedPlaylistSync = now

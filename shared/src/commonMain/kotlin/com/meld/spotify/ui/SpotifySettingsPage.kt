@@ -5,6 +5,13 @@ package com.meld.spotify.ui
 import com.metrolist.shared.generated.resources.meld_home_from_listening_description
 import com.metrolist.shared.generated.resources.meld_home_from_listening
 import com.meld.spotify.library.refreshSpotifyInHome
+import com.meld.spotify.SpotifyNotice
+import com.meld.spotify.SpotifyNotices
+import com.metrolist.shared.BuildConfig
+import com.metrolist.shared.generated.resources.meld_liked_order_report
+import com.metrolist.shared.generated.resources.meld_liked_order_report_description
+import com.metrolist.shared.ui.utils.setText
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,8 +29,10 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
@@ -32,6 +41,12 @@ import com.meld.spotify.likes.SpotifyLikeSyncResult
 import com.meld.spotify.likes.SpotifyLikeSyncStatus
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.account
+import com.metrolist.shared.generated.resources.android_auto_title
+import com.metrolist.shared.generated.resources.meld_auto_order
+import com.metrolist.shared.generated.resources.meld_auto_order_description
+import com.metrolist.shared.generated.resources.meld_home_order
+import com.metrolist.shared.generated.resources.meld_home_order_description
+import com.metrolist.shared.discord.platformOs
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.import_provider_spotify
 import com.metrolist.shared.generated.resources.meld_spotify_connect
@@ -96,6 +111,8 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
     val likeSync = remember { KoinPlatform.getKoin().getOrNull<SpotifyLikeSync>() }
     val likeStatus = likeSync?.status?.collectAsState()?.value
     val settings = Settings.shared
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     LaunchedEffect(connection) { connection.refresh() }
 
     val status =
@@ -186,6 +203,22 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
                     checked = settings.meldSpotifyOnHome && settings.meldHomeSpotifyOnly,
                     enabled = settings.meldSpotifyOnHome,
                 ) { settings.meldHomeSpotifyOnly = it }
+                action(
+                    id = "spotifyHomeOrder",
+                    title = stringResource(Res.string.meld_home_order),
+                    description = stringResource(Res.string.meld_home_order_description),
+                    enabled = settings.meldSpotifyOnHome,
+                ) { SpotifyOrderEditor.editing = SpotifyOrderKind.HOME }
+            }
+            // The car's media browser is Android's alone.
+            if (platformOs == "Android") {
+                group("spotifyAuto", stringResource(Res.string.android_auto_title)) {
+                    action(
+                        id = "spotifyAutoOrder",
+                        title = stringResource(Res.string.meld_auto_order),
+                        description = stringResource(Res.string.meld_auto_order_description),
+                    ) { SpotifyOrderEditor.editing = SpotifyOrderKind.AUTO }
+                }
             }
         }
         if (likeSync != null && likeStatus != null && state is SpotifyConnectionState.Connected) {
@@ -221,6 +254,17 @@ internal fun SettingsUiRegistryBuilder.spotifyPage(hostSignIn: (() -> Unit)?): S
                     enabled = !likeStatus.syncing && (settings.meldSpotifyLikesPush || settings.meldSpotifyLikesPull),
                     onClick = likeSync::syncNow,
                 )
+                // For a bug report on the order of the liked songs: its shape, with no song in it.
+                action(
+                    id = "meldLikedOrderReport",
+                    title = stringResource(Res.string.meld_liked_order_report),
+                    description = stringResource(Res.string.meld_liked_order_report_description),
+                ) {
+                    scope.launch {
+                        clipboard.setText(likeSync.orderReport(BuildConfig.APP_VERSION))
+                        SpotifyNotices.show(SpotifyNotice.COPIED)
+                    }
+                }
             }
         }
     }

@@ -16,7 +16,7 @@ if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; t
   source=('meld-music.desktop')
   sha256sums=('8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
 else
-  source=("meld-kmp::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main"
+  source=("meld::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main"
           'meld-music.desktop')
   sha256sums=('SKIP'
               '8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
@@ -26,7 +26,7 @@ _source_dir() {
   if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
     printf '%s\n' "$_project_dir"
   else
-    printf '%s\n' "$srcdir/meld-kmp"
+    printf '%s\n' "$srcdir/meld"
   fi
 }
 

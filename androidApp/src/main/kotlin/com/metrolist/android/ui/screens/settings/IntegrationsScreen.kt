@@ -6,6 +6,8 @@
 package com.metrolist.android.ui.screens.settings
 
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -14,9 +16,11 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.meld.android.spotify.rememberSpotifySignIn
 import com.metrolist.android.LocalMiniPlayerBottomInset
+import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.ui.screens.rememberDeviceConnectSettingsHost
 import com.metrolist.android.utils.copyToClipboard
@@ -47,6 +51,14 @@ fun IntegrationsScreen(
     val isPlaying by playerConnection?.isPlaying?.collectAsState(initial = false) ?: remember { mutableStateOf(false) }
     val isLoading by playerConnection?.isPlaybackLoading?.collectAsState() ?: remember { mutableStateOf(false) }
     val discordLoginInProgress = DiscordLoginFlow.isActive
+    // From API 36 other devices cannot reach the remote API until the local network permission is granted.
+    val localNetworkPermission = AndroidDeviceConnect.requiredLocalNetworkPermission()
+    var localNetworkResult by remember { mutableStateOf<((Boolean) -> Unit)?>(null) }
+    val localNetworkLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            localNetworkResult?.invoke(granted)
+            localNetworkResult = null
+        }
 
     LaunchedEffect(discordLoginInProgress) {
         if (discordLoginInProgress) {
@@ -92,7 +104,19 @@ fun IntegrationsScreen(
                 onOpenListenTogether = onNavigateToListenTogether,
                 onSpotifySignIn = rememberSpotifySignIn(),
                 onOpenUrl = { url -> val _ = runCatching { context.openDiscordUrl(url) } },
+                onRequestLocalNetworkAccess =
+                    localNetworkPermission?.let { permission ->
+                        { onResult ->
+                            if (AndroidDeviceConnect.canUseLocalNetwork(context)) {
+                                onResult(true)
+                            } else {
+                                localNetworkResult = onResult
+                                localNetworkLauncher.launch(permission)
+                            }
+                        }
+                    },
                 onCopyText = { label, text -> context.copyToClipboard(label, text, copiedMessage) },
+                onCopySensitiveText = { label, text -> context.copyToClipboard(label, text, copiedMessage, sensitive = true) },
                 onMessage = { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() },
                 carLightsSettings = carLightsSettings(),
             ),

@@ -198,7 +198,7 @@ fun BottomSheet(
     modifier: Modifier = Modifier,
     collapsedHeaderHeight: Dp = state.collapsedBound,
     background: @Composable (BoxScope.() -> Unit) = { },
-    prepareDismissal: (() -> (() -> Unit))? = null,
+    prepareDismissal: (() -> (() -> Unit)?)? = null,
     collapsedContentAlpha: (Float) -> Float = { progress -> 1f - (progress * 4).coerceAtMost(1f) },
     contentAlpha: (Float) -> Float = { progress -> ((progress - 0.15f) * 4).coerceIn(0f, 1f) },
     isCollapsedContentClickable: Boolean = true,
@@ -666,6 +666,29 @@ class BottomSheetState(
         } else if (lower != null && target > value && value <= lower) {
             animatable.snapTo(lower + BOUND_EPSILON)
         }
+    }
+
+    private var collapseSeekStart: Dp? = null
+
+    internal val isSeekingCollapse: Boolean
+        get() = collapseSeekStart != null
+
+    /** Holds the sheet [fraction] of the way from where the seek started to the collapsed bound, like a drag. */
+    internal fun seekCollapse(fraction: Float) {
+        val start =
+            collapseSeekStart ?: value.also {
+                collapseSeekStart = it
+                isDragging = true
+            }
+        coroutineScope.launch { animatable.snapTo(start + (collapsedBound - start) * fraction) }
+    }
+
+    /** Ends a [seekCollapse]; a cancelled seek settles back on the current anchor. */
+    internal fun endCollapseSeek(cancelled: Boolean) {
+        if (collapseSeekStart == null) return
+        collapseSeekStart = null
+        isDragging = false
+        if (cancelled) resumeAnimation()
     }
 
     fun snapTo(value: Dp) {

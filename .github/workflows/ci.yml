@@ -5,7 +5,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/kmp-migration]
+    branches: [main, next]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -107,6 +107,7 @@ jobs:
 
       - name: Assemble the debug APK
         run: >-
-          ./gradlew :androidApp:assembleDebug --no-daemon
+          # The standard flavor is the one Meld ships; upstream's foss flavor is not built here.
+          ./gradlew :androidApp:assembleStandardDebug --no-daemon
           "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
           -Pmetrolist.sourceRevision=

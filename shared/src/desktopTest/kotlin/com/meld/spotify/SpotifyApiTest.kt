@@ -95,7 +95,12 @@ private class FakeSpotify(
             when (request.url.host) {
                 "open.spotify.com" -> {
                     assertEquals("sp_dc=$COOKIE", request.headers[HttpHeaders.Cookie])
-                    onToken(tokenExchanges.incrementAndGet())
+                    // Spotify and the device agree on the time here: a refused code is not the clock.
+                    if (request.url.encodedPath == "/api/server-time") {
+                        respond("""{"serverTime":${clock() / 1000}}""")
+                    } else {
+                        onToken(tokenExchanges.incrementAndGet())
+                    }
                 }
 
                 "clienttoken.spotify.com" -> {
@@ -505,6 +510,36 @@ class SpotifyApiTest {
                     .variables
                     .str("timeZone"),
             )
+        }
+
+    @Test
+    fun aServiceOfSpotifyThatFailsIsNotSpotifyHavingChanged() =
+        runBlocking<Unit> {
+            val spotify = FakeSpotify().signedIn(accessToken = "access")
+            // As the gateway said it on the day of 1.0.0: the answer is 200 and the failure is in the error.
+            val failure = "Exception while fetching data (/_entities[0]/library/tracks) : Failed call to collection-view with status '503' and reason 'Service Unavailable'"
+            for (data in listOf("""{"me":null}""", """{"me":{"library":null}}""")) {
+                spotify.onQuery = { respond("""{"data":$data,"errors":[{"message":"$failure"}]}""") }
+                assertEquals(503, assertFailsWith<SpotifyError.Unavailable> { spotify.api().likedSongs() }.status)
+            }
+            // A service that takes too long says it by name.
+            val slow = "Exception while fetching data (/searchV2) : DEADLINE_EXCEEDED: CallOptions deadline exceeded after 4.999s."
+            spotify.onQuery = { respond("""{"data":{"searchV2":null},"errors":[{"message":"$slow"}]}""") }
+            assertEquals(504, assertFailsWith<SpotifyError.Unavailable> { spotify.api().search("anything") }.status)
+        }
+
+    @Test
+    fun aSearchTermLongerThanSpotifyTakesIsCut() =
+        runBlocking<Unit> {
+            val spotify = FakeSpotify().signedIn(accessToken = "access")
+            spotify.onQuery = { respond("""{"data":{"searchV2":{}}}""") }
+            // 249 letters and a character of two units: cutting at 250 would leave half of it.
+            runCatching { spotify.api().search("a".repeat(249) + "\uD83C\uDFB5" + "b".repeat(300)) }
+            assertEquals("a".repeat(249), spotify.queries.single().variables.str("searchTerm"))
+
+            spotify.queries.clear()
+            runCatching { spotify.api().search("a short one") }
+            assertEquals("a short one", spotify.queries.single().variables.str("searchTerm"))
         }
 
     @Test

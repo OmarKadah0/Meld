@@ -100,6 +100,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun AppContentHost(
+    requestBackgroundFocus: () -> Unit,
     route: Screen,
     colorScheme: ColorScheme,
     libraryGridState: LazyGridState,
@@ -207,6 +208,7 @@ fun AppContentHost(
 
                     Screen.Search -> {
                         SearchResultsList(
+                            requestBackgroundFocus = requestBackgroundFocus,
                             colorScheme = colorScheme,
                             onBack = {
                                 SearchState.reset()
@@ -233,7 +235,7 @@ fun AppContentHost(
                                 when (destination) {
                                     Screen.Library -> {
                                         LibraryScreen(
-                                            LibraryContentState.librarySections,
+                                            LibraryContentState.libraryItems,
                                             colorScheme,
                                             libraryGridState,
                                             onScrollStateChange = onLibraryScrollStateChange,

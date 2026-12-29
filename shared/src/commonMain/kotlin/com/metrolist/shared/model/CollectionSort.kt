@@ -12,6 +12,7 @@ enum class CollectionSort {
     LAST_USED,
     MOST_PLAYED,
     MANUAL,
+    DURATION,
 }
 
 data class CollectionMeta(
@@ -113,6 +114,10 @@ fun List<SongItem>.presentCollection(
                 }
                 val byArtist = if (direction == SortDirection.DESCENDING) compareByDescending(artistKey) else compareBy(artistKey)
                 return filtered.sortedWith(byArtist.thenByDescending { meta(it)?.timestamp ?: 0L })
+            }
+
+            CollectionSort.DURATION -> {
+                return filtered.sortedForPlaylist(PlaylistSongSort.DURATION, direction)
             }
 
             CollectionSort.SIZE -> {

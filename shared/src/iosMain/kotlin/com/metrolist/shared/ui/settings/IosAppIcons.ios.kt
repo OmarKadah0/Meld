@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import com.meld.branding.MeldAppIcon
+import com.meld.branding.meldAppIcon
 import com.meld.branding.meldAppIconChoices
 import com.metrolist.shared.settings.Settings
 import platform.Foundation.NSNotificationCenter
@@ -65,5 +66,7 @@ actual fun rememberIosAppIconActions(onError: () -> Unit): IosAppIconActions {
         onDispose { NSNotificationCenter.defaultCenter.removeObserver(observer) }
     }
     val choices = if (supported) meldAppIconChoices() else emptyList()
-    return IosAppIconActions(choices) { IosAppIconSelection.select(it) { latestError.value() } }
+    // Meld: the label of the icon in use, read the way the settings page reads it.
+    val selectedIconLabel = choices.firstOrNull { it.id == Settings.shared.meldAppIcon.name }?.label
+    return IosAppIconActions(choices, selectedIconLabel) { IosAppIconSelection.select(it) { latestError.value() } }
 }

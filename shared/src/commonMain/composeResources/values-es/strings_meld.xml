@@ -158,6 +158,20 @@
     <string name="meld_local_cover_change">Cambiar portada</string>
     <string name="meld_local_cover_change_description">Elige una imagen para esta canción</string>
     <string name="meld_local_cover_remove">Quitar la portada personalizada</string>
+    <string name="meld_to_playlist_matching">Buscando estas canciones en YouTube Music…</string>
+    <plurals name="meld_to_playlist_left_out">
+        <item quantity="one">%1$d canción no está en YouTube Music y se deja fuera.</item>
+        <item quantity="many">%1$d canciones no están en YouTube Music y se dejan fuera.</item>
+        <item quantity="other">%1$d canciones no están en YouTube Music y se dejan fuera.</item>
+    </plurals>
+    <string name="meld_to_playlist_none">Ninguna de estas canciones está en YouTube Music.</string>
+    <string name="meld_home_order">Orden de las filas de Spotify</string>
+    <string name="meld_home_order_description">Arrastra las filas de Spotify de Inicio al orden que prefieras y desactiva las que no quieras ver. Las filas que Spotify añada más adelante van al final.</string>
+    <string name="meld_home_order_empty">Las filas aparecen aquí cuando Inicio las ha cargado.</string>
+    <string name="meld_auto_order">Orden de la carpeta de Spotify</string>
+    <string name="meld_auto_order_description">Arrastra Canciones que te gustan y tus playlists al orden en que el coche debe mostrarlas. Las playlists nuevas van al final.</string>
+    <string name="meld_liked_order_report">Copiar un informe del orden de las canciones que te gustan</string>
+    <string name="meld_liked_order_report_description">Para informar de un error en el orden de las canciones que te gustan. Solo contiene posiciones y fechas: ninguna canción, artista ni cuenta.</string>
     <string name="meld_artist_download_all">Descargar todas las canciones</string>
     <string name="meld_auto_download_on_play">Descargar las canciones que reproduces</string>
     <string name="meld_auto_download_on_play_description">Cada canción que escuchas durante 15 segundos se descarga en este dispositivo para reproducirla sin conexión. Usa almacenamiento y datos.</string>

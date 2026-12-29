@@ -27,6 +27,10 @@ import com.meld.spotify.download.SpotifyKeptDownloads
 import com.meld.spotify.library.SessionSpotifyLibrary
 import com.meld.spotify.library.SpotifyCollectionActions
 import com.meld.spotify.library.SpotifyInAuto
+import com.meld.spotify.library.SpotifyToPlaylist
+import com.meld.spotify.library.HostAddToPlaylist
+import com.meld.spotify.library.turnedOffIn
+import com.meld.spotify.library.userOrderOf
 import com.meld.spotify.library.SessionSpotifyPlaylists
 import com.meld.spotify.library.SpotifyInHome
 import com.meld.spotify.library.SpotifyInLibrary
@@ -36,6 +40,7 @@ import com.meld.spotify.library.SpotifyLibraryStore
 import com.meld.spotify.library.SpotifyPlaylistEditor
 import com.meld.spotify.library.SpotifyPlaylistPicker
 import com.meld.spotify.library.SpotifyPlaylistRemote
+import com.meld.spotify.likes.HeldLikes
 import com.meld.spotify.likes.SessionSpotifyLikes
 import com.meld.spotify.likes.SongLikeStateLikes
 import com.meld.spotify.likes.SpotifyLikeSync
@@ -57,6 +62,8 @@ import com.meld.spotify.playback.SpotifyTrackResolver
 import com.meld.spotify.playback.SpotifyVersionPicker
 import com.meld.spotify.ui.SpotifySignInWindow
 import com.metrolist.shared.model.SearchFilter
+import com.meld.migration.LegacySpotifySongs
+import com.meld.migration.SongLikeStateLegacyLikes
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.network.createHttpClient
 import com.metrolist.shared.settings.Settings
@@ -69,6 +76,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.core.scope.Scope
@@ -94,9 +102,11 @@ fun meldModule(
     localFiles: (Scope.() -> LocalFiles)? = null,
     localCoverFiles: (Scope.() -> LocalCoverFiles)? = null,
     signInWindow: SpotifySignInWindow? = null,
+    addToPlaylist: ((List<SongItem>) -> Unit)? = null,
 ): Module =
     module {
         if (signInWindow != null) single { signInWindow }
+        if (addToPlaylist != null) single { HostAddToPlaylist(addToPlaylist) }
         single<LocalSongDao> { get<MeldDatabase>().localSongDao() }
         single { LocalCovers(get(), localCoverFiles?.invoke(this), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
         single { SpotifyPlaylistLocalSongs(get(), get()) }
@@ -145,11 +155,24 @@ fun meldModule(
                 onManualChange = backup::changed,
             )
         }
+        // The songs the pre-KMP app left under a Spotify name; each platform starts it once the library is open.
+        single {
+            val resolver = get<SpotifyTrackResolver>()
+            LegacySpotifySongs(
+                resolve = resolver::resolve,
+                matches = get(),
+                songsById = { GlobalYouTubeRepository.instance.getSongsMetadata(it) },
+                likes = SongLikeStateLegacyLikes,
+                scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+                now = { Clock.System.now().toEpochMilliseconds() },
+                log = { YtLogger.d("MeldMigration", it) },
+            )
+        }
         single<SpotifyLibrary> { SessionSpotifyLibrary(get()) }
         single {
             SpotifyLibraryStore(get(), get(), CoroutineScope(SupervisorJob() + Dispatchers.Default), mixes = { id -> get<SpotifyFromListening>().mix(id) })
         }
-        single { SpotifyInAuto(get(), getOrNull(), get<SpotifySessionOwner>()) }
+        single { SpotifyInAuto(get(), getOrNull(), get<SpotifySessionOwner>()) { userOrderOf(Settings.shared.meldSpotifyAutoOrder) } }
         single { SpotifyInLibrary(CoroutineScope(SupervisorJob() + Dispatchers.Default), get(), get()) }
         single {
             val owner = get<SpotifySessionOwner>()
@@ -215,6 +238,8 @@ fun meldModule(
                 categories = { owner.call { musicCategories() } },
                 browse = { uri -> owner.call { browsePage(uri) } },
                 fromListening = { if (Settings.shared.meldHomeFromListening) get<SpotifyFromListening>().shelves() else emptyList() },
+                order = snapshotFlow { userOrderOf(Settings.shared.meldSpotifyHomeOrder) },
+                off = snapshotFlow { turnedOffIn(Settings.shared.meldSpotifyHomeOrder) },
             )
         }
         single {
@@ -258,6 +283,14 @@ fun meldModule(
                 scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
             )
         }
+        // The two Compose states the order of the liked songs is read from are made here, when the app starts and
+        // before anything is drawn. Made later, by whichever thread first needed them, they could come to exist
+        // while a screen was being composed, and that screen then crashed reading them (Sentry MELD-3T).
+        single(named("meldLikeOrderStates"), createdAtStart = true) {
+            SpotifyLikedOrder.data
+            HeldLikes.likes
+            Unit
+        }
         // The like sync runs from app start on every platform; it is built off the main thread, as it opens the session and the database.
         single(named("meldLikeSyncStart"), createdAtStart = true) {
             CoroutineScope(Dispatchers.Default).launch { get<SpotifyLikeSync>().start() }
@@ -284,9 +317,14 @@ fun meldModule(
                     logger = { YtLogger.d("MeldSpotify", it) },
                 )
             }
-            single(named("meldKeptDownloadsStart"), createdAtStart = true) { get<SpotifyKeptDownloads>().start() }
+            // Off the main thread like the like sync: it needs the session and its HTTP client, which a slow phone
+            // takes seconds to make, and the app was not answering meanwhile (Sentry MELD-3R, MELD-5A).
+            single(named("meldKeptDownloadsStart"), createdAtStart = true) {
+                CoroutineScope(Dispatchers.Default).launch { get<SpotifyKeptDownloads>().start() }
+            }
         }
         single { SpotifyVersionPicker(get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+        single { SpotifyToPlaylist(get(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
         // The player is driven from the main thread, as from the screens.
         single { SpotifyCollectionActions(get(), getOrNull(), getOrNull(), CoroutineScope(SupervisorJob() + Dispatchers.Main)) }
         single {
@@ -309,7 +347,15 @@ fun meldModule(
         // A queue of a Spotify list the app was closed on is gone on with. Only then: otherwise nothing here
         // touches the player before a Spotify track list is opened.
         single(named("meldQueueResumeStart"), createdAtStart = true) {
-            if (Settings.shared.meldSpotifyQueueSource.isNotBlank()) CoroutineScope(Dispatchers.Main).launch { get<SpotifyQueuePlayback>().resume() }
+            if (Settings.shared.meldSpotifyQueueSource.isNotBlank()) {
+                CoroutineScope(Dispatchers.Default).launch {
+                    // What the feeder is made of is slow to build (the session, its HTTP client, the databases):
+                    // that part is done here, and only the feeder itself is made on the main thread, where it runs.
+                    get<SpotifyTrackResolver>()
+                    get<SpotifyLibraryStore>()
+                    withContext(Dispatchers.Main) { get<SpotifyQueuePlayback>().resume() }
+                }
+            }
         }
     }
 

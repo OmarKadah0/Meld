@@ -101,8 +101,8 @@ jobs:
         run: |
           # The plugin portal sometimes drops a request; one retry clears it.
           build() {
-            ./gradlew :androidApp:assembleRelease --no-daemon --no-configuration-cache \
-              -x :androidApp:lintVitalRelease --max-workers="$(nproc)" \
+            ./gradlew :androidApp:assembleStandardRelease --no-daemon --no-configuration-cache \
+              -x :androidApp:lintVitalStandardRelease --max-workers="$(nproc)" \
               "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
           }
           build || { echo "Build failed, retrying once"; sleep 20; build; }
@@ -112,8 +112,8 @@ jobs:
         run: |
           set -euo pipefail
           tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          apks=(androidApp/build/outputs/apk/release/*.apk)
-          [[ ${#apks[@]} -eq 1 ]] || { echo "Expected one release APK, found ${#apks[@]}" >&2; ls -la androidApp/build/outputs/apk/release; exit 1; }
+          apks=(androidApp/build/outputs/apk/standard/release/*.apk)
+          [[ ${#apks[@]} -eq 1 ]] || { echo "Expected one release APK, found ${#apks[@]}" >&2; ls -la androidApp/build/outputs/apk/standard/release; exit 1; }
           apk="${apks[0]}"
           badging="$("$tools/aapt2" dump badging "$apk" | head -1)"
           echo "$badging"

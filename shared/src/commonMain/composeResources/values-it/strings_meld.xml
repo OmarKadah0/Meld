@@ -158,6 +158,20 @@
     <string name="meld_local_cover_change">Cambia copertina</string>
     <string name="meld_local_cover_change_description">Scegli un'immagine per questo brano</string>
     <string name="meld_local_cover_remove">Rimuovi la copertina personalizzata</string>
+    <string name="meld_to_playlist_matching">Ricerca di questi brani su YouTube Music…</string>
+    <plurals name="meld_to_playlist_left_out">
+        <item quantity="one">%1$d brano non è su YouTube Music e viene lasciato fuori.</item>
+        <item quantity="many">%1$d brani non sono su YouTube Music e vengono lasciati fuori.</item>
+        <item quantity="other">%1$d brani non sono su YouTube Music e vengono lasciati fuori.</item>
+    </plurals>
+    <string name="meld_to_playlist_none">Nessuno di questi brani è su YouTube Music.</string>
+    <string name="meld_home_order">Ordine delle righe di Spotify</string>
+    <string name="meld_home_order_description">Trascina le righe di Spotify della Home nell'ordine che preferisci e spegni quelle che non vuoi vedere. Le righe che Spotify aggiunge in seguito vanno in fondo.</string>
+    <string name="meld_home_order_empty">Le righe compaiono qui dopo che la Home le ha caricate.</string>
+    <string name="meld_auto_order">Ordine della cartella Spotify</string>
+    <string name="meld_auto_order_description">Trascina Brani che ti piacciono e le tue playlist nell'ordine in cui l'auto deve mostrarli. Le playlist nuove vanno in fondo.</string>
+    <string name="meld_liked_order_report">Copia un rapporto sull'ordine dei brani che ti piacciono</string>
+    <string name="meld_liked_order_report_description">Per segnalare un errore nell'ordine dei brani che ti piacciono. Contiene solo posizioni e date: nessun brano, artista o account.</string>
     <string name="meld_artist_download_all">Scarica tutti i brani</string>
     <string name="meld_auto_download_on_play">Scarica i brani che ascolti</string>
     <string name="meld_auto_download_on_play_description">Ogni brano ascoltato per 15 secondi viene scaricato su questo dispositivo, così potrai riprodurlo offline. Usa spazio e dati.</string>

@@ -41,7 +41,7 @@ internal data class AutoPlaylistPresentationInput(
     val topDirection: SortDirection,
     val reorder: Boolean = false,
     val likedSongRecency: List<String> = emptyList(),
-    val listeningTimes: Map<String, Long> = emptyMap(),
+    val playbackValues: Map<String, Long> = emptyMap(),
     val downloadFilter: DownloadPlaylistFilterState = DownloadPlaylistFilterState(),
     val cachedCustomOrder: List<String> = emptyList(),
     // Omar Music: downloads whose lyrics contain the query, and the one artist to show.
@@ -59,7 +59,7 @@ internal data class AutoPlaylistPresentationInput(
 
 internal fun AutoPlaylistPresentationInput.withSongSorting(
     locked: Boolean,
-    listeningTimes: () -> Map<String, Long>,
+    playbackValues: Map<String, Long>,
 ): AutoPlaylistPresentationInput =
     copy(
         reorder =
@@ -68,7 +68,7 @@ internal fun AutoPlaylistPresentationInput.withSongSorting(
                 "cached" -> collectionSort.isReordering(locked, true)
                 else -> false
             },
-        listeningTimes = if (playlistSort == PlaylistSongSort.LISTENING_TIME) listeningTimes() else emptyMap(),
+        playbackValues = playbackValues,
     )
 
 internal suspend fun prepareAutoPlaylistSongs(
@@ -128,7 +128,7 @@ internal suspend fun prepareAutoPlaylistSongs(
                                 playlistSort,
                                 playlistDirection,
                                 likedSongRecency,
-                                listeningTimes,
+                                playbackValues,
                             )
                         }
                     ordered.filterForPlaylistSearch(query)
@@ -136,7 +136,7 @@ internal suspend fun prepareAutoPlaylistSongs(
 
                 "uploaded", "podcasts", "SE" -> {
                     songs
-                        .sortedForPlaylist(playlistSort, playlistDirection, listeningTimes = listeningTimes)
+                        .sortedForPlaylist(playlistSort, playlistDirection, playbackValues = playbackValues)
                         .filterForPlaylistSearch(query)
                 }
 

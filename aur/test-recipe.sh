@@ -5,7 +5,7 @@ recipe_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 test_dir="$(mktemp -d)"
 trap 'rm -rf "$test_dir"' EXIT
 
-mkdir -p "$test_dir/project/aur" "$test_dir/sources/meld-kmp" "$test_dir/package"
+mkdir -p "$test_dir/project/aur" "$test_dir/sources/meld" "$test_dir/package"
 cp "$recipe_dir/PKGBUILD" "$test_dir/project/aur/"
 touch "$test_dir/project/settings.gradle.kts" "$test_dir/project/gradlew"
 chmod +x "$test_dir/project/gradlew"
@@ -54,6 +54,6 @@ cmp "$test_dir/project/desktopApp/src/desktopMain/resources/logo.png" "$pkgdir/u
 rm "$test_dir/project/settings.gradle.kts"
 # shellcheck source=aur/PKGBUILD
 source "$test_dir/project/aur/PKGBUILD"
-[[ "$(_source_dir)" == "$srcdir/meld-kmp" ]]
-[[ "${source[0]}" == meld-kmp::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main ]]
+[[ "$(_source_dir)" == "$srcdir/meld" ]]
+[[ "${source[0]}" == meld::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main ]]
 printf 'Arch recipe checks passed\n'

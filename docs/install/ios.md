@@ -2,7 +2,7 @@
 
 ## Requirements and download
 
-Use iOS or iPadOS 17 or later. Get `Meld.ipa` from [Meld's releases](README.md#get-the-package) and [verify its checksum](README.md#verify-a-download). Meld is not on the App Store or TestFlight. The workflow produces an unsigned IPA; sign it for your device before installation.
+Use iOS or iPadOS 17 or later. Get `Meld.ipa` from [Meld's releases](README.md#get-the-package) and [verify its checksum](README.md#verify-a-download). Meld is not on the App Store or TestFlight. The workflow signs the IPA ad hoc so sideloading tools keep its entitlements. Sign it for your device before installation.
 
 ## Sideloading
 
@@ -19,7 +19,7 @@ Meld publishes no AltStore or SideStore source, so those tools do not update it 
 
 ## Signing and entitlements
 
-The source bundle ID is `com.meld.app`. Tools may rewrite it. The Xcode project defines the app and a WidgetKit extension. Both use the app group `group.com.meld.app` to share playback state. Re-sign both binaries with the same app group.
+The source bundle ID is `com.meld.app`. Tools may rewrite it. The Xcode project defines the app and a WidgetKit extension. Both use the app group `group.com.meld.app` to share playback state, playlists, recognition results and artwork. Re-sign both binaries with the same app group. Signing tools may rename the group, as SideStore does by appending the team ID; the app and the widget each read the renamed group from their embedded provisioning profile.
 
 `iosApp/Configuration/iosApp.entitlements` requests Associated Domains for `applinks:metrolist.cc`, the domain of Listen Together invitations, which Meld shares with Metrolist. `Info.plist` declares background audio and the `metrolist` and `meld-auth` URL schemes. A signing profile may omit Associated Domains; do not assume HTTPS invitations work after re-signing. See [invitation delivery](../listen-together.md#invitation-links).
 

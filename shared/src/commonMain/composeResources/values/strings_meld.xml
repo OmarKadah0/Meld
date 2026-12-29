@@ -172,19 +172,38 @@
     <string name="meld_local_cover_change_description">Pick a picture for this song</string>
     <!-- Translators: Menu action that removes the picture the user picked as the cover of a song file. -->
     <string name="meld_local_cover_remove">Remove custom cover</string>
-    <!-- Omar Music: artist menu action that downloads every song of the artist. -->
+    <!-- Translators: Shown while the tracks of a Spotify list are being matched to songs on YouTube Music, before the list is added to a playlist. -->
+    <string name="meld_to_playlist_matching">Finding these songs on YouTube Music…</string>
+    <!-- Translators: Shown before a Spotify list is added to a playlist, when some of its tracks have no song on YouTube Music. %1$d is how many. -->
+    <plurals name="meld_to_playlist_left_out">
+        <item quantity="one">%1$d song is not on YouTube Music and is left out.</item>
+        <item quantity="other">%1$d songs are not on YouTube Music and are left out.</item>
+    </plurals>
+    <!-- Translators: Shown when no track of a Spotify list has a song on YouTube Music, so nothing can be added to a playlist. -->
+    <string name="meld_to_playlist_none">None of these songs is on YouTube Music.</string>
+    <!-- Translators: Spotify setting that opens a list where the user orders the Spotify rows of the home screen. -->
+    <string name="meld_home_order">Order of the Spotify rows</string>
+    <!-- Translators: Description of the setting, and of the list, where the user orders the Spotify rows of the home screen. -->
+    <string name="meld_home_order_description">Drag the Spotify rows of Home into the order you want, and turn off the ones you do not want to see. Rows Spotify adds later go to the bottom.</string>
+    <!-- Translators: Shown in place of the list of Spotify rows to order while the home screen has not loaded them yet. -->
+    <string name="meld_home_order_empty">The rows are listed here once Home has loaded them.</string>
+    <!-- Translators: Spotify setting that opens a list where the user orders the lists of the Spotify folder shown in Android Auto. -->
+    <string name="meld_auto_order">Order of the Spotify folder</string>
+    <!-- Translators: Description of the setting, and of the list, where the user orders the lists of the Spotify folder shown in Android Auto. -->
+    <string name="meld_auto_order_description">Drag Liked Songs and your playlists into the order the car shows them in. New playlists go to the bottom.</string>
+    <!-- Translators: Spotify setting that copies a text to the clipboard, for a bug report on the order of the liked songs. -->
+    <string name="meld_liked_order_report">Copy a report of the liked songs order</string>
+    <!-- Translators: Description of the setting that copies a report of the liked songs order. -->
+    <string name="meld_liked_order_report_description">For a bug report on the order of your liked songs. It holds positions and dates only: no song, artist or account.</string>
     <string name="meld_artist_download_all">Download all songs</string>
-    <!-- Omar Music: setting that downloads every song after 15 seconds of playback. -->
     <string name="meld_auto_download_on_play">Download songs you play</string>
     <string name="meld_auto_download_on_play_description">Every song you listen to for 15 seconds is downloaded to this device, so it plays offline later. Uses storage and data.</string>
-    <!-- Omar Music: storage setting that relinks song files found in the custom download folder. -->
     <string name="meld_relink_folder_downloads">Restore downloads from folder</string>
     <string name="meld_relink_folder_downloads_description">Finds the song files in this folder, such as those saved by the official Meld app, and lists them under Downloads again.</string>
     <string name="meld_relink_folder_downloads_result">%1$d songs added to Downloads: %2$d from the library, %3$d found on YouTube Music, %4$d as song files. %5$d were already there.</string>
     <string name="meld_relink_folder_downloads_unavailable">Can't read the download folder. Choose it again with Change folder.</string>
     <string name="meld_relink_folder_downloads_working">Looking for the songs in the folder…</string>
     <string name="meld_relink_folder_downloads_waiting">%1$d files are waiting for YouTube Music and will be tried again on the next app start.</string>
-    <!-- Omar Music: karaoke and reverb settings. -->
     <string name="meld_voice_effects">Voice effects</string>
     <string name="meld_karaoke">Karaoke</string>
     <string name="meld_karaoke_description">Removes the lead vocal that sits in the middle of the mix and keeps the bass. Works on stereo songs; some songs keep part of the voice.</string>
@@ -192,7 +211,6 @@
     <string name="meld_reverb">Reverb</string>
     <string name="meld_reverb_description">Adds room echo to the sound. 0 is off.</string>
     <string name="meld_reverb_room">Room size</string>
-    <!-- Omar Music: glass material settings. -->
     <string name="meld_glass">Glass</string>
     <string name="meld_glass_description">Floating bars show the screen behind them through a blurred, light-bending glass. Turning it on also makes the navigation bar float.</string>
     <string name="meld_glass_lite">Light glass</string>

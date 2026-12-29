@@ -202,7 +202,7 @@ class SpotifyApi(
     ): SpotifySearchResult {
         val variables =
             buildJsonObject {
-                put("searchTerm", query)
+                put("searchTerm", searchTerm(query))
                 put("offset", offset)
                 put("limit", limit)
                 put("numberOfTopResults", 5)
@@ -553,7 +553,17 @@ class SpotifyApi(
     private fun unexpectedShape(
         operation: String,
         result: GqlResult,
-    ) = SpotifyError.Changed("$operation: unexpected response shape ${result.errors.joinToString("; ")}".trim())
+    ): SpotifyError =
+        serviceFailure(result.errors)
+            ?: SpotifyError.Changed("$operation: unexpected response shape ${result.errors.joinToString("; ")}".trim())
+
+    // The gateway answers 200 and says in the error which of Spotify's services failed behind it, and how:
+    // "Failed call to collection-view with status '503'". That passes by itself, it is not Spotify having changed.
+    // Or, for a service the gateway reaches another way, with the name of the failure: "DEADLINE_EXCEEDED: CallOptions
+    // deadline exceeded" is that service taking too long.
+    private fun serviceFailure(errors: List<String>): SpotifyError.Unavailable? =
+        errors.firstNotNullOfOrNull(SERVICE_FAILURE::find)?.let { SpotifyError.Unavailable(it.groupValues[1].toInt()) }
+            ?: SERVICE_FAILURE_NAMES.firstNotNullOfOrNull { (name, status) -> status.takeIf { errors.any { name in it } } }?.let(SpotifyError::Unavailable)
 
     private suspend fun gql(
         operation: String,
@@ -615,7 +625,9 @@ class SpotifyApi(
         if (errors.any { it.contains("PersistedQueryNotFound", ignoreCase = true) }) return null
         val data = root.obj("data") ?: JsonObject(emptyMap())
         if (errors.isNotEmpty()) {
-            if (mutation || data.values.all { it is JsonNull }) throw SpotifyError.Changed("$operation: ${errors.joinToString("; ")}")
+            if (mutation || data.values.all { it is JsonNull }) {
+                throw serviceFailure(errors) ?: SpotifyError.Changed("$operation: ${errors.joinToString("; ")}")
+            }
             logger("$operation: ${errors.size} partial GraphQL errors, first: ${errors.first()}")
         }
         return GqlResult(data, errors)
@@ -732,24 +744,28 @@ class SpotifyApi(
             var current = session ?: storedSession()?.also(::attach) ?: throw SpotifyError.NotLoggedIn()
             val now = clock()
             try {
+                // A token expires on Spotify's clock, so it is read against that one where it is known: a device
+                // whose clock is an hour ahead would otherwise take every token for expired the moment it gets it.
                 var trustedUntil = accessUsableUntil
-                var access = current.accessToken?.takeIf { now < trustedUntil }
+                var access = current.accessToken?.takeIf { api.spotifyNow() < trustedUntil }
                 if (access == null) {
                     val token = api.fetchAccessToken()
                     access = token.accessToken ?: throw SpotifyError.Changed("Spotify returned no access token")
                     current = current.copy(accessToken = access, accessTokenExpiresAtMs = token.accessTokenExpirationTimestampMs)
-                    // The floor keeps a device clock set ahead from refreshing on every request; a
-                    // token used past its real expiry is caught by the 401 handling instead.
-                    trustedUntil = usableUntil(token.accessTokenExpirationTimestampMs).coerceAtLeast(now + MIN_TOKEN_TRUST_MS)
+                    // The floor keeps a clock set ahead, where Spotify's time is not known, from refreshing on every
+                    // request; a token used past its real expiry is caught by the 401 handling instead.
+                    trustedUntil = usableUntil(token.accessTokenExpirationTimestampMs).coerceAtLeast(api.spotifyNow() + MIN_TOKEN_TRUST_MS)
                 }
                 var client = current.clientToken?.takeIf { now - (current.clientTokenFetchedAtMs ?: 0) < CLIENT_TOKEN_TTL_MS }
                 if (client == null) {
                     client = api.fetchClientToken()
                     current = current.copy(clientToken = client, clientTokenFetchedAtMs = now)
                 }
+                // Set even when nothing else changed: Spotify hands the same token out again while it lasts, and
+                // the floor above has to hold for it too.
+                accessUsableUntil = trustedUntil
                 if (current != session) {
                     session = current
-                    accessUsableUntil = trustedUntil
                     saveSession(json.encodeToString(SpotifySession.serializer(), current))
                 }
                 Tokens(access, client)
@@ -814,6 +830,15 @@ class SpotifyApi(
         const val MAX_RATE_LIMIT_WAIT_MS = 5_000L
         const val MAX_COOLDOWN_MS = 60_000L
         const val DEFAULT_RETRY_AFTER_MS = 2_000L
+
+        // Spotify refuses a longer search term outright ("cannot be longer than 250").
+        const val MAX_SEARCH_TERM = 250
+        val SERVICE_FAILURE = Regex("""with status '(5\d\d)'""")
+        val SERVICE_FAILURE_NAMES = mapOf("DEADLINE_EXCEEDED" to 504, "UNAVAILABLE:" to 503)
+
+        // The start of [query] that Spotify takes, never ending in half of a two-unit character.
+        fun searchTerm(query: String): String =
+            query.take(MAX_SEARCH_TERM).let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }
         const val RATE_LIMIT_JITTER_MS = 250L
         const val TRANSIENT_RETRY_DELAY_MS = 500L
     }
