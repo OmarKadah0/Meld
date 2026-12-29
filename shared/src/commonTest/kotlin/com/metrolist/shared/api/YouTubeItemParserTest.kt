@@ -1,5 +1,6 @@
 package com.metrolist.shared.api
 
+import com.meld.youtube.parseSearchRow
 import com.metrolist.shared.api.YouTubeResponseParser.isLibraryFeedbackProcessed
 import com.metrolist.shared.api.YouTubeResponseParser.songLibraryFeedbackToken
 import com.metrolist.shared.model.AlbumItem
@@ -245,6 +246,34 @@ class YouTubeItemParserTest {
             assertNull(song.artists.single().id)
             assertNull(song.album)
             assertEquals(225L, song.duration)
+        }
+    }
+
+    @Test
+    fun readsTheArtistsOfASearchRowInAnyContentLanguage() {
+        val singer = """{"text": "أحمد صديق", "navigationEndpoint": {"browseEndpoint": {"browseId": "UCartist"}}}"""
+        val bullet = """{"text": " • "}"""
+        val rows =
+            mapOf(
+                """{"text": "أغنية"}, $bullet, $singer""" to listOf("أحمد صديق"),
+                """{"text": "أغنية"}, $bullet, {"text": "حميدة موسى"}""" to listOf("حميدة موسى"),
+                """{"text": "أغنية"}, $bullet, $singer, {"text": " و"}, {"text": "محمد دشتي"}""" to listOf("أحمد صديق", "محمد دشتي"),
+                """{"text": "Song"}, $bullet, $singer, {"text": " & "}, {"text": "Guest"}""" to listOf("أحمد صديق", "Guest"),
+            )
+        for ((runs, artists) in rows) {
+            val row =
+                """
+                {"musicResponsiveListItemRenderer": {
+                  "flexColumns": [
+                    {"musicResponsiveListItemFlexColumnRenderer": {"text": {"runs": [{"text": "Track"}]}}},
+                    {"musicResponsiveListItemFlexColumnRenderer": {"text": {"runs": [$runs]}}}
+                  ],
+                  "playlistItemData": {"videoId": "yHyPIGOy5fI"}
+                }}
+                """
+            val song = assertIs<SongItem>(parseSearchRow(Json.parseToJsonElement(row).jsonObject))
+            assertEquals(artists, song.artists.map { it.name })
+            assertNull(song.album)
         }
     }
 

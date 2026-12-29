@@ -117,7 +117,8 @@ internal class FakeYouTube {
             dropped--
             throw kotlinx.coroutines.CancellationException("YouTube session changed")
         }
-        val title = step.text.removePrefix("Artist ")
+        // The search plan writes a title it cleaned up in lower case.
+        val title = step.text.removePrefix("Artist ").replaceFirstChar(Char::uppercase)
         active++
         maxActive = maxOf(maxActive, active)
         try {

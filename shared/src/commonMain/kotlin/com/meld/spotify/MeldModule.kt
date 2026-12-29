@@ -45,7 +45,7 @@ import com.meld.spotify.likes.SessionSpotifyLikes
 import com.meld.spotify.likes.SongLikeStateLikes
 import com.meld.spotify.likes.SpotifyLikeSync
 import com.meld.spotify.likes.SpotifyLikedOrder
-import com.meld.spotify.match.SearchScope
+import com.meld.spotify.match.searchYouTube
 import com.meld.spotify.playback.ManualMatchBackup
 import com.meld.spotify.playback.SpotifyPlayback
 import com.meld.spotify.library.queueSourceContent
@@ -61,7 +61,6 @@ import com.meld.spotify.playback.SpotifyQueueTarget
 import com.meld.spotify.playback.SpotifyTrackResolver
 import com.meld.spotify.playback.SpotifyVersionPicker
 import com.meld.spotify.ui.SpotifySignInWindow
-import com.metrolist.shared.model.SearchFilter
 import com.meld.migration.LegacySpotifySongs
 import com.meld.migration.SongLikeStateLegacyLikes
 import com.metrolist.shared.model.SongItem
@@ -140,15 +139,7 @@ fun meldModule(
             val backup = get<ManualMatchBackup>()
             SpotifyTrackResolver(
                 dao = get(),
-                search = { step ->
-                    GlobalYouTubeRepository.instance
-                        .searchFiltered(
-                            step.text,
-                            if (step.scope == SearchScope.SONGS) SearchFilter.SONG else SearchFilter.VIDEO,
-                            allowOfflineFallback = false,
-                        ).items
-                        .filterIsInstance<SongItem>()
-                },
+                search = ::searchYouTube,
                 songsById = { GlobalYouTubeRepository.instance.getSongsMetadata(it) },
                 scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
                 now = { Clock.System.now().toEpochMilliseconds() },

@@ -1,5 +1,7 @@
 package com.metrolist.shared.recognition
 
+import com.meld.spotify.match.findSong
+import com.meld.spotify.match.toMatchQuery
 import com.metrolist.shared.db.entities.RecognitionHistory
 import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
@@ -51,6 +53,7 @@ suspend fun resolveYoutubeVideoId(result: RecognitionResult): String? {
             .filterIsInstance<SongItem>()
             .firstOrNull { it.matchesRecognition(result) }
             ?.id
+            ?: findSong(result.toMatchQuery())?.first?.id
     } catch (error: CancellationException) {
         throw error
     } catch (error: Exception) {

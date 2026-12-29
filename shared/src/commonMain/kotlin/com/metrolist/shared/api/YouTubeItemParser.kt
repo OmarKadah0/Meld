@@ -38,6 +38,7 @@ internal object YouTubeItemParser {
     private val artworkSizeRegex = Regex("=w\\d+-h\\d+.*$")
     private val audienceRegex = Regex("(?i)\\b(?:views|plays|listeners|audience)\\b")
     private val yearRegex = Regex("\\d{4}")
+    internal val typeLabels = setOf("song", "video", "album", "single", "ep", "playlist")
     private val podcastDateRegex =
         Regex(
             "(?i)^(?:today|yesterday|just now|\\d+\\s*(?:minutes?|hours?|days?|weeks?|months?|years?|mo|[smhdwy])\\s+ago|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?\\s+\\d{1,2}(?:,\\s*\\d{4})?|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4})$",
@@ -577,7 +578,7 @@ internal object YouTubeItemParser {
             }
             val lower = text.lowercase()
             when {
-                lower in setOf("song", "video", "album", "single", "ep", "playlist") -> type = text
+                lower in typeLabels -> type = text
 
                 lower.contains("views") ||
                     lower.contains("plays") ||
@@ -597,15 +598,31 @@ internal object YouTubeItemParser {
         }
     }
 
+    /** The runs that only join two names in one credit: "A", " & ", "B", with the word of the content language between them. */
+    private fun JsonArray?.creditJoiners(): Set<Int> {
+        val texts = this?.map { it.jsonObject.string("text").orEmpty() }.orEmpty()
+
+        fun isName(index: Int) = texts.getOrNull(index)?.let { it.isNotBlank() && '•' !in it && '·' !in it } == true
+        return texts.indices.filterTo(mutableSetOf()) { index ->
+            val text = texts[index]
+            isName(index - 1) && isName(index) && isName(index + 1) &&
+                this!![index].jsonObject["navigationEndpoint"] == null &&
+                (text.trim().isMetadataSeparator() || text.first().isWhitespace() || text.last().isWhitespace())
+        }
+    }
+
     internal fun extractMetadata(runs: JsonArray?): Metadata {
         val collector = MetadataCollector()
-        runs?.forEach { element ->
+        val joiners = runs.creditJoiners()
+        runs?.forEachIndexed { index, element ->
             val run = element.jsonObject
             val text = run.string("text")?.trim().orEmpty()
-            if (text.isMetadataSeparator()) return@forEach
+            if (text.isMetadataSeparator() || index in joiners) return@forEachIndexed
             val endpoint = run["navigationEndpoint"]?.jsonObject
-            if (endpoint.browseId() == null && text.isPodcastDateText()) return@forEach
-            if (endpoint?.browseId() == null && " • " in text) {
+            if (endpoint.browseId() == null && text.isPodcastDateText()) return@forEachIndexed
+            if (endpoint.browseId() == null && (index - 1 in joiners || index + 1 in joiners)) {
+                collector.artists += ArtistTiny(null, text)
+            } else if (endpoint?.browseId() == null && " • " in text) {
                 text.split(" • ").forEach { collector.classify(it.trim(), null) }
             } else {
                 collector.classify(text, endpoint)

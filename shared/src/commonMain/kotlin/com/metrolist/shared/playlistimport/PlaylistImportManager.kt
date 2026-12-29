@@ -2,6 +2,8 @@ package com.metrolist.shared.playlistimport
 
 import androidx.room3.immediateTransaction
 import androidx.room3.useWriterConnection
+import com.meld.spotify.match.findSong
+import com.meld.spotify.match.toMatchQuery
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.api.YouTubeRepository.PlaybackTrackingSession
 import com.metrolist.shared.api.playlistSongOccurrences
@@ -515,7 +517,7 @@ class PlaylistImportManager(
                             )
                         if (match != null) return@resolveSongByVideoIdOrFallback match
                     }
-                    null
+                    findSong(track.toMatchQuery())?.first
                 }
             } catch (error: CancellationException) {
                 throw error

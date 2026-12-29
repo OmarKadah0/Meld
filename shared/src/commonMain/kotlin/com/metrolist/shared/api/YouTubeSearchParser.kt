@@ -1,5 +1,6 @@
 package com.metrolist.shared.api
 
+import com.meld.youtube.parseSearchRow
 import com.metrolist.shared.api.YouTubeResponseParser.findFirstObject
 import com.metrolist.shared.api.YouTubeResponseParser.parseItem
 import com.metrolist.shared.model.YTItem
@@ -37,7 +38,7 @@ internal object YouTubeSearchParser {
             },
         )
 
-    private fun JsonObject.withoutCardTypeLabel(): JsonObject {
+    internal fun JsonObject.withoutCardTypeLabel(): JsonObject {
         val runs = get("runs")?.jsonArray ?: return this
         val separator =
             runs.indexOfFirst {
@@ -104,7 +105,7 @@ internal object YouTubeSearchParser {
                 if (cardItem != null) items.add(completeCardItem(cardItem))
 
                 cardShelf["contents"]?.jsonArray?.forEach { item ->
-                    val ytItem = parseItem(item.jsonObject)
+                    val ytItem = parseSearchRow(item.jsonObject)
                     if (ytItem != null) items.add(ytItem)
                 }
                 return@forEach
@@ -119,14 +120,7 @@ internal object YouTubeSearchParser {
             } else {
                 val itemSection = sectionObj["itemSectionRenderer"]?.jsonObject
                 itemSection?.get("contents")?.jsonArray?.forEach { item ->
-                    val itemObj = item.jsonObject
-                    val ytItem =
-                        parseItem(
-                            itemObj["musicResponsiveListItemRenderer"]?.jsonObject
-                                ?: itemObj["musicTwoRowItemRenderer"]?.jsonObject
-                                ?: itemObj["musicNavigationButtonRenderer"]?.jsonObject
-                                ?: itemObj,
-                        )
+                    val ytItem = parseSearchRow(item.jsonObject)
                     if (ytItem != null) items.add(ytItem)
                 }
             }

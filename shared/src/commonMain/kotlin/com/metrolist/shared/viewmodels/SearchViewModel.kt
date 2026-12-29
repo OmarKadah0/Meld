@@ -1,5 +1,7 @@
 package com.metrolist.shared.viewmodels
 
+import com.meld.youtube.orFranco
+import com.meld.youtube.orWider
 import com.metrolist.innertubex.utils.YouTubeUrlParser
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.auth.isDelegationInstallationOf
@@ -179,10 +181,12 @@ class SearchViewModel(
 
                 try {
                     val summary =
-                        repository.getSearchSummary(
-                            currentQuery,
-                            recordSearchHistory = recordSearchHistory,
-                        )
+                        repository
+                            .getSearchSummary(
+                                currentQuery,
+                                recordSearchHistory = recordSearchHistory,
+                            ).orFranco(repository, currentQuery)
+                            .orWider(repository, currentQuery)
                     if (isCurrentSearchRequest(_uiState.value, currentQuery, filter = null)) {
                         _uiState.update { state ->
                             state.copy(
@@ -221,11 +225,13 @@ class SearchViewModel(
 
                 try {
                     val result =
-                        repository.searchFiltered(
-                            currentQuery,
-                            filter,
-                            recordSearchHistory = recordSearchHistory,
-                        )
+                        repository
+                            .searchFiltered(
+                                currentQuery,
+                                filter,
+                                recordSearchHistory = recordSearchHistory,
+                            ).orFranco(repository, currentQuery, filter)
+                            .orWider(repository, currentQuery, filter)
                     if (isCurrentSearchRequest(_uiState.value, currentQuery, filter)) {
                         _uiState.update { state ->
                             state.copy(

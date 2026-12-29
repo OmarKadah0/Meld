@@ -42,7 +42,10 @@ data class MatchScore(
     val oneSidedMarkers: Set<VersionMarker>,
     val penalty: Double,
     val rejectReason: RejectReason?,
-)
+) {
+    /** False for a karaoke, a cover, a sped-up copy and the like, unless that is what was asked for. */
+    val isTheSong: Boolean get() = oneSidedMarkers.none { it.isAnotherThing }
+}
 
 data class ScoredCandidate(
     val candidate: MatchCandidate,

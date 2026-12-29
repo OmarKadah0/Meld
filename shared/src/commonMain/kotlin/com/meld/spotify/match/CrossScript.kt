@@ -34,6 +34,9 @@ private val ARABIC_CONSONANTS: Map<Char, Char> =
 // Long vowels, hamza carriers, ain and taa marbuta: romanisations write these inconsistently or not at all.
 private const val ARABIC_SILENT = "اأإآٱىءئؤعة"
 private const val ARABIC_WAW = 'و'
+
+// At the end of a word it is mostly a taa marbuta or a vowel ("كده" is "keda"), and Latin's "h" there is no surer.
+private const val ARABIC_FINAL_HAA = 'ه'
 private val ARABIC_YAA = "يی"
 
 private val LATIN_DIGRAPHS: Map<String, Char> =
@@ -75,6 +78,7 @@ private fun arabicWord(word: String): String =
     buildString {
         word.forEachIndexed { index, char ->
             when {
+                char == ARABIC_FINAL_HAA && index > 1 && index == word.lastIndex -> Unit
                 char == ARABIC_WAW -> if (index == 0) append('w')
                 char in ARABIC_YAA -> if (index == 0) append('y')
                 char in ARABIC_SILENT -> Unit
@@ -98,6 +102,7 @@ private fun latinWord(word: String): String =
                 char == 'w' -> if (index == 0) append('w')
                 char == 'y' -> if (index == 0) append('y')
                 char in LATIN_SILENT -> Unit
+                char == 'h' && index > 1 && index == word.lastIndex -> Unit
                 // Soft c, as in "Nancy" (نانسي) or "Cyrine" (سيرين).
                 char == 'c' && word.getOrNull(index + 1)?.let { it in "eiy" } == true -> append('s')
                 else -> LATIN_CONSONANTS[char]?.let(::append)

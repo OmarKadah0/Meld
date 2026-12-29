@@ -363,7 +363,7 @@ class TrackMatcherTest {
     }
 
     @Test
-    fun searchPlanTriesSongsThenIsrcThenVideos() {
+    fun searchPlanTriesSongsThenVideosThenAllOfYoutube() {
         val track = MatchQuery("Heroes - 2017 Remaster", listOf("David Bowie", "Brian Eno"), isrc = "us-jt1-17-00010")
         assertEquals(
             listOf(
@@ -371,15 +371,60 @@ class TrackMatcherTest {
                 SearchStep("USJT11700010", SearchScope.SONGS, isIsrc = true),
                 SearchStep("David Bowie heroes", SearchScope.SONGS),
                 SearchStep("David Bowie Heroes 2017 Remaster", SearchScope.VIDEOS),
+                SearchStep("heroes", SearchScope.SONGS),
+                SearchStep("David Bowie Heroes 2017 Remaster", SearchScope.YOUTUBE),
             ),
             buildSearchPlan(track),
         )
         assertTrue(buildSearchPlan(track, includeIsrc = false).none { it.isIsrc })
         assertTrue(buildSearchPlan(track.copy(isrc = "not-an-isrc")).none { it.isIsrc })
         assertEquals(
-            listOf(SearchStep("YOASOBI 夜に駆ける", SearchScope.SONGS), SearchStep("YOASOBI 夜に駆ける", SearchScope.VIDEOS)),
+            listOf(
+                SearchStep("YOASOBI 夜に駆ける", SearchScope.SONGS),
+                SearchStep("YOASOBI 夜に駆ける", SearchScope.VIDEOS),
+                SearchStep("夜に駆ける", SearchScope.SONGS),
+                SearchStep("YOASOBI 夜に駆ける", SearchScope.YOUTUBE),
+            ),
             buildSearchPlan(MatchQuery("夜に駆ける", listOf("YOASOBI"))),
         )
+    }
+
+    // Pairs Spotify and YouTube Music list for one recording, found by looking up real playlists.
+    @Test
+    fun oneRecordingListedInTwoWaysIsFound() {
+        val pairs =
+            listOf(
+                query("شلون بية", "Aws Al Saber", durationMs = 360_000) to
+                    candidate("Shlon Beya - شلون بية", "أوس الصابر - Aws El Saber", durationMs = 353_000),
+                query("幸せ", "back number", durationMs = 325_000) to candidate("幸せ - Shiawase", "back number", durationMs = 326_000),
+                query("奏(かなで)", "Sukima Switch") to candidate("奏(かなで)", "SUKIMASWITCH"),
+                query("يا حبيبنا | ريدبُل مزيكا صالونات", "Hakim", durationMs = 219_000) to
+                    candidate("يا حبيبنا | Red Bull Mazzika Salonat", "حكيم", durationMs = 220_000),
+                query("عفتني", "محمد عبد الجبار", "علي بدر") to candidate("عفتني", "محمد عبد الجبار وعلي بدر"),
+                query("أجمل مافيكى", "تامر عاشور") to candidate("أجمل ما فيكي", "تامر عاشور"),
+                query("Seven (feat. Latto)", "Jung Kook", "Latto") to candidate("Seven (بمشاركة Latto)", "Jung Kook"),
+            )
+        for ((query, candidate) in pairs) {
+            assertNotEquals(MatchConfidence.NONE, confidence(query, candidate), "${query.title} / ${candidate.title}")
+        }
+    }
+
+    @Test
+    fun closestSettlesForAnotherLengthOrCreditButNeverForAnotherSong() {
+        val query = query("First Love", "Hikaru Utada", durationMs = 258_000)
+
+        fun closest(
+            candidate: MatchCandidate,
+            isTopHit: Boolean = false,
+        ) = TrackMatcher.closest(query, listOf(candidate), if (isTopHit) setOf(candidate.id) else emptySet())?.score?.confidence
+
+        assertEquals(MatchConfidence.LOW, closest(candidate("First Love", "宇多田ヒカル", durationMs = 257_000)))
+        assertEquals(MatchConfidence.LOW, closest(candidate("First Love", "Hikaru Utada", durationMs = 330_000)))
+        assertEquals(MatchConfidence.LOW, closest(candidate("初恋", "Hikaru Utada", durationMs = 258_000), isTopHit = true))
+        assertNull(closest(candidate("初恋", "Hikaru Utada", durationMs = 258_000)))
+        assertNull(closest(candidate("First Love", "Nikka Costa", durationMs = 200_000)))
+        assertNull(closest(candidate("First Love (Karaoke)", "Hikaru Utada", durationMs = 258_000), isTopHit = true))
+        assertNull(closest(candidate("First Love Full Album", "Hikaru Utada", durationMs = 3_000_000), isTopHit = true))
     }
 
     @Test

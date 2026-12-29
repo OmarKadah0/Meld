@@ -7,11 +7,10 @@ import com.meld.spotify.SpotifyArtist
 import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.match.MatchConfidence
 import com.meld.spotify.match.MatchQuery
-import com.meld.spotify.match.ScoredCandidate
 import com.meld.spotify.match.SearchStep
 import com.meld.spotify.match.TrackMatcher
 import com.meld.spotify.match.buildSearchPlan
-import com.meld.spotify.match.toMatchCandidate
+import com.meld.spotify.match.findSong
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.youtube.logging.YtLogger
 import kotlinx.coroutines.CancellationException
@@ -236,7 +235,7 @@ class SpotifyTrackResolver(
         val query = track.toMatchQuery()
         val best =
             try {
-                findBest(query)
+                findSong(query, includeIsrc, ::searchWithRetry)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -265,15 +264,6 @@ class SpotifyTrackResolver(
         )
         return best?.let { (song, scored) -> SpotifyResolution.Matched(song, scored.score.confidence == MatchConfidence.LOW) }
             ?: SpotifyResolution.NoMatch
-    }
-
-    private suspend fun findBest(query: MatchQuery): Pair<SongItem, ScoredCandidate>? {
-        for (step in buildSearchPlan(query, includeIsrc)) {
-            val songs = searchWithRetry(step).filterNot { it.isUnavailable }
-            val best = TrackMatcher.best(query, songs.map { it.toMatchCandidate() }) ?: continue
-            return songs.first { it.id == best.candidate.id } to best
-        }
-        return null
     }
 
     private suspend fun searchWithRetry(step: SearchStep): List<SongItem> =

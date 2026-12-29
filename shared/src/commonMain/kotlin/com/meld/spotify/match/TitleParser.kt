@@ -33,6 +33,8 @@ enum class VersionMarker(
     EIGHT_D(NOT_THE_SONG, "8d"),
     ;
 
+    internal val isAnotherThing: Boolean get() = penalty >= NOT_THE_SONG
+
     // Whole words of normalised text, so "Alive" is not LIVE.
     internal val regex = Regex("(?:^| )(?:$pattern)(?= |$)")
 }
@@ -46,20 +48,24 @@ internal fun markersIn(normalized: String): Set<VersionMarker> =
  * A title split into the part that names the song and its decorations. [extras] is unclassified bracket
  * text ("Part 2"); [markers] maps each version marker to what else its bracket or dash suffix said
  * ("wembley" for "Live at Wembley"), so two different remixes or concerts can be told apart.
+ * [parts] are the pieces of [primary] that a dash or a bar set apart, in order.
  */
 internal class ParsedTitle(
     val primary: String,
     val extras: String,
     val featured: List<String>,
     val markers: Map<VersionMarker, Set<String>>,
+    val parts: List<String>,
 )
 
 private val BRACKETS = Regex("""[(\[【]([^()\[\]【】]*)[)\]】]""")
 private val DASH = Regex("""\s+[-–—]\s+""")
-private val FEAT_DESCRIPTOR = Regex("""^(?:feat\.?|ft\.?|featuring|with)\s+(.+)$""", RegexOption.IGNORE_CASE)
-private val FEAT_INLINE = Regex("""\s(?:feat\.?|ft\.?|featuring)\s+(.+)$""", RegexOption.IGNORE_CASE)
+private const val BAR = '|'
+private val FEAT_DESCRIPTOR = Regex("""^(?:feat\.?|ft\.?|featuring|with|بمشاركة|مع)\s+(.+)$""", RegexOption.IGNORE_CASE)
+private val FEAT_INLINE = Regex("""\s(?:feat\.?|ft\.?|featuring|بمشاركة)\s+(.+)$""", RegexOption.IGNORE_CASE)
 private val ARTIST_SEPARATORS =
-    Regex("""\s*[,&+/;、]\s*|\s+(?:x|and|feat\.?|ft\.?|featuring|with|vs\.?)\s+""", RegexOption.IGNORE_CASE)
+    Regex("""\s*[,،&+/;、|]\s*|\s+(?:x|and|feat\.?|ft\.?|featuring|with|vs\.?|بمشاركة|[-–—])\s+""", RegexOption.IGNORE_CASE)
+private val CHANNEL_WORDS = setOf("topic", "official")
 private val NOISE =
     Regex(
         "(?:^| )(?:official|audio|video|videoclip|lyrics?|visuali[sz]er|hd|hq|4k|mv|bonus|deluxe|explicit|clean|from|" +
@@ -129,10 +135,11 @@ internal fun parseTitle(
         extras = extras.filter(String::isNotEmpty).joinToString(" "),
         featured = featured,
         markers = markers,
+        parts = primaryParts.flatMap { it.split(BAR) }.map(::normalizeText).filter(String::isNotEmpty),
     )
 }
 
-/** Normalised artist names from one credit, which may itself be "A & B", "A feat. B" or "A, B". */
+/** Normalised artist names from one credit, which may itself be "A & B", "A feat. B", "A, B" or one name in two scripts. */
 internal fun splitArtists(credit: String): List<String> =
     ARTIST_SEPARATORS
         .split(foldWidth(credit))
@@ -146,4 +153,4 @@ internal fun splitArtists(credit: String): List<String> =
                 .removeSuffix("vevo")
                 .trim()
                 .ifEmpty { normalized }
-        }.filter(String::isNotEmpty)
+        }.filter { it.isNotEmpty() && it !in CHANNEL_WORDS }

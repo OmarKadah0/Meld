@@ -55,6 +55,12 @@ Home and submitted searches distinguish HTTP failures from transport failures. I
 
 Spotify account imports first search with the source album in the query, then retry without it if no exact title, artist and duration match is found. This handles YouTube Music catalog entries whose album metadata differs while keeping the match checks unchanged.
 
+When those checks accept nothing, imports and recognised songs go through `findSong` in `com.meld.spotify.match`, the search Spotify tracks are looked up with: songs, videos, the title alone, then youtube.com, and last the closest of all the results. A search on the Search screen that comes back empty is repeated the same way by `orWider` in `com.meld.youtube`.
+
+Rows of an unfiltered search start with their type in the content language ("أغنية • عمرو دياب"). `parseSearchRow` cuts it off before the row is parsed, and results are grouped by what a row links to, never by that word.
+
+Arabic typed in Latin letters ("7abibi ya 3om") is searched for as it is typed. When none of the first results sounds like the query, `orFranco` in `com.meld.youtube` has `inputtools.google.com` write it in Arabic letters and searches again; results that answer the query come first. If that service does not answer, the first results stay.
+
 Android, desktop and iOS request suggestions after a 300 ms typing debounce and load results on submit. Only an empty field shows the search start page. Nonempty input keeps the suggestions page, with the typed query available as a search action while suggestions are unavailable. Existing suggestions stay visible while their replacement loads or fails. Clearing, submission and edits shorter than two characters discard remote suggestions; cancelled requests cannot publish old suggestions.
 
 Desktop inline search uses the shared debounce and does not start a separate preview search.

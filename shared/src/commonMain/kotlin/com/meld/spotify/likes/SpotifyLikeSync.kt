@@ -340,8 +340,9 @@ class SpotifyLikeSync(
                 explicit = true.takeIf { song.isExplicit },
             )
         // The exact title first, then the title without its "(feat. ...)" and version notes: Spotify's search
-        // often has nothing for the first when YouTube and Spotify write the title differently.
-        val texts = buildSearchPlan(query, includeIsrc = false).filter { it.scope == SearchScope.SONGS }.map { it.text }.distinct()
+        // often has nothing for the first when YouTube and Spotify write the title differently. The rest of the plan, from
+        // the videos on, is for YouTube.
+        val texts = buildSearchPlan(query, includeIsrc = false).takeWhile { it.scope == SearchScope.SONGS }.map { it.text }
         var tracks = emptyList<SpotifyTrack>()
         var best: ScoredCandidate? = null
         for (text in texts) {

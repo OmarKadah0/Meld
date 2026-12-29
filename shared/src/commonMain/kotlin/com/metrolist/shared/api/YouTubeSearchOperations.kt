@@ -1,5 +1,8 @@
 package com.metrolist.shared.api
 
+import com.meld.youtube.isProfileRow
+import com.meld.youtube.parseSearchRow
+import com.meld.youtube.under
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.innertubex.models.YouTubeClient
 import com.metrolist.shared.api.YouTubeResponseParser.feedbackToken
@@ -15,7 +18,6 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.AlbumTiny
 import com.metrolist.shared.model.ArtistItem
-import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.BrowseItem
 import com.metrolist.shared.model.EpisodeItem
 import com.metrolist.shared.model.PlaylistItem
@@ -156,7 +158,8 @@ internal class YouTubeSearchOperations(
                             ?.get("contents")
                             ?.jsonArray
 
-                val allItems = mutableListOf<Pair<YTItem, String?>>()
+                val topItems = mutableListOf<YTItem>()
+                val otherItems = mutableListOf<YTItem>()
                 val shelfSummaries = mutableListOf<Pair<String, List<YTItem>>>()
 
                 sectionList?.forEach { sectionElement ->
@@ -166,31 +169,14 @@ internal class YouTubeSearchOperations(
                     if (cardShelf != null) {
                         val cardItem = parseCardShelfItem(cardShelf)?.let { withTopResultAlbum(it) }
                         if (cardItem != null) {
-                            allItems.add(cardItem to "Top result")
+                            topItems.add(cardItem)
                         }
                         cardShelf["contents"]?.jsonArray?.forEach { item ->
-                            val itemObj = item.jsonObject
-                            val ytItem =
-                                parseItem(
-                                    itemObj["musicResponsiveListItemRenderer"]?.jsonObject
-                                        ?: itemObj["musicTwoRowItemRenderer"]?.jsonObject
-                                        ?: itemObj,
-                                )
-                            if (ytItem is SongItem && ytItem.artists.isEmpty() && cardItem is ArtistItem) {
-                                allItems.add(
-                                    ytItem.copy(
-                                        artists =
-                                            listOf(
-                                                ArtistTiny(
-                                                    id = cardItem.id,
-                                                    name = cardItem.title,
-                                                    thumbnail = cardItem.thumbnail,
-                                                ),
-                                            ),
-                                    ) to "Top result related",
-                                )
+                            val ytItem = parseSearchRow(item.jsonObject)
+                            if (ytItem is SongItem && cardItem is ArtistItem) {
+                                topItems.add(ytItem.under(cardItem))
                             } else if (ytItem != null) {
-                                allItems.add(ytItem to "Top result related")
+                                topItems.add(ytItem)
                             }
                         }
                         return@forEach
@@ -232,48 +218,7 @@ internal class YouTubeSearchOperations(
                             return@forEach
                         }
 
-                        val typeLabel =
-                            contentObj["musicResponsiveListItemRenderer"]
-                                ?.jsonObject
-                                ?.get("flexColumns")
-                                ?.jsonArray
-                                ?.getOrNull(1)
-                                ?.jsonObject
-                                ?.get("musicResponsiveListItemFlexColumnRenderer")
-                                ?.jsonObject
-                                ?.get("text")
-                                ?.jsonObject
-                                ?.get("runs")
-                                ?.jsonArray
-                                ?.getOrNull(0)
-                                ?.jsonObject
-                                ?.get("text")
-                                ?.jsonPrimitive
-                                ?.contentOrNull
-
-                        val ytItem =
-                            parseItem(
-                                contentObj["musicResponsiveListItemRenderer"]?.jsonObject
-                                    ?: contentObj["musicTwoRowItemRenderer"]?.jsonObject
-                                    ?: contentObj,
-                            )
-                        if (ytItem != null) {
-                            if (typeLabel != "Profile") {
-                                allItems.add(ytItem to typeLabel)
-                            }
-                        }
-                    }
-                }
-
-                val topItems = mutableListOf<YTItem>()
-                val unlabeledItems = mutableListOf<YTItem>()
-                val categoryItems = mutableMapOf<String, MutableList<YTItem>>()
-                for ((item, label) in allItems) {
-                    when (label) {
-                        "Top result", "Top result related" -> topItems.add(item)
-                        "Single" -> categoryItems.getOrPut("Album") { mutableListOf() }.add(item)
-                        null -> unlabeledItems.add(item)
-                        else -> categoryItems.getOrPut(label) { mutableListOf() }.add(item)
+                        if (!isProfileRow(contentObj)) parseSearchRow(contentObj)?.let { otherItems.add(it) }
                     }
                 }
 
@@ -285,29 +230,7 @@ internal class YouTubeSearchOperations(
                     mergeSummary(blockSnapshot, summaries, title, items)
                 }
 
-                if (unlabeledItems.isNotEmpty()) {
-                    groupItemsByType(unlabeledItems).forEach { mergeSummary(blockSnapshot, summaries, it.title, it.items) }
-                }
-                val categoryOrder = listOf("Song", "Video", "Album", "Artist", "Playlist", "Podcast", "Episode")
-                val categoryTitles =
-                    mapOf(
-                        "Song" to "Songs",
-                        "Video" to "Videos",
-                        "Album" to "Albums",
-                        "Artist" to "Artists",
-                        "Playlist" to "Playlists",
-                        "Podcast" to "Podcasts",
-                        "Episode" to "Episodes",
-                    )
-                for (type in categoryOrder) {
-                    val items = categoryItems.remove(type)
-                    if (items != null) {
-                        mergeSummary(blockSnapshot, summaries, categoryTitles[type] ?: type, items)
-                    }
-                }
-                categoryItems.forEach { (label, items) ->
-                    mergeSummary(blockSnapshot, summaries, label, items)
-                }
+                groupItemsByType(otherItems).forEach { mergeSummary(blockSnapshot, summaries, it.title, it.items) }
 
                 SearchSummaryPage(
                     summaries.map { (title, items) ->
@@ -432,7 +355,7 @@ internal class YouTubeSearchOperations(
                     ?.get("contents")
                     ?.jsonArray
                     ?.mapNotNull { content ->
-                        parseItem(content.jsonObject["musicResponsiveListItemRenderer"]?.jsonObject)
+                        parseSearchRow(content.jsonObject)
                     }.orEmpty()
 
             SearchSuggestions(queries = queries, recommendedItems = BlockedContent.filterItems(items, BlockedContent.feedSnapshot()))

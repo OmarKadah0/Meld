@@ -86,6 +86,8 @@ private val ARABIC_SPELLINGS: Map<Char, Char> =
 internal fun foldArabicSpelling(normalized: String): String =
     if (normalized.none { it in ARABIC_SPELLINGS }) normalized else normalized.map { ARABIC_SPELLINGS[it] ?: it }.joinToString("")
 
+private const val SAME_BUT_SPACES = 0.97
+
 /** 0..1 similarity of two normalised strings: mean of character-bigram and word overlap (Dice). */
 internal fun similarity(
     a: String,
@@ -99,6 +101,8 @@ private fun spelledSimilarity(
     // Empty means "no signal": two empty strings are not a match.
     if (a.isEmpty() || b.isEmpty()) return 0.0
     if (a == b) return 1.0
+    // "ما فيكي" and "مافيكي", "Sukima Switch" and "SUKIMASWITCH": where the spaces go is a matter of taste.
+    if (a.replace(" ", "") == b.replace(" ", "")) return SAME_BUT_SPACES
     val wordsA = a.split(' ').toSet()
     val wordsB = b.split(' ').toSet()
     val score = (dice(a.windowed(2).toSet(), b.windowed(2).toSet()) + dice(wordsA, wordsB)) / 2
