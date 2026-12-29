@@ -17,6 +17,14 @@ private const val MIN_ARTIST = 0.50
 private const val DURATION_HIGH_LIMIT_MS = 15_000L
 private const val DURATION_REJECT_LIMIT_MS = 45_000L
 
+// Two uploads of one recording differ by the rounding of their length. That agreement is rare enough by chance to
+// make up for a title spelled another way, or for a label's or a fan's channel standing where the artist should.
+private const val SAME_LENGTH_MS = 3_000L
+private const val MIN_TITLE_SAME_LENGTH = 0.60
+private const val MIN_TITLE_OTHER_UPLOADER = 0.70
+private const val MIN_WORDS_OTHER_UPLOADER = 3
+private const val TITLE_WITHIN_TITLE = 0.95
+
 private const val ARTIST_NAME_MATCH = 0.85
 private const val EXTRAS_MISMATCH = 0.10
 private const val UNKNOWN_DURATION = 0.5
@@ -27,7 +35,7 @@ private const val EXPLICIT_PENALTY = 0.05
 /** Scores YouTube candidates against a Spotify track. Stateless, so safe to call from any thread. */
 object TrackMatcher {
     /** Bump when scoring changes enough that stored automatic matches should be recomputed. */
-    const val VERSION = 2
+    const val VERSION = 3
 
     /**
      * 0.80 is the acceptance mark of spotDL's matcher (80/100). With the weights above it takes a matching
@@ -80,17 +88,30 @@ private class PreparedQuery(
                 .ifEmpty { parsed.primary }
         val candidateArtists = (candidate.artists.flatMap(::splitArtists) + parsed.featured + named).distinct()
 
-        val titleScore =
-            maxOf(
-                similarity(join(title.primary, title.extras), join(primary, parsed.extras)),
-                similarity(title.primary, primary) - if (title.extras == parsed.extras) 0.0 else EXTRAS_MISMATCH,
-                crossScriptSimilarity(title.primary, primary) ?: 0.0,
-            )
-        val artistScore = if (artists.isEmpty()) null else artistSimilarity(artists, candidateArtists)
         val deltaMs =
             query.durationMs?.takeIf { it > 0 }?.let { wanted ->
                 candidate.durationMs?.takeIf { it > 0 }?.let { abs(wanted - it) }
             }
+        val sameLength = deltaMs != null && deltaMs <= SAME_LENGTH_MS
+        // An uploader writes anything around a video's title and credits it to a channel; a release does neither.
+        val sameLengthVideo = sameLength && candidate.kind == CandidateKind.VIDEO
+        val crossScript = crossScriptSimilarity(title.primary, primary)
+
+        val titleScore =
+            maxOf(
+                similarity(join(title.primary, title.extras), join(primary, parsed.extras)),
+                similarity(title.primary, primary) - if (title.extras == parsed.extras) 0.0 else EXTRAS_MISMATCH,
+                crossScript ?: 0.0,
+                if (sameLengthVideo) TITLE_WITHIN_TITLE * similarityWithin(title.primary, normalizeText(candidate.title)) else 0.0,
+            )
+        val creditedScore = if (artists.isEmpty()) null else artistSimilarity(artists, candidateArtists)
+        // Somebody else's channel says nothing about who sings.
+        val otherUploader =
+            creditedScore != null && creditedScore < MIN_ARTIST && sameLengthVideo &&
+                titleScore >= MIN_TITLE_OTHER_UPLOADER && title.primary.split(' ').size >= MIN_WORDS_OTHER_UPLOADER
+        val artistScore = creditedScore.takeUnless { otherUploader }
+        // Titles in one script and both from a release are spelled alike, so there the length excuses nothing.
+        val spelledFreely = artistScore != null && (sameLengthVideo || (sameLength && crossScript != null))
         val durationScore = deltaMs?.let { exp(-(it / DURATION_SCALE_MS) * (it / DURATION_SCALE_MS)) }
         val albumScore =
             candidate.album
@@ -126,7 +147,7 @@ private class PreparedQuery(
 
         val rejectReason =
             when {
-                titleScore < MIN_TITLE -> RejectReason.TITLE
+                titleScore < (if (spelledFreely) MIN_TITLE_SAME_LENGTH else MIN_TITLE) -> RejectReason.TITLE
                 artistScore != null && artistScore < MIN_ARTIST -> RejectReason.ARTIST
                 deltaMs != null && deltaMs > DURATION_REJECT_LIMIT_MS -> RejectReason.DURATION
                 total < TrackMatcher.LOW_CONFIDENCE_THRESHOLD -> RejectReason.SCORE
@@ -152,10 +173,29 @@ private class PreparedQuery(
     }
 }
 
+/** How well [title] is found inside [text], whose uploader may have put anything before and after it. */
+private fun similarityWithin(
+    title: String,
+    text: String,
+): Double {
+    val titleWords = title.split(' ')
+    val size = titleWords.size
+    val words = text.split(' ')
+    // One word is found inside too many other titles, and "No. 5" is not in a title that says "No. 9".
+    if (size < 2 || titleWords.any { it.all(Char::isDigit) && it !in words }) return 0.0
+    return (max(size - 1, 2)..size + 1)
+        .flatMap { words.windowed(it) }
+        .maxOfOrNull { window -> window.joinToString(" ").let { max(similarity(title, it), crossScriptSimilarity(title, it) ?: 0.0) } }
+        ?: 0.0
+}
+
 private fun join(
     primary: String,
     extras: String,
 ): String = if (extras.isEmpty()) primary else "$primary $extras".trim()
+
+// "Essam Sasa" and "Essam Saasa" are one singer, and a short name is too short for the similarity to say so.
+private fun withoutDoubledLetters(name: String): String = name.filterIndexed { index, char -> index == 0 || name[index - 1] != char }
 
 // Order-insensitive. Either side may list only some of the artists, so the smaller list carries most of the weight.
 private fun artistSimilarity(
@@ -168,6 +208,7 @@ private fun artistSimilarity(
             candidate.any {
                 it == name ||
                     similarity(it, name) >= ARTIST_NAME_MATCH ||
+                    withoutDoubledLetters(it) == withoutDoubledLetters(name) ||
                     (crossScriptSimilarity(it, name) ?: 0.0) >= ARTIST_NAME_MATCH
             }
         }

@@ -78,8 +78,21 @@ internal fun normalizeText(raw: String): String {
     return out.trim().replace(WHITESPACE, " ").ifEmpty { raw.trim().lowercase().replace(WHITESPACE, " ") }
 }
 
+// Spellings Arabic writers use for one another: "حبيبى" and "حبيبي", "جديدة" and "جديده", "أنا" and "انا".
+private val ARABIC_SPELLINGS: Map<Char, Char> =
+    mapOf('أ' to 'ا', 'إ' to 'ا', 'آ' to 'ا', 'ٱ' to 'ا', 'ى' to 'ي', 'ئ' to 'ي', 'ی' to 'ي', 'ؤ' to 'و', 'ة' to 'ه', 'ک' to 'ك')
+
+/** For comparing only: [crossScriptSimilarity] reads these letters differently and needs them as written. */
+internal fun foldArabicSpelling(normalized: String): String =
+    if (normalized.none { it in ARABIC_SPELLINGS }) normalized else normalized.map { ARABIC_SPELLINGS[it] ?: it }.joinToString("")
+
 /** 0..1 similarity of two normalised strings: mean of character-bigram and word overlap (Dice). */
 internal fun similarity(
+    a: String,
+    b: String,
+): Double = spelledSimilarity(foldArabicSpelling(a), foldArabicSpelling(b))
+
+private fun spelledSimilarity(
     a: String,
     b: String,
 ): Double {

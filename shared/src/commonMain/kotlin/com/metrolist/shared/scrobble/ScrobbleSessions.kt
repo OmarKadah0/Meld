@@ -33,7 +33,8 @@ object ScrobbleSessions {
     private val _tealAccount = MutableStateFlow<ScrobbleAccount?>(loadTealAccount())
     val tealAccount: StateFlow<ScrobbleAccount?> = _tealAccount.asStateFlow()
 
-    private val _showLastFmExpiredNotice = MutableStateFlow<Boolean>(Settings.shared.lastFmSessionExpired)
+    // Omar Music: raised only when the sign-in is found expired, not again at every start of the app or its service.
+    private val _showLastFmExpiredNotice = MutableStateFlow(false)
     val showLastFmExpiredNotice: StateFlow<Boolean> = _showLastFmExpiredNotice.asStateFlow()
 
     /** Shows (true) or clears (false) a system notification for an expired Last.fm session; platforms set it at startup. */
@@ -53,7 +54,7 @@ object ScrobbleSessions {
         _listenBrainzAccount.value = loadListenBrainzAccount()
         _sonosphereAccount.value = loadSonosphereAccount()
         _tealAccount.value = loadTealAccount()
-        _showLastFmExpiredNotice.value = Settings.shared.lastFmSessionExpired
+        if (!Settings.shared.lastFmSessionExpired) _showLastFmExpiredNotice.value = false
     }
 
     internal fun markLastFmSessionExpired(account: ScrobbleAccount) {
