@@ -24,6 +24,7 @@ class SpotifyDownloadsTest {
                 queued += songs.map { it.id }
                 fresh.size
             },
+            scope = backgroundScope,
         )
 
     @Test

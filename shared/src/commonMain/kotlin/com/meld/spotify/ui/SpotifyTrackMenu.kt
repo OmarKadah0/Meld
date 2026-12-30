@@ -61,7 +61,7 @@ internal fun rememberSpotifyTrackMenu(
             },
         download =
             downloads?.let { downloads ->
-                { track -> scope.launch { SpotifyNotices.show(downloads.download(listOf(track)).notice()) } }
+                { track -> scope.launch { downloads.download(listOf(track))?.let { SpotifyNotices.show(it.notice()) } } }
             },
         setLiked = likeSync?.let { sync -> { track, liked -> sync.setLiked(track, liked) } },
         chooseVersion = versions?.takeIf { canPlay }?.let { picker -> { track -> picker.open(track) } },

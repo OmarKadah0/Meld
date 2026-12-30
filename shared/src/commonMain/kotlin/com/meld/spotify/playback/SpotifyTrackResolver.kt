@@ -65,7 +65,7 @@ class SpotifyTrackResolver(
     private val now: () -> Long,
     // Whether YouTube Music resolves an ISRC typed as search text is unmeasured.
     private val includeIsrc: Boolean = false,
-    maxConcurrentSearches: Int = 3,
+    maxConcurrentSearches: Int = 6,
     // Told after the user made or dropped a choice of their own.
     private val onManualChange: suspend () -> Unit = {},
 ) {

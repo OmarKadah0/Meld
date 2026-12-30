@@ -11,6 +11,7 @@ import com.meld.spotify.SpotifyTrack
 import com.meld.spotify.SpotifyTrackItem
 import com.meld.spotify.download.SpotifyDownloadResult
 import com.meld.spotify.download.SpotifyDownloads
+import com.meld.spotify.download.notice
 import com.meld.spotify.playback.SpotifyTrackResolver
 import com.meld.spotify.playback.SpotifyPlayback
 import kotlinx.coroutines.CoroutineScope
@@ -250,23 +251,25 @@ class SpotifyTracksViewModel(
     suspend fun allTracks(): List<SpotifyTrack> = collection.tracks.loadAll().mapNotNull { it.track }
 
     /** Downloads every track of the list, loading the pages not shown yet first. */
-    fun downloadAll() = download { collection.tracks.loadAll().mapNotNull { it.track } }
-
-    fun download(track: SpotifyTrack) = download { listOf(track) }
-
-    private fun download(tracks: suspend () -> List<SpotifyTrack>) {
+    fun downloadAll() {
         val downloads = downloads ?: return
         if (downloading.value?.result == null && downloading.value != null) return
         downloading.value = SpotifyDownloadUi()
         scope.launch {
             try {
-                val result = downloads.download(tracks()) { done, total -> downloading.value = SpotifyDownloadUi(done, total) }
-                downloading.value = SpotifyDownloadUi(result = result)
+                val result = downloads.download(allTracks()) { done, total -> downloading.value = SpotifyDownloadUi(done, total) }
+                downloading.value = result?.let { SpotifyDownloadUi(result = it) }
             } catch (error: SpotifyError) {
                 // The list could not be loaded to the end; the pager shows that with its retry.
                 downloading.value = null
             }
         }
+    }
+
+    /** Downloads one track, as many at a time as are tapped and also while the whole list is looked up. */
+    fun download(track: SpotifyTrack) {
+        val downloads = downloads ?: return
+        scope.launch { downloads.download(listOf(track))?.let { SpotifyNotices.show(it.notice()) } }
     }
 
     fun dismissDownload() {

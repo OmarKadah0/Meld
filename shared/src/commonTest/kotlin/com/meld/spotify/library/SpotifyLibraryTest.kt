@@ -689,6 +689,7 @@ class SpotifyInLibraryTest {
                             queued += fresh
                             fresh.size
                         },
+                        scope = fixture.scope,
                     )
                 return SpotifyKeptDownloads(fixture.store, downloads, fixture.connection, { settings }, fixture.scope, startDelay = Duration.ZERO)
             }

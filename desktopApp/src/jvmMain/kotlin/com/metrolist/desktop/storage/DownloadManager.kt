@@ -5,6 +5,8 @@
 
 package com.metrolist.desktop.storage
 
+import com.meld.download.DownloadOutages
+import com.meld.spotify.download.stopSpotifyDownloadLookups
 import com.metrolist.desktop.utils.AppLogger
 import com.metrolist.innertubex.extraction.AudioQuality
 import com.metrolist.shared.db.MusicDatabase
@@ -907,13 +909,14 @@ object DownloadManager {
                         var downloadedAudioPath: String? = null
                         var downloadedResource: PlaybackResource? = null
                         val maxRetries = 3
+                        val outages = DownloadOutages()
                         var attempt = 0
 
                         while (attempt < maxRetries && downloadedAudioPath == null) {
                             attempt++
                             try {
                                 val resource =
-                                    resolvePlaybackResource(song, refresh = attempt > 1)
+                                    outages.waitOut { resolvePlaybackResource(song, refresh = attempt > 1) }
                                         ?: throw IOException("Failed to resolve stream URL")
                                 downloadedResource = resource
                                 var lastProgressBytes = 0L
@@ -1219,6 +1222,7 @@ object DownloadManager {
         }
 
     fun stopActiveDownloads() {
+        stopSpotifyDownloadLookups()
         synchronized(metadataLock) {
             downloadRequestGeneration++
             val stopped = activeJobs.keys + pendingSongs.keys + deferredDownloadBatches.flatten()

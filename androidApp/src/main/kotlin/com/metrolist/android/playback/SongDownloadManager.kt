@@ -6,6 +6,10 @@
 package com.metrolist.android.playback
 
 import com.meld.android.download.withoutDuplicateDownloads
+import com.meld.download.DownloadHeldForWifi
+import com.meld.download.DownloadOutages
+import com.meld.download.isDownloadOutage
+import com.meld.spotify.download.stopSpotifyDownloadLookups
 import android.Manifest
 import android.app.Notification
 import android.app.PendingIntent
@@ -38,14 +42,12 @@ import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import com.metrolist.shared.youtube.playback.WebPoTokenHealth
-import io.ktor.client.plugins.HttpRequestTimeoutException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -56,9 +58,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import timber.log.Timber
-import java.net.SocketException
-import java.net.SocketTimeoutException
-import java.net.UnknownHostException
 import java.util.concurrent.ConcurrentHashMap
 
 class SongDownloadManager(
@@ -304,8 +303,9 @@ class SongDownloadManager(
                     showAggregateNotification()
                 }
                 if (!downloadFromCache(song, task.control, onProgress)) {
+                    val outages = DownloadOutages()
                     downloadWithResourceRefresh(
-                        resolve = { refresh -> withAudioDownloadControl(task.control) { resolve(song, refresh) } },
+                        resolve = { refresh -> withAudioDownloadControl(task.control) { outages.waitOut { resolve(song, refresh) } } },
                         isCancelled = { task.control.isCancelled },
                     ) { resource ->
                         try {
@@ -351,7 +351,7 @@ class SongDownloadManager(
                     if (!task.control.isCancelled) {
                         updateRequestLocked(song.id) {
                             it.copy(
-                                state = DownloadQueueState.FAILED,
+                                state = if (e is DownloadHeldForWifi) DownloadQueueState.QUEUED else DownloadQueueState.FAILED,
                                 updatedAt = System.currentTimeMillis(),
                                 attemptCount = it.attemptCount + 1,
                                 lastError = downloadFailureCode(e).name,
@@ -411,6 +411,7 @@ class SongDownloadManager(
 
     private fun cancelAll(clearHistory: Boolean) =
         workerScope.launch {
+            stopSpotifyDownloadLookups()
             queueRestored.await()
             synchronized(queueLock) {
                 cancellationRevision++
@@ -923,10 +924,7 @@ internal fun downloadFailureCode(error: Throwable): DownloadFailureCode {
 
         causes.any { it is SecurityException } -> DownloadFailureCode.STORAGE_ACCESS
 
-        causes.any {
-            it is SocketException || it is SocketTimeoutException || it is UnknownHostException ||
-                it is HttpRequestTimeoutException || it is TimeoutCancellationException
-        } -> DownloadFailureCode.NETWORK
+        error.isDownloadOutage() -> DownloadFailureCode.NETWORK
 
         causes.any {
             it is IncompleteAudioDownloadException || it is SabrProtocolException ||

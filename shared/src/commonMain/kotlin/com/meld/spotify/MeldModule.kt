@@ -295,7 +295,16 @@ fun meldModule(
         }
         // Created on first use, so nothing here touches the player until a Spotify track list is opened.
         // The feeder and its target share one main-thread scope: that is what keeps their queue edits in order.
-        if (songDownloads != null) single { SpotifyDownloads(get(), songDownloads(), downloadedSongIds?.invoke(this) ?: flowOf(emptySet())) }
+        if (songDownloads != null) {
+            single {
+                SpotifyDownloads(
+                    get(),
+                    songDownloads(),
+                    downloadedSongIds?.invoke(this) ?: flowOf(emptySet()),
+                    CoroutineScope(SupervisorJob() + Dispatchers.Default),
+                )
+            }
+        }
         if (songDownloads != null) {
             single {
                 SpotifyKeptDownloads(

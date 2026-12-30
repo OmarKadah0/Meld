@@ -83,7 +83,7 @@ class SpotifyKeptDownloads(
                         .loadAll()
                         .mapNotNull { it.track }
                 val result = downloads.download(tracks)
-                if (result.queued > 0) logger("Kept list $type: ${result.queued} new downloads")
+                if (result != null && result.queued > 0) logger("Kept list $type: ${result.queued} new downloads")
             } catch (error: SpotifyError) {
                 // Tried again at the next start or when the list is opened.
                 logger("Kept list $type not read: ${error.message}")
