@@ -48,8 +48,12 @@ internal fun DownloadArtistChips(
     val artists =
         remember(shown, unknown) {
             shown
-                .groupBy { song -> song.artists.firstOrNull()?.name?.takeIf { it.isNotBlank() && it != unknown } }
-                .filterKeys { it != null }
+                .groupBy { song ->
+                    song.artists
+                        .firstOrNull()
+                        ?.name
+                        ?.takeIf { it.isNotBlank() && it != unknown }
+                }.filterKeys { it != null }
                 .filterValues { it.size > 1 }
                 .map { (artist, artistSongs) -> ArtistChip(artist!!, artistSongs.size, artistSongs.firstNotNullOfOrNull { it.thumbnail }) }
                 .sortedWith(compareByDescending<ArtistChip> { it.count }.thenBy { it.name.lowercase() })
@@ -103,7 +107,11 @@ internal fun DownloadArtistChips(
                 contentPadding = PaddingValues(horizontal = 16.dp),
             ) {
                 item(key = "all") {
-                    FilterChip(selected = selected == null, onClick = { onSelect(null) }, label = { Text(stringResource(Res.string.filter_all)) })
+                    FilterChip(
+                        selected = selected == null,
+                        onClick = { onSelect(null) },
+                        label = { Text(stringResource(Res.string.filter_all)) },
+                    )
                 }
                 items(artists, key = { it.name }) { chip ->
                     FilterChip(

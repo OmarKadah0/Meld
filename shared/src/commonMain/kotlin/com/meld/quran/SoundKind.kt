@@ -67,7 +67,15 @@ object ManualKinds {
         kind: SoundKind?,
         wholeArtist: Boolean,
     ) {
-        val artist = if (wholeArtist) song.artists.firstOrNull()?.name?.let(Quran::normalize) else null
+        val artist =
+            if (wholeArtist) {
+                song.artists
+                    .firstOrNull()
+                    ?.name
+                    ?.let(Quran::normalize)
+            } else {
+                null
+            }
         val now = stored
         val next =
             if (artist == null) {

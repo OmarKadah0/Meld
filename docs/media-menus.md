@@ -26,6 +26,10 @@ The shared mobile playlist menu offers local hiding for remote and stored playli
 
 Built-in collections use the Speed Dial pin action and playlist rows: Liked songs, Downloaded, My top 100, Cached, Uploaded, New episodes, Episodes for later, History, and the weekly and monthly history playlists. Shortcut IDs resolve to their Library destinations. Tiles resolve titles from resources and use collection covers or icons, including for empty collections and signed-out users. Account playlist aliases share pin state with the corresponding shortcut. Desktop Home shows these pins in Speed Dial and excludes library and local sections elsewhere.
 
+### Category
+
+Song and player menus have a **Category** entry that says what an item is: a song, a recitation, a nasheed, adhkar or a lecture. `com.meld.quran.Quran` tells it from the names. A choice made there, for the item or for everything by its artist, is kept in the `meldSoundKinds` preference and wins over the names, the item's own over its artist's. The downloads, queue separation, the Quran look and the Quran folder in Android Auto all ask `Quran.kindOf`.
+
 ## Presentation
 
 | Surface | Difference and reason |

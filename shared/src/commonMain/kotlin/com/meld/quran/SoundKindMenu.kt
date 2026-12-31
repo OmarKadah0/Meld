@@ -62,7 +62,13 @@ internal fun SoundKindHost() {
     val song = editing ?: return
     val own = remember(song) { ManualKinds.ofSong(song) }
     val ofArtist = remember(song) { ManualKinds.ofArtists(song) }
-    val artist = remember(song) { song.artists.firstOrNull()?.name?.takeIf { Quran.normalize(it).isNotEmpty() } }
+    val artist =
+        remember(song) {
+            song.artists
+                .firstOrNull()
+                ?.name
+                ?.takeIf { Quran.normalize(it).isNotEmpty() }
+        }
     var kind by remember(song) { mutableStateOf(own ?: ofArtist) }
     var wholeArtist by remember(song) { mutableStateOf(artist != null && own == null && ofArtist != null) }
     val automatic = stringResource(Quran.automaticKind(song).title)
