@@ -55,6 +55,7 @@ import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import androidx.media3.session.SizeLimitedBitmapLoader
+import com.meld.android.auto.QuranInAuto
 import com.meld.android.download.startAutoDownloadOnPlay
 import com.meld.android.audio.BoostPerOutput
 import com.meld.android.playback.AbRepeat
@@ -4430,7 +4431,7 @@ class MusicService :
                         pinnedSongs = pinnedQueue?.songs,
                         singleItemQueue = songQueue,
                         individuallyResolvedSongs = individuallyResolvedSongs,
-                    )
+                    )?.let { if (requestedItem != null) QuranInAuto.separated(it) else it }
                 val playable =
                     resolution?.let {
                         offlineAutomotiveQueue(

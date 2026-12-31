@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.meld.quran.SoundKindHost
 import com.meld.spotify.SpotifyConnection
 import com.meld.spotify.SpotifyConnectionState
 import com.meld.spotify.library.SpotifyPickerState
@@ -102,6 +103,7 @@ fun spotifyPlaylistMenuActions(
 @Composable
 fun SpotifyPlaylistPickerHost() {
     SpotifyNoticeHost()
+    SoundKindHost()
     SpotifyVersionDialog()
     SpotifyToPlaylistHost()
     SpotifyOrderHost()

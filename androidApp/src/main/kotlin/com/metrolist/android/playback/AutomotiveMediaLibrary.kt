@@ -8,6 +8,13 @@ import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaConstants
+import com.meld.android.auto.QuranInAuto
+import com.meld.android.auto.autoArtworkUri
+import com.meld.android.auto.autoCover
+import com.meld.android.auto.autoFolderHasCovers
+import com.meld.android.auto.autoFolderIcon
+import com.meld.quran.Quran
+import com.meld.quran.QuranSeparation
 import com.meld.spotify.library.SpotifyInAuto
 import com.metrolist.android.R
 import com.metrolist.android.constants.MediaSessionConstants
@@ -107,7 +114,7 @@ internal object AutomotiveMediaIds {
         mediaId.takeIf { it.endsWith(SHUFFLE_SUFFIX) }?.removeSuffix(SHUFFLE_SUFFIX)?.takeIf(::supportsShuffle)
 
     fun supportsShuffle(parentId: String): Boolean =
-        parentId == LIKED || parentId == DOWNLOADS ||
+        parentId == LIKED || parentId == DOWNLOADS || QuranInAuto.kind(parentId) != null ||
             albumId(parentId) != null || localPlaylistId(parentId) != null || youtubePlaylistId(parentId) != null
 
     private const val BROWSE_SONG_PREFIX = "auto:browse-song:"
@@ -560,8 +567,9 @@ internal class AutomotiveMediaLibrary(
                 },
             )
         return pinnedItems + spotify +
-            listOf(
+            listOfNotNull(
                 folder(AutomotiveMediaIds.HOME, context.getString(R.string.home)),
+                QuranInAuto.takeIf { it.available }?.let { folder(QuranInAuto.ROOT, it.title) },
                 folder(AutomotiveMediaIds.HISTORY, context.getString(R.string.history)),
                 folder(AutomotiveMediaIds.LIKED, context.getString(R.string.liked_songs)),
                 folder(AutomotiveMediaIds.DOWNLOADS, context.getString(R.string.downloads)),
@@ -728,12 +736,20 @@ internal class AutomotiveMediaLibrary(
                         .map { folder(it.mediaId, it.title, MediaMetadata.MEDIA_TYPE_PLAYLIST, artwork = it.imageUrl) }
                 }
 
+                // Meld: what there is of the Quran, by kind.
+                QuranInAuto.ROOT -> {
+                    QuranInAuto
+                        .folders(ownSongs())
+                        .map { folder(it.mediaId, it.title, MediaMetadata.MEDIA_TYPE_PLAYLIST, artwork = it.cover) }
+                }
+
                 else -> {
                     // Meld: a Spotify list shows its tracks as Spotify has them; the service plays them through Meld.
-                    SpotifyInAuto
-                        .instance()
-                        ?.tracks(parentId)
-                        ?.map(::song)
+                    QuranInAuto.kind(parentId)?.let { kind -> ownSongs().filter { Quran.kindOf(it) == kind }.map(::song) }
+                        ?: SpotifyInAuto
+                            .instance()
+                            ?.tracks(parentId)
+                            ?.map(::song)
                         ?: collectionChildren(
                             parentId,
                             requiredCount = ((page.toLong() + 1L) * pageSize).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
@@ -755,7 +771,12 @@ internal class AutomotiveMediaLibrary(
         }
     }
 
+    // Meld
+    private suspend fun ownSongs(): List<SongItem> =
+        (autoPlaylistSongs(AutomotiveAutoPlaylist.DOWNLOADED) + autoPlaylistSongs(AutomotiveAutoPlaylist.LIKED)).distinctBy { it.id }
+
     private suspend fun storedFolderTitle(parentId: String): String? {
+        QuranInAuto.kind(parentId)?.let { return getString(it.title) }
         AutomotiveMediaIds.albumId(parentId)?.let {
             return database
                 .dao()
@@ -870,6 +891,10 @@ internal class AutomotiveMediaLibrary(
                 // Meld
                 SpotifyInAuto.isList(mediaId) -> {
                     listOf(SpotifyInAuto.ROOT)
+                }
+
+                QuranInAuto.kind(mediaId) != null -> {
+                    listOf(QuranInAuto.ROOT)
                 }
 
                 else -> {
@@ -1694,7 +1719,7 @@ internal class AutomotiveMediaLibrary(
                 children(parent, 0, PINNED_PLAYLIST_INITIAL_SONGS)
                     .firstOrNull { AutomotiveMediaIds.songId(it.mediaId) != null } ?: return null
             val queue = resolveSongQueue(firstSong, random) ?: return null
-            return queue.copy(startIndex = random.nextInt(queue.songs.size), shuffle = true)
+            return queue.copy(startIndex = QuranSeparation.shuffleStart(queue.songs, random), shuffle = true)
         }
         val selection = AutomotiveMediaIds.browseSong(mediaItem.mediaId)
         if (selection?.parentId == AutomotiveMediaIds.SONGS) {
@@ -1967,7 +1992,7 @@ internal class AutomotiveMediaLibrary(
         if (cached.isEmpty()) return emptyList()
         val localSongs = database.dao().getSongsByIds(cached.map { it.songId }).associateBy { it.id }
         return cached.map { entry ->
-            localSongs[entry.songId]?.toSongItem()
+            localSongs[entry.songId]?.toSongItem()?.let { it.copy(thumbnail = it.thumbnail ?: entry.thumbnailUrl) }
                 ?: SongItem(
                     id = entry.songId,
                     title = entry.title,
@@ -2315,7 +2340,7 @@ internal class AutomotiveMediaLibrary(
                     .setSubtitle(song.artists.displayNames())
                     .setArtist(song.artists.displayNames())
                     .setAlbumTitle(song.album?.name)
-                    .setArtworkUri(mediaArtworkUri(context, song.thumbnail))
+                    .setArtworkUri(autoArtworkUri(context, autoCover(song)))
                     .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
                     .setSupportedCommands(listOf(MediaSessionConstants.ACTION_ADD_TO_QUEUE))
                     .setIsBrowsable(false)
@@ -2373,7 +2398,7 @@ internal class AutomotiveMediaLibrary(
                     .setDisplayTitle(title)
                     .setSubtitle(subtitle)
                     .setArtworkUri(
-                        mediaArtworkUri(
+                        autoArtworkUri(
                             context,
                             libraryArtwork(
                                 playlist.id,
@@ -2434,8 +2459,10 @@ internal class AutomotiveMediaLibrary(
         subtitle: String? = null,
         childPlayableStyle: Int? = null,
         childBrowsableStyle: Int? = null,
-    ): MediaItem =
-        MediaItem
+    ): MediaItem {
+        // Meld
+        val coverStyle = MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM.takeIf { autoFolderHasCovers(mediaId) }
+        return MediaItem
             .Builder()
             .setMediaId(mediaId)
             .setMediaMetadata(
@@ -2445,15 +2472,15 @@ internal class AutomotiveMediaLibrary(
                     .setDisplayTitle(title)
                     .setSubtitle(subtitle)
                     .setArtworkUri(
-                        mediaArtworkUri(
+                        autoArtworkUri(
                             context,
-                            artwork ?: libraryArtwork(
+                            artwork ?: autoFolderIcon(context, mediaId) ?: libraryArtwork(
                                 when (mediaId) {
                                     AutomotiveMediaIds.DOWNLOADS -> AutomotiveAutoPlaylist.DOWNLOADED.id
                                     AutomotiveMediaIds.TOP -> AutomotiveAutoPlaylist.TOP.id
                                     else -> mediaId
                                 },
-                            ).takeUnless { mediaId == AutomotiveMediaIds.HISTORY },
+                            ),
                         ),
                     ).setMediaType(mediaType)
                     .setIsBrowsable(true)
@@ -2463,7 +2490,7 @@ internal class AutomotiveMediaLibrary(
                             childPlayableStyle?.let {
                                 putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE, it)
                             }
-                            childBrowsableStyle?.let {
+                            (childBrowsableStyle ?: coverStyle)?.let {
                                 putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE, it)
                             }
                         },
@@ -2474,6 +2501,7 @@ internal class AutomotiveMediaLibrary(
                 // Keeps a remembered title current when the folder is renamed.
                 if (folderTitles[mediaId] != null) folderTitles.put(mediaId, title)
             }
+    }
 
     private companion object {
         const val SEARCH_LIMIT = 100

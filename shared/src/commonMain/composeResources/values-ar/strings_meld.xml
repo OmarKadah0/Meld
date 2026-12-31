@@ -283,6 +283,13 @@
     <string name="meld_quran_separate_description">لا تُشغَّل التلاوات والأغاني في قائمة انتظار واحدة أبدًا، ويظهر القرّاء منفصلين عن المطربين في التنزيلات</string>
     <string name="meld_quran_theme">طابع إسلامي أثناء تشغيل القرآن</string>
     <string name="meld_quran_theme_description">ألوان خضراء وذهبية مع نقش نجوم ثمانية خلف المشغّل</string>
+    <string name="meld_sound_kind">التصنيف</string>
+    <string name="meld_sound_kind_automatic">تلقائي: %1$s</string>
+    <string name="meld_sound_kind_artist">كل ما يخص %1$s</string>
+    <string name="meld_sound_kind_recitations">التلاوات</string>
+    <string name="meld_sound_kind_anasheed">الأناشيد والابتهالات</string>
+    <string name="meld_sound_kind_adhkar">الأذكار والأدعية</string>
+    <string name="meld_sound_kind_lectures">الدروس والخطب</string>
     <string name="meld_ab_repeat">تكرار مقطع</string>
     <string name="meld_ab_repeat_description">كرّر جزءًا لتتعلّمه أو تحفظه</string>
     <string name="meld_ab_set_start">حدّد البداية</string>

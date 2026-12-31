@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.meld.quran.soundKindMenuActions
 import com.meld.spotify.ui.spotifyPlaylistMenuActions
 import com.metrolist.android.LocalListenTogetherManager
 import com.metrolist.android.LocalPlaylistAdder
@@ -477,6 +478,7 @@ fun PlayerMenu(
                                                 currentSong?.album?.takeIf { it.isNotBlank() },
                                             )?.let(::add)
                                             addAll(spotifyPlaylistMenuActions(currentSong?.toSongItem(), onDismiss))
+                                            addAll(soundKindMenuActions(currentSong?.toSongItem(), onDismiss))
                                             add(
                                                 PlayerMenuAction(
                                                     icon = MetrolistIcons.Outlined.Info,

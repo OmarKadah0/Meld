@@ -11,6 +11,7 @@
 package com.metrolist.android.ui.screens
 
 import com.meld.android.download.DownloadArtistChips
+import com.meld.quran.SoundKind
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -264,7 +265,7 @@ fun AutoPlaylistScreen(
     // Omar Music: downloads whose saved lyrics contain the query, and the artist chosen from the chips.
     var lyricsMatches by remember { mutableStateOf(emptySet<String>()) }
     var artistFilter by remember { mutableStateOf<String?>(null) }
-    var quranFilter by remember { mutableStateOf(if (Settings.shared.meldQuranSeparate) false else null) }
+    var kindFilter by remember { mutableStateOf(if (Settings.shared.meldQuranSeparate) setOf(SoundKind.SONG) else null) }
     LaunchedEffect(collectionQuery) {
         val words = collectionQuery.trim()
         if (words.length < LYRICS_SEARCH_MIN_CHARS) {
@@ -457,7 +458,7 @@ fun AutoPlaylistScreen(
             cachedCustomOrder = if (currentType == "cached") savedCachedOrder else emptyList(),
             lyricsMatches = lyricsMatches,
             artistFilter = if (currentType == "downloaded") artistFilter else null,
-            quranFilter = if (currentType == "downloaded") quranFilter else null,
+            kindFilter = if (currentType == "downloaded") kindFilter else null,
         ).withSongSorting(
             locked = Settings.shared.playlistEditLock,
             playbackValues = playbackValues.orEmpty(),
@@ -1157,9 +1158,9 @@ fun AutoPlaylistScreen(
                                             songs = songs,
                                             selected = artistFilter,
                                             onSelect = { artistFilter = it },
-                                            quran = quranFilter,
-                                            onQuranChange = {
-                                                quranFilter = it
+                                            kinds = kindFilter,
+                                            onKindsChange = {
+                                                kindFilter = it
                                                 artistFilter = null
                                             },
                                             modifier = Modifier.padding(bottom = 8.dp),

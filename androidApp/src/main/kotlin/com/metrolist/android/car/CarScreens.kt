@@ -309,7 +309,9 @@ internal class CarBrowseScreen(
         more: Boolean,
     ): List<Section<*>> {
         val (browsable, playable) = items.partition { it.mediaMetadata.isBrowsable == true }
-        val rows = playable.map { item -> mediaRow(item) { openMediaItem(media, item) } } + listOfNotNull(if (more) moreRow() else null)
+        val rows =
+            playable.map { item -> mediaRow(carContext, item) { openMediaItem(media, item) } } +
+                listOfNotNull(if (more) moreRow() else null)
         return buildList {
             if (browsable.isNotEmpty()) add(GridSection.Builder().setItems(browsable.map(::gridItem)).build())
             if (rows.isNotEmpty() || browsable.isEmpty()) {
@@ -346,7 +348,11 @@ internal class CarBrowseScreen(
         // Grid items must have an image, and some folders such as History have no artwork.
         // Unlike list rows, grid cells do not crop, so ask for a square image.
         val image = item.mediaMetadata.artworkUri?.let { squareMediaArtworkUri(carContext.packageName, it) }
-        builder.setImage(artwork(image) ?: CarIcon.APP_ICON)
+        if (image.isIcon()) {
+            builder.setImage(requireNotNull(artwork(carContext, image)), GridItem.IMAGE_TYPE_ICON)
+        } else {
+            builder.setImage(artwork(carContext, image) ?: CarIcon.APP_ICON)
+        }
         return builder.build()
     }
 }
@@ -357,10 +363,19 @@ private fun List<MediaItem>.titled() = filterNot { it.mediaMetadata.title.isNull
 private fun title(item: MediaItem): CharSequence = requireNotNull(item.mediaMetadata.title)
 
 // Car hosts only accept content URIs for remote images.
-private fun artwork(uri: Uri?): CarIcon? =
-    uri
-        ?.takeIf { it.scheme == "content" }
-        ?.let { CarIcon.Builder(IconCompat.createWithContentUri(it)).build() }
+private fun artwork(
+    carContext: CarContext,
+    uri: Uri?,
+): CarIcon? =
+    when {
+        uri == null -> null
+        uri.isIcon() -> carIcon(carContext, requireNotNull(uri.lastPathSegment).toInt())
+        uri.scheme == "content" -> CarIcon.Builder(IconCompat.createWithContentUri(uri)).build()
+        else -> null
+    }
+
+// The library names the icons of its folders by their resource.
+private fun Uri?.isIcon(): Boolean = this?.scheme == "android.resource" && lastPathSegment?.toIntOrNull() != null
 
 private fun carIcon(
     carContext: CarContext,
@@ -372,6 +387,7 @@ private fun carIcon(
         .build()
 
 private fun mediaRow(
+    carContext: CarContext,
     item: MediaItem,
     secondaryText: CharSequence? = null,
     onClick: (() -> Unit)?,
@@ -385,7 +401,9 @@ private fun mediaRow(
     (metadata.subtitle ?: metadata.artist)?.takeIf { it.isNotBlank() }?.let(builder::addText)
     secondaryText?.let(builder::addText)
     onClick?.let { click -> builder.setOnClickListener { click() } }
-    artwork(metadata.artworkUri)?.let { builder.setImage(it, Row.IMAGE_TYPE_LARGE) }
+    artwork(carContext, metadata.artworkUri)?.let {
+        builder.setImage(it, if (metadata.artworkUri.isIcon()) Row.IMAGE_TYPE_ICON else Row.IMAGE_TYPE_LARGE)
+    }
     return builder.build()
 }
 
@@ -515,7 +533,7 @@ internal class CarSearchScreen(
         if (loading) return template.setLoading(true).build()
         val list = ItemList.Builder()
         results?.let { items ->
-            items.forEach { item -> list.addItem(mediaRow(item) { openMediaItem(media, item) }) }
+            items.forEach { item -> list.addItem(mediaRow(carContext, item) { openMediaItem(media, item) }) }
             list.setNoItemsMessage(carContext.getString(if (failed) R.string.error_unknown else R.string.search_no_results))
         }
         return template.setItemList(list.build()).build()
@@ -605,7 +623,7 @@ internal class CarQueueScreen(
                 val item = player.getMediaItemAt(index)
                 if (item.mediaMetadata.title.isNullOrBlank()) continue
                 val playing = if (index == current) carContext.getString(R.string.now_playing) else null
-                section.addItem(mediaRow(item, playing, if (selectable) ({ select(player, item) }) else null))
+                section.addItem(mediaRow(carContext, item, playing, if (selectable) ({ select(player, item) }) else null))
             }
             if (end < count) {
                 section.addItem(

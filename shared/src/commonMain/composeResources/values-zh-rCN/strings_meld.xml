@@ -253,6 +253,13 @@
     <string name="meld_quran_separate_description">诵读与歌曲不会在同一队列中播放，下载中的诵读者与歌手分开显示</string>
     <string name="meld_quran_theme">播放古兰经时使用伊斯兰风格</string>
     <string name="meld_quran_theme_description">绿色与金色配色，播放器背后带有八角星图案</string>
+    <string name="meld_sound_kind">分类</string>
+    <string name="meld_sound_kind_automatic">自动：%1$s</string>
+    <string name="meld_sound_kind_artist">%1$s 的全部内容</string>
+    <string name="meld_sound_kind_recitations">诵读</string>
+    <string name="meld_sound_kind_anasheed">纳希德</string>
+    <string name="meld_sound_kind_adhkar">记念词与祈祷</string>
+    <string name="meld_sound_kind_lectures">讲座与布道</string>
     <string name="meld_ab_repeat">A-B 重复</string>
     <string name="meld_ab_repeat_description">重复一段内容以学习或背诵</string>
     <string name="meld_ab_set_start">设为开始</string>

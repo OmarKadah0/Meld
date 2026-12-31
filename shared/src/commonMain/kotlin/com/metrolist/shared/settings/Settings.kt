@@ -204,6 +204,7 @@ import com.metrolist.shared.constants.MeldReverbRoomKey
 import com.metrolist.shared.constants.MeldShakeToSkipKey
 import com.metrolist.shared.constants.MeldSmartShuffleKey
 import com.metrolist.shared.constants.MeldSmoothResumeKey
+import com.metrolist.shared.constants.MeldSoundKindsKey
 import com.metrolist.shared.constants.MeldSpotifyAccountKey
 import com.metrolist.shared.constants.MeldSpotifyHashesKey
 import com.metrolist.shared.constants.MeldSpotifyLikesAccountKey
@@ -520,6 +521,9 @@ class Settings(
     // Omar Music: recitations of the Quran kept apart from songs, and an Islamic look while one plays.
     var meldQuranSeparate by preference(MeldQuranSeparateKey, true)
     var meldQuranTheme by preference(MeldQuranThemeKey, true)
+
+    // Omar Music: the kinds of songs and artists the user set by hand, see ManualKinds.
+    var meldSoundKinds by preference(MeldSoundKindsKey, "")
 
     // Omar Music: a reminder on Friday to listen to Surat Al-Kahf, and the day it was last shown (Android).
     var meldKahfReminder by preference(MeldKahfReminderKey, true)

@@ -14,38 +14,37 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.meld.quran.Quran
+import com.meld.quran.SoundKind
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.filter_all
 import com.metrolist.shared.generated.resources.meld_quran
 import com.metrolist.shared.generated.resources.songs
 import com.metrolist.shared.generated.resources.unknown_artist
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.images.AsyncImage
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Omar Music: chips over the downloads. When there are recitations of the Quran and they are kept apart, a first row
- * switches between the songs and the Quran; under it, one chip per artist of what is shown, the singers for the songs
- * and the reciters for the Quran, the artists with the most items first. Artists with one item, and items whose
- * artist is unknown, are left out.
+ * Omar Music: chips over the downloads. When the Quran is kept apart and there is anything of it, a first row switches
+ * between the songs and the Quran, and with the Quran chosen a second one between its kinds: recitations, nasheeds,
+ * adhkar and lectures. Under them, one chip per artist of what is shown, the artists with the most items first.
+ * Artists with one item, and items whose artist is unknown, are left out.
  */
 @Composable
 internal fun DownloadArtistChips(
     songs: List<SongItem>,
     selected: String?,
     onSelect: (String?) -> Unit,
-    quran: Boolean?,
-    onQuranChange: (Boolean) -> Unit,
+    kinds: Set<SoundKind>?,
+    onKindsChange: (Set<SoundKind>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val unknown = stringResource(Res.string.unknown_artist)
-    val (recitations, others) = remember(songs) { songs.partition(Quran::isQuran) }
-    val shown =
-        when {
-            recitations.isEmpty() || quran == null -> songs
-            quran -> recitations
-            else -> others
-        }
+    val byKind = remember(songs, Settings.shared.meldSoundKinds) { songs.groupBy(Quran::kindOf) }
+    val shown = remember(byKind, kinds) { if (kinds == null) songs else songs.filter { Quran.kindOf(it) in kinds } }
+    val songCount = byKind[SoundKind.SONG].orEmpty().size
+    val songsChosen = kinds == setOf(SoundKind.SONG)
     val artists =
         remember(shown, unknown) {
             shown
@@ -56,23 +55,44 @@ internal fun DownloadArtistChips(
                 .sortedWith(compareByDescending<ArtistChip> { it.count }.thenBy { it.name.lowercase() })
         }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (quran != null && recitations.isNotEmpty()) {
+        if (kinds != null && (songCount < songs.size || !songsChosen)) {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(horizontal = 16.dp),
             ) {
                 item(key = "songs") {
                     FilterChip(
-                        selected = !quran,
-                        onClick = { onQuranChange(false) },
-                        label = { Text("${stringResource(Res.string.songs)} · ${others.size}") },
+                        selected = songsChosen,
+                        onClick = { onKindsChange(setOf(SoundKind.SONG)) },
+                        label = { Text("${stringResource(Res.string.songs)} · $songCount") },
                     )
                 }
                 item(key = "quran") {
                     FilterChip(
-                        selected = quran,
-                        onClick = { onQuranChange(true) },
-                        label = { Text("${stringResource(Res.string.meld_quran)} · ${recitations.size}") },
+                        selected = !songsChosen,
+                        onClick = { onKindsChange(SoundKind.ISLAMIC) },
+                        label = { Text("${stringResource(Res.string.meld_quran)} · ${songs.size - songCount}") },
+                    )
+                }
+            }
+        }
+        if (kinds != null && !songsChosen) {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp),
+            ) {
+                item(key = "all") {
+                    FilterChip(
+                        selected = kinds == SoundKind.ISLAMIC,
+                        onClick = { onKindsChange(SoundKind.ISLAMIC) },
+                        label = { Text(stringResource(Res.string.filter_all)) },
+                    )
+                }
+                items(SoundKind.ISLAMIC.filter { it in byKind || kinds == setOf(it) }, key = { it.name }) { kind ->
+                    FilterChip(
+                        selected = kinds == setOf(kind),
+                        onClick = { onKindsChange(setOf(kind)) },
+                        label = { Text("${stringResource(kind.title)} · ${byKind[kind].orEmpty().size}") },
                     )
                 }
             }

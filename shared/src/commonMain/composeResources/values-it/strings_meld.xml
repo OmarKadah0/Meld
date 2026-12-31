@@ -265,6 +265,13 @@
     <string name="meld_quran_separate_description">Recitazioni e brani non vengono mai riprodotti nella stessa coda, e nei download i recitatori sono separati dai cantanti</string>
     <string name="meld_quran_theme">Aspetto islamico durante il Corano</string>
     <string name="meld_quran_theme_description">Colori verde e oro, con un motivo di stelle a otto punte dietro il lettore</string>
+    <string name="meld_sound_kind">Categoria</string>
+    <string name="meld_sound_kind_automatic">Automatica: %1$s</string>
+    <string name="meld_sound_kind_artist">Tutto di %1$s</string>
+    <string name="meld_sound_kind_recitations">Recitazioni</string>
+    <string name="meld_sound_kind_anasheed">Nasheed</string>
+    <string name="meld_sound_kind_adhkar">Adhkar e suppliche</string>
+    <string name="meld_sound_kind_lectures">Lezioni e sermoni</string>
     <string name="meld_ab_repeat">Ripetizione A-B</string>
     <string name="meld_ab_repeat_description">Ripeti una parte per impararla o memorizzarla</string>
     <string name="meld_ab_set_start">Imposta inizio</string>

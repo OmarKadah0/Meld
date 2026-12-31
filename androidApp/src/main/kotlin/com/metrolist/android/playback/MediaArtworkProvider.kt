@@ -11,6 +11,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.provider.MediaStore
 import androidx.core.net.toUri
 import coil3.Image
 import coil3.disk.DiskCache
@@ -19,6 +20,9 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.toBitmap
+import com.meld.android.auto.isCarPackage
+import com.meld.android.auto.isServableArtwork
+import com.meld.android.auto.openDeviceArtwork
 import com.metrolist.shared.ui.components.libraryCover
 import com.metrolist.shared.utils.artworkCacheCandidates
 import com.metrolist.shared.utils.canonicalArtworkUrl
@@ -57,7 +61,8 @@ internal fun mediaArtworkUri(
     if (isCurrent) MediaArtworkProvider.currentArtwork = url?.let { canonicalArtworkUrl(it) to it }
     if (url == null) return null
     val uri = url.toUri()
-    if (uri.scheme == "content" || uri.scheme == "android.resource") return uri
+    // The album art of a file on the device can be read by this app alone, so the provider passes it on.
+    if ((uri.scheme == "content" && uri.authority != MediaStore.AUTHORITY) || uri.scheme == "android.resource") return uri
     return artworkContentUri(packageName, canonicalArtworkUrl(url), url)
 }
 
@@ -66,7 +71,7 @@ internal fun squareMediaArtworkUri(
     packageName: String,
     uri: Uri,
 ): Uri =
-    if (uri.authority == artworkAuthority(packageName)) {
+    if (uri.authority == artworkAuthority(packageName) && uri.getQueryParameter(SQUARE_ARTWORK_PARAMETER) == null) {
         uri.buildUpon().appendQueryParameter(SQUARE_ARTWORK_PARAMETER, "true").build()
     } else {
         uri
@@ -128,17 +133,19 @@ class MediaArtworkProvider : ContentProvider() {
             caller != context?.packageName &&
             caller !in controllerPackages &&
             caller !in carHostPackages &&
+            !isCarPackage(caller) &&
             !isSystemMediaUi()
         ) {
             throw SecurityException()
         }
         val key = uri.getQueryParameter("key") ?: throw FileNotFoundException()
         val currentUrl = currentArtwork?.takeIf { it.first == key }?.second
+        val appContext = context ?: throw FileNotFoundException()
         val url =
             currentUrl
                 ?: synchronized(approvedArtwork) { approvedArtwork[key] }
+                ?: key.takeIf { isServableArtwork(appContext, it) }
                 ?: throw FileNotFoundException()
-        val appContext = context ?: throw FileNotFoundException()
         return try {
             runBlocking(Dispatchers.IO) {
                 withTimeout(30_000) {
@@ -151,6 +158,7 @@ class MediaArtworkProvider : ContentProvider() {
                             file.delete()
                         }
                     }
+                    openDeviceArtwork(appContext, url)?.let { return@withTimeout it }
                     val retained = DownloadedArtwork(appContext).file(url)
                     if (currentUrl != null) {
                         openCurrentMediaArtwork(appContext, url, key, retained)?.let { return@withTimeout it }
@@ -196,7 +204,7 @@ class MediaArtworkProvider : ContentProvider() {
                     }
                 }
             }.let { artwork ->
-                if (uri.getBooleanQueryParameter(SQUARE_ARTWORK_PARAMETER, false)) artwork.squareArtwork(appContext) else artwork
+                if (uri.getBooleanQueryParameter(SQUARE_ARTWORK_PARAMETER, false)) artwork.squareArtwork(appContext, url) else artwork
             }
         } catch (error: Exception) {
             throw FileNotFoundException().apply { initCause(error) }
@@ -321,7 +329,10 @@ private fun Image.openArtworkBitmap(context: Context): ParcelFileDescriptor {
 }
 
 // Car grid cells fit the whole image, so a wide video or artist image would show as a thin strip.
-private fun ParcelFileDescriptor.squareArtwork(context: Context): ParcelFileDescriptor {
+private fun ParcelFileDescriptor.squareArtwork(
+    context: Context,
+    url: String,
+): ParcelFileDescriptor {
     try {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFileDescriptor(fileDescriptor, null, bounds)
@@ -333,7 +344,9 @@ private fun ParcelFileDescriptor.squareArtwork(context: Context): ParcelFileDesc
         val decoded =
             BitmapFactory.decodeFileDescriptor(fileDescriptor, null, BitmapFactory.Options().apply { inSampleSize = sampleSize })
                 ?: return this
-        val side = minOf(decoded.width, decoded.height)
+        // YouTube fills a 4:3 picture of a video with bars above and below it.
+        val barred = "ytimg.com/" in url && width * 3 == height * 4
+        val side = if (barred) decoded.height * 3 / 4 else minOf(decoded.width, decoded.height)
         val square = Bitmap.createBitmap(decoded, (decoded.width - side) / 2, (decoded.height - side) / 2, side, side)
         val file = File.createTempFile("media-artwork-", ".png", context.cacheDir)
         try {
